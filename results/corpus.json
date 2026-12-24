@@ -1,0 +1,22 @@
+{
+  "pages": 2789,
+  "companies": 137,
+  "annual_reports": 799,
+  "questions": {
+    "train": 6251,
+    "dev": 883,
+    "test": 1147
+  },
+  "pages_per_split": {
+    "train": 2110,
+    "dev": 299,
+    "test": 380
+  },
+  "original_cut": {
+    "characters": 1500,
+    "test_questions_with_table_evidence": 864,
+    "table_removed_completely": 430,
+    "table_not_whole": 589
+  },
+  "test_questions_whose_two_references_disagree": 129
+}
