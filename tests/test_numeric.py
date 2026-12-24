@@ -131,3 +131,11 @@ def test_abstention(response: str) -> None:
 
 def test_response_without_final_line_is_unparsed() -> None:
     assert score("The change was 12.6%.", make_question()) == (Outcome.UNPARSED, None)
+
+
+def test_only_the_closing_paragraph_can_decline_without_a_final_line() -> None:
+    closing = "Net revenue is in [1].\n\nThe excerpts do not contain the 2014 figure."
+    assert score(closing, make_question())[0] is Outcome.ABSTAINED
+    assert score(closing, make_question(), truncated=True)[0] is Outcome.UNPARSED
+    middle = "Excerpt [2] does not contain it.\n\nThe change was 12.6%."
+    assert score(middle, make_question())[0] is Outcome.UNPARSED

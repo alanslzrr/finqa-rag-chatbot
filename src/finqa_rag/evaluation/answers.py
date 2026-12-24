@@ -172,8 +172,9 @@ def judge(record: dict[str, Any], question: Question) -> dict[str, Any]:
     """Score a stored response. Kept apart from the run so that scoring can be repeated."""
     if "error" in record:
         return {"outcome": "error", "answer": None, "strict_correct": False}
-    outcome, answer = score(record["response"], question)
-    strict, _ = score(record["response"], question, STRICT_TOLERANCE)
+    truncated = bool(record.get("truncated"))
+    outcome, answer = score(record["response"], question, truncated=truncated)
+    strict, _ = score(record["response"], question, STRICT_TOLERANCE, truncated=truncated)
     return {
         "outcome": str(outcome),
         "answer": answer,

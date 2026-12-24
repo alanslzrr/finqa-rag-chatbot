@@ -130,12 +130,20 @@ def matches(
 
 
 def score(
-    response: str, question: Question, tolerance: float = RELATIVE_TOLERANCE
+    response: str,
+    question: Question,
+    tolerance: float = RELATIVE_TOLERANCE,
+    *,
+    truncated: bool = False,
 ) -> tuple[Outcome, str | None]:
     """Outcome of a response and the answer text it was judged on."""
     answer = final_answer_text(response)
     if answer is None:
-        return (Outcome.ABSTAINED if is_abstention(response) else Outcome.UNPARSED), None
+        # Without the final line, only a closing paragraph that declines to answer counts as an
+        # abstention. A truncated response has no closing paragraph.
+        closing = response.strip().rsplit("\n\n", 1)[-1]
+        declined = not truncated and is_abstention(closing)
+        return (Outcome.ABSTAINED if declined else Outcome.UNPARSED), None
     if is_abstention(answer):
         return Outcome.ABSTAINED, answer
 
