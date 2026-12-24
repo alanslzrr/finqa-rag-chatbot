@@ -15,7 +15,7 @@ RECORD = {
     "table": [["", "2016"], ["other", "$ 2014"]],
     "table_ori": [["", "<i>2016</i>"], ["Other<sup>1</sup>", "$—"], ["", ""]],
     "qa": {
-        "question": "what is  the change?",
+        "question": "what is  the company 2019s change?\\n",
         "answer": "94",
         "exe_ans": 94,
         "program": "subtract(5829, 5735)",
@@ -50,7 +50,7 @@ def test_page_uses_the_printed_table_and_not_the_normalised_one(tmp_path: Path) 
 def test_question_keeps_both_references(tmp_path: Path) -> None:
     write_splits(tmp_path)
     question = load_questions(tmp_path, "test")[0]
-    assert question.text == "what is the change?"
+    assert question.text == "what is the company's change?"
     assert (question.executed_answer, question.written_answer) == (94.0, "94")
 
 

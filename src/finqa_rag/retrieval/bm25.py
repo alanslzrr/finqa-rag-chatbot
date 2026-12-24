@@ -13,6 +13,7 @@ logging.getLogger("bm25s").setLevel(logging.WARNING)
 
 _TOKEN = re.compile(r"[a-z]+(?:&[a-z]+)?|\d+(?:\.\d+)?")
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_POSSESSIVE = re.compile(r"['\u2019]s\b")
 _STOPWORDS = """
 a an and are as at be by did do does during for from had has have how if in is it its many much
 of on or that the these this those to was were what which with
@@ -22,7 +23,7 @@ STOPWORDS = frozenset(_STOPWORDS.split())
 
 def tokenize(text: str) -> list[str]:
     """Lower-case words and numbers; ``5,829`` and ``5829`` are the same token."""
-    text = _THOUSANDS.sub("", text.lower())
+    text = _POSSESSIVE.sub("", _THOUSANDS.sub("", text.lower()))
     return [token for token in _TOKEN.findall(text) if token not in STOPWORDS]
 
 

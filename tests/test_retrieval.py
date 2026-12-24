@@ -25,6 +25,10 @@ def test_tokenize_joins_thousands_and_drops_stopwords() -> None:
     assert tokenize("What is the $5,829.5 of R&D in 2015?") == ["5829.5", "r&d", "2015"]
 
 
+def test_tokenize_drops_possessives() -> None:
+    assert tokenize("Snap-on's results") == ["snap", "results"]
+
+
 def test_tokenize_keeps_enumerations_apart() -> None:
     assert tokenize("2014,2015") == ["2014", "2015"]
 

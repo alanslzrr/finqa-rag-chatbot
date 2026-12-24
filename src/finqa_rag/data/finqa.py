@@ -107,7 +107,7 @@ def parse_question(record: dict[str, Any], split: str) -> Question:
         question_id=record["id"],
         page_id=page_id_of(record["id"]),
         split=split,
-        text=_SPACES.sub(" ", qa["question"]).strip(),
+        text=clean_text(qa["question"].replace("\\n", " ")),
         executed_answer=executed if isinstance(executed, str) else float(executed),
         written_answer=str(qa["answer"]).strip(),
         program=qa["program"],
