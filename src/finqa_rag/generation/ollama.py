@@ -1,0 +1,181 @@
+"""Asynchronous client for Ollama's ``/api/chat`` with streaming, timeouts and typed errors."""
+
+import json
+from collections.abc import AsyncIterator, Sequence
+from dataclasses import dataclass, field
+from types import TracebackType
+from typing import Any, Self
+
+import httpx
+
+Message = dict[str, Any]
+
+
+class ModelError(RuntimeError):
+    """Base class: the message is safe to show to the user."""
+
+
+class ModelUnavailableError(ModelError):
+    """The server cannot be reached."""
+
+
+class ModelNotFoundError(ModelError):
+    """The server is up but the model has not been pulled."""
+
+
+class ModelTimeoutError(ModelError):
+    """The server stopped producing output within the read timeout."""
+
+
+class ModelResponseError(ModelError):
+    """The server answered with an error or an unreadable body."""
+
+
+@dataclass(frozen=True, slots=True)
+class ToolCall:
+    name: str
+    arguments: dict[str, Any]
+
+
+@dataclass(slots=True)
+class ChatChunk:
+    """Text delta; the last chunk also carries tool calls and token counts."""
+
+    text: str = ""
+    tool_calls: list[ToolCall] = field(default_factory=list)
+    done: bool = False
+    prompt_tokens: int = 0
+    output_tokens: int = 0
+    truncated: bool = False
+
+
+def _parse_tool_calls(raw: object) -> list[ToolCall]:
+    calls: list[ToolCall] = []
+    if not isinstance(raw, list):
+        return calls
+    for item in raw:
+        function = item.get("function") if isinstance(item, dict) else None
+        if not isinstance(function, dict) or not isinstance(function.get("name"), str):
+            continue
+        arguments = function.get("arguments")
+        if isinstance(arguments, str):
+            try:
+                arguments = json.loads(arguments)
+            except json.JSONDecodeError:
+                arguments = {}
+        calls.append(ToolCall(function["name"], arguments if isinstance(arguments, dict) else {}))
+    return calls
+
+
+class OllamaClient:
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        *,
+        connect_timeout: float = 5.0,
+        read_timeout: float = 120.0,
+        context_tokens: int = 16384,
+        max_output_tokens: int = 900,
+        seed: int = 0,
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self.model = model
+        self.base_url = base_url
+        self.read_timeout = read_timeout
+        self._options = {
+            "temperature": 0,
+            "seed": seed,
+            "num_ctx": context_tokens,
+            "num_predict": max_output_tokens,
+        }
+        self._http = httpx.AsyncClient(
+            base_url=base_url,
+            timeout=httpx.Timeout(read_timeout, connect=connect_timeout),
+            transport=transport,
+        )
+
+    async def __aenter__(self) -> Self:
+        return self
+
+    async def __aexit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc: BaseException | None,
+        traceback: TracebackType | None,
+    ) -> None:
+        await self.aclose()
+
+    async def aclose(self) -> None:
+        await self._http.aclose()
+
+    async def installed_models(self) -> list[str]:
+        try:
+            response = await self._http.get("/api/tags")
+            response.raise_for_status()
+            return [str(model["name"]) for model in response.json().get("models", [])]
+        except httpx.HTTPError as error:
+            raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
+
+    async def chat(
+        self, messages: Sequence[Message], tools: Sequence[dict[str, Any]] = ()
+    ) -> AsyncIterator[ChatChunk]:
+        """Stream one assistant turn. Reasoning output is disabled to bound latency."""
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "messages": list(messages),
+            "stream": True,
+            "think": False,
+            "options": self._options,
+        }
+        if tools:
+            payload["tools"] = list(tools)
+        try:
+            async with self._http.stream("POST", "/api/chat", json=payload) as response:
+                if response.status_code != httpx.codes.OK:
+                    await self._raise_for_status(response)
+                async for line in response.aiter_lines():
+                    if line.strip():
+                        chunk = self._parse_line(line)
+                        yield chunk
+                        if chunk.done:
+                            return
+        except httpx.ConnectError as error:
+            raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
+        except httpx.TimeoutException as error:
+            raise ModelTimeoutError(
+                f"The model produced no output for {self.read_timeout:g} seconds."
+            ) from error
+        except httpx.HTTPError as error:
+            raise ModelResponseError(f"The connection to Ollama failed: {error}") from error
+        raise ModelResponseError("Ollama closed the stream before finishing the answer.")
+
+    async def _raise_for_status(self, response: httpx.Response) -> None:
+        body = (await response.aread()).decode("utf-8", errors="replace")
+        try:
+            detail = str(json.loads(body).get("error", body))
+        except (json.JSONDecodeError, AttributeError):
+            detail = body
+        if response.status_code == httpx.codes.NOT_FOUND:
+            raise ModelNotFoundError(
+                f"Model {self.model} is not installed. Run `ollama pull {self.model}`."
+            )
+        raise ModelResponseError(f"Ollama returned HTTP {response.status_code}: {detail[:300]}")
+
+    @staticmethod
+    def _parse_line(line: str) -> ChatChunk:
+        try:
+            body = json.loads(line)
+        except json.JSONDecodeError as error:
+            raise ModelResponseError("Ollama sent a line that is not JSON.") from error
+        if "error" in body:
+            raise ModelResponseError(f"Ollama reported an error: {body['error']}")
+        message = body.get("message") or {}
+        return ChatChunk(
+            text=str(message.get("content") or ""),
+            tool_calls=_parse_tool_calls(message.get("tool_calls")),
+            done=bool(body.get("done")),
+            prompt_tokens=int(body.get("prompt_eval_count") or 0),
+            output_tokens=int(body.get("eval_count") or 0),
+            truncated=body.get("done_reason") == "length",
+        )
