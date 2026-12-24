@@ -1,0 +1,75 @@
+[project]
+name = "finqa-rag-chatbot"
+version = "0.1.0"
+description = "Financial question answering over FinQA (SEC filings) with hybrid retrieval, a local model and a measured evaluation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alan Salazar" }]
+dependencies = [
+    "bm25s>=0.2.14",
+    "chainlit>=2.12.0",
+    "httpx>=0.28",
+    "numpy>=2.0",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "sentence-transformers>=5.0",
+    "torch>=2.6",
+]
+
+[project.scripts]
+finqa-rag = "finqa_rag.cli:main"
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.10",
+    "mypy>=1.14",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finqa_rag"]
+
+# Linux wheels on PyPI bundle CUDA; the CPU build keeps CI and containers small.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "ASYNC", "S", "PT"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["finqa_rag"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["bm25s.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-q --strict-markers"
