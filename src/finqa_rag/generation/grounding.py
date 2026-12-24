@@ -30,6 +30,11 @@ def _matches(value: float, known: Iterable[float]) -> bool:
     return any(math.isclose(value, other, rel_tol=1e-3) for other in known)
 
 
+def _printed_forms(value: float) -> list[float]:
+    """The value itself, a fraction as a percentage and an amount in thousands to billions."""
+    return [value, round(value * 100, 10), *(round(value / unit, 10) for unit in (1e3, 1e6, 1e9))]
+
+
 def unsupported_operands(calculations: Sequence[tuple[str, str]], context: str) -> list[float]:
     """Operands that are neither in ``context`` nor the result of an earlier calculation.
 
@@ -40,11 +45,9 @@ def unsupported_operands(calculations: Sequence[tuple[str, str]], context: str) 
     missing: list[float] = []
     for expression, output in calculations:
         for value in numbers_in(expression):
-            # A percentage may be written as a fraction: 12.6 % as 0.126.
             supported = (
                 _is_constant(value)
-                or value in printed
-                or round(value * 100, 10) in printed
+                or any(form in printed for form in _printed_forms(value))
                 or _matches(value, earlier)
             )
             if not supported and value not in missing:

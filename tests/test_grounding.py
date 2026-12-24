@@ -17,6 +17,11 @@ def test_supported(expression: str) -> None:
     assert unsupported_operands([(expression, f"{expression} = 1")], CONTEXT) == []
 
 
+def test_accepts_an_amount_printed_in_millions() -> None:
+    call = ("7 * 108000000", "7 * 108000000 = 756000000")
+    assert unsupported_operands([call], "seven installments of $108 million") == []
+
+
 def test_reports_a_figure_that_is_not_printed() -> None:
     assert unsupported_operands([("5829 - 5700", "5829 - 5700 = 129")], CONTEXT) == [5700]
 
