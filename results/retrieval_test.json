@@ -19,19 +19,19 @@
       "key": "original",
       "description": "Original: all-mpnet-base-v2, one uncut document per question",
       "recall@1": {
-        "mean": 0.0994,
-        "low": 0.0766,
-        "high": 0.1226
+        "mean": 0.1003,
+        "low": 0.0777,
+        "high": 0.1235
       },
       "recall@3": {
-        "mean": 0.1168,
-        "low": 0.0935,
-        "high": 0.1416
+        "mean": 0.1177,
+        "low": 0.0943,
+        "high": 0.1422
       },
       "recall@5": {
-        "mean": 0.1552,
-        "low": 0.1274,
-        "high": 0.1828
+        "mean": 0.1561,
+        "low": 0.1282,
+        "high": 0.1842
       },
       "recall@10": {
         "mean": 0.2119,
@@ -39,38 +39,38 @@
         "high": 0.2445
       },
       "mrr": {
-        "mean": 0.1297,
-        "low": 0.1071,
-        "high": 0.1532
+        "mean": 0.1305,
+        "low": 0.1078,
+        "high": 0.1539
       }
     },
     {
       "key": "dense-mpnet",
       "description": "all-mpnet-base-v2, units",
       "recall@1": {
-        "mean": 0.218,
-        "low": 0.187,
-        "high": 0.2487
+        "mean": 0.2188,
+        "low": 0.1876,
+        "high": 0.2498
       },
       "recall@3": {
-        "mean": 0.3609,
-        "low": 0.324,
-        "high": 0.3975
+        "mean": 0.3627,
+        "low": 0.326,
+        "high": 0.399
       },
       "recall@5": {
-        "mean": 0.415,
-        "low": 0.3785,
-        "high": 0.4514
+        "mean": 0.4159,
+        "low": 0.3793,
+        "high": 0.453
       },
       "recall@10": {
-        "mean": 0.51,
-        "low": 0.4724,
-        "high": 0.5463
+        "mean": 0.5118,
+        "low": 0.4746,
+        "high": 0.5479
       },
       "mrr": {
-        "mean": 0.3174,
-        "low": 0.2875,
-        "high": 0.3475
+        "mean": 0.3184,
+        "low": 0.2886,
+        "high": 0.3485
       },
       "config": {
         "mode": "dense",
@@ -113,7 +113,7 @@
       },
       "mrr": {
         "mean": 0.4679,
-        "low": 0.4367,
+        "low": 0.4368,
         "high": 0.4974
       },
       "config": {
@@ -267,7 +267,7 @@
   ],
   "search_latency_ms": {
     "questions": 200,
-    "median": 8.8,
-    "p95": 12.7
+    "median": 7.0,
+    "p95": 8.7
   }
 }

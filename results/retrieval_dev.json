@@ -19,9 +19,9 @@
       "key": "original",
       "description": "Original: all-mpnet-base-v2, one uncut document per question",
       "recall@1": {
-        "mean": 0.1133,
-        "low": 0.0856,
-        "high": 0.1406
+        "mean": 0.1144,
+        "low": 0.0864,
+        "high": 0.1419
       },
       "recall@3": {
         "mean": 0.1404,
@@ -39,9 +39,9 @@
         "high": 0.246
       },
       "mrr": {
-        "mean": 0.1452,
-        "low": 0.1175,
-        "high": 0.1739
+        "mean": 0.1462,
+        "low": 0.118,
+        "high": 0.1753
       }
     },
     {
@@ -268,19 +268,19 @@
       "key": "dense-all-mpnet-base-v2",
       "description": "all-mpnet-base-v2, units of 200 words",
       "recall@1": {
-        "mean": 0.214,
-        "low": 0.1806,
-        "high": 0.2489
+        "mean": 0.2186,
+        "low": 0.1861,
+        "high": 0.2526
       },
       "recall@3": {
-        "mean": 0.3771,
-        "low": 0.3318,
-        "high": 0.4212
+        "mean": 0.3794,
+        "low": 0.3341,
+        "high": 0.4237
       },
       "recall@5": {
-        "mean": 0.4371,
-        "low": 0.3921,
-        "high": 0.4807
+        "mean": 0.4394,
+        "low": 0.394,
+        "high": 0.4828
       },
       "recall@10": {
         "mean": 0.513,
@@ -288,9 +288,9 @@
         "high": 0.5553
       },
       "mrr": {
-        "mean": 0.3232,
-        "low": 0.2877,
-        "high": 0.3582
+        "mean": 0.3265,
+        "low": 0.2909,
+        "high": 0.361
       },
       "config": {
         "mode": "dense",
@@ -312,9 +312,9 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-0.25",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4632,
-        "low": 0.4196,
-        "high": 0.5066
+        "mean": 0.4643,
+        "low": 0.4211,
+        "high": 0.5076
       },
       "recall@3": {
         "mean": 0.6976,
@@ -332,9 +332,9 @@
         "high": 0.8314
       },
       "mrr": {
-        "mean": 0.5917,
-        "low": 0.5546,
-        "high": 0.6284
+        "mean": 0.592,
+        "low": 0.5554,
+        "high": 0.6289
       },
       "config": {
         "mode": "hybrid",
@@ -356,9 +356,9 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-0.5",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4564,
-        "low": 0.4128,
-        "high": 0.5006
+        "mean": 0.4575,
+        "low": 0.4139,
+        "high": 0.5017
       },
       "recall@3": {
         "mean": 0.6954,
@@ -376,9 +376,9 @@
         "high": 0.8369
       },
       "mrr": {
-        "mean": 0.5894,
-        "low": 0.5537,
-        "high": 0.6266
+        "mean": 0.5898,
+        "low": 0.5536,
+        "high": 0.6268
       },
       "config": {
         "mode": "hybrid",
@@ -400,9 +400,9 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-1",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.4337,
-        "low": 0.3909,
-        "high": 0.4756
+        "mean": 0.4349,
+        "low": 0.3917,
+        "high": 0.477
       },
       "recall@3": {
         "mean": 0.6727,
@@ -420,9 +420,9 @@
         "high": 0.8385
       },
       "mrr": {
-        "mean": 0.5686,
-        "low": 0.5325,
-        "high": 0.6033
+        "mean": 0.569,
+        "low": 0.5327,
+        "high": 0.6042
       },
       "config": {
         "mode": "hybrid",
@@ -449,9 +449,9 @@
         "high": 0.448
       },
       "recall@3": {
-        "mean": 0.6569,
-        "low": 0.6169,
-        "high": 0.6945
+        "mean": 0.6557,
+        "low": 0.6158,
+        "high": 0.6936
       },
       "recall@5": {
         "mean": 0.7237,
@@ -464,9 +464,9 @@
         "high": 0.8328
       },
       "mrr": {
-        "mean": 0.5494,
-        "low": 0.5139,
-        "high": 0.5856
+        "mean": 0.5493,
+        "low": 0.5136,
+        "high": 0.5853
       },
       "config": {
         "mode": "hybrid",
@@ -488,9 +488,9 @@
       "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-0.5",
       "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.3873,
-        "low": 0.3449,
-        "high": 0.43
+        "mean": 0.3884,
+        "low": 0.3457,
+        "high": 0.431
       },
       "recall@3": {
         "mean": 0.6127,
@@ -508,9 +508,9 @@
         "high": 0.8213
       },
       "mrr": {
-        "mean": 0.5232,
-        "low": 0.4856,
-        "high": 0.5598
+        "mean": 0.5239,
+        "low": 0.4866,
+        "high": 0.5608
       },
       "config": {
         "mode": "hybrid",
@@ -532,14 +532,14 @@
       "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-1",
       "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.3284,
-        "low": 0.2886,
-        "high": 0.3666
+        "mean": 0.333,
+        "low": 0.2941,
+        "high": 0.3716
       },
       "recall@3": {
-        "mean": 0.5481,
-        "low": 0.5047,
-        "high": 0.5897
+        "mean": 0.5493,
+        "low": 0.5052,
+        "high": 0.5908
       },
       "recall@5": {
         "mean": 0.6263,
@@ -547,14 +547,14 @@
         "high": 0.6648
       },
       "recall@10": {
-        "mean": 0.7429,
-        "low": 0.707,
-        "high": 0.7794
+        "mean": 0.7441,
+        "low": 0.7085,
+        "high": 0.7807
       },
       "mrr": {
-        "mean": 0.4698,
-        "low": 0.4339,
-        "high": 0.5047
+        "mean": 0.4727,
+        "low": 0.4373,
+        "high": 0.5072
       },
       "config": {
         "mode": "hybrid",
@@ -576,9 +576,9 @@
       "key": "dense-bge-base-en-v1.5",
       "description": "bge-base-en-v1.5, units of 200 words",
       "recall@1": {
-        "mean": 0.3601,
-        "low": 0.3181,
-        "high": 0.3995
+        "mean": 0.3613,
+        "low": 0.3192,
+        "high": 0.4007
       },
       "recall@3": {
         "mean": 0.5651,
@@ -586,9 +586,9 @@
         "high": 0.6079
       },
       "recall@5": {
-        "mean": 0.6274,
-        "low": 0.5842,
-        "high": 0.6718
+        "mean": 0.6263,
+        "low": 0.5831,
+        "high": 0.6708
       },
       "recall@10": {
         "mean": 0.6988,
@@ -596,9 +596,9 @@
         "high": 0.7403
       },
       "mrr": {
-        "mean": 0.4839,
-        "low": 0.4446,
-        "high": 0.5204
+        "mean": 0.4844,
+        "low": 0.4448,
+        "high": 0.5207
       },
       "config": {
         "mode": "dense",
@@ -757,9 +757,9 @@
         "high": 0.4878
       },
       "recall@3": {
-        "mean": 0.6897,
-        "low": 0.65,
-        "high": 0.73
+        "mean": 0.6886,
+        "low": 0.6486,
+        "high": 0.729
       },
       "recall@5": {
         "mean": 0.7429,
@@ -772,9 +772,9 @@
         "high": 0.8445
       },
       "mrr": {
-        "mean": 0.5813,
-        "low": 0.5459,
-        "high": 0.6182
+        "mean": 0.5812,
+        "low": 0.5458,
+        "high": 0.6181
       },
       "config": {
         "mode": "hybrid",
@@ -796,9 +796,9 @@
       "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-0.5",
       "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4405,
-        "low": 0.3975,
-        "high": 0.485
+        "mean": 0.4394,
+        "low": 0.3968,
+        "high": 0.4841
       },
       "recall@3": {
         "mean": 0.6693,
@@ -816,9 +816,9 @@
         "high": 0.8431
       },
       "mrr": {
-        "mean": 0.5743,
-        "low": 0.538,
-        "high": 0.6116
+        "mean": 0.5737,
+        "low": 0.5376,
+        "high": 0.6111
       },
       "config": {
         "mode": "hybrid",
@@ -840,14 +840,14 @@
       "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-1",
       "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.4315,
-        "low": 0.3911,
-        "high": 0.4745
+        "mean": 0.4304,
+        "low": 0.3898,
+        "high": 0.4732
       },
       "recall@3": {
-        "mean": 0.6535,
-        "low": 0.611,
-        "high": 0.6936
+        "mean": 0.6523,
+        "low": 0.61,
+        "high": 0.6934
       },
       "recall@5": {
         "mean": 0.7225,
@@ -860,9 +860,9 @@
         "high": 0.8253
       },
       "mrr": {
-        "mean": 0.5631,
-        "low": 0.5271,
-        "high": 0.6
+        "mean": 0.5624,
+        "low": 0.5265,
+        "high": 0.5991
       },
       "config": {
         "mode": "hybrid",
@@ -904,8 +904,8 @@
         "high": 0.7295
       },
       "mrr": {
-        "mean": 0.483,
-        "low": 0.4453,
+        "mean": 0.4829,
+        "low": 0.4454,
         "high": 0.5202
       },
       "config": {

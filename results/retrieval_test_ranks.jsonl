@@ -33,7 +33,7 @@
 {"question_id": "AAPL/2006/page_100.pdf-3", "ranks": {"original": null, "dense-mpnet": 74, "dense-bge-small": 12, "bm25": 2, "hybrid": 3, "hybrid-company": 2}}
 {"question_id": "JPM/2018/page_90.pdf-1", "ranks": {"original": 4, "dense-mpnet": 3, "dense-bge-small": 2, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "PNC/2012/page_65.pdf-4", "ranks": {"original": 1, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "ABMD/2008/page_86.pdf-1", "ranks": {"original": null, "dense-mpnet": 32, "dense-bge-small": 1, "bm25": 2, "hybrid": 1, "hybrid-company": 1}}
+{"question_id": "ABMD/2008/page_86.pdf-1", "ranks": {"original": null, "dense-mpnet": 27, "dense-bge-small": 1, "bm25": 2, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "ETFC/2012/page_24.pdf-1", "ranks": {"original": null, "dense-mpnet": 6, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "ETFC/2007/page_18.pdf-2", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "GS/2017/page_179.pdf-4", "ranks": {"original": null, "dense-mpnet": 6, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
@@ -139,7 +139,7 @@
 {"question_id": "AON/2007/page_171.pdf-1", "ranks": {"original": 1, "dense-mpnet": 2, "dense-bge-small": 1, "bm25": 10, "hybrid": 7, "hybrid-company": 1}}
 {"question_id": "K/2013/page_23.pdf-1", "ranks": {"original": null, "dense-mpnet": 3, "dense-bge-small": 31, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "AMT/2003/page_102.pdf-2", "ranks": {"original": null, "dense-mpnet": 74, "dense-bge-small": 24, "bm25": 3, "hybrid": 4, "hybrid-company": 3}}
-{"question_id": "JPM/2018/page_90.pdf-5", "ranks": {"original": 9, "dense-mpnet": 11, "dense-bge-small": 3, "bm25": 3, "hybrid": 4, "hybrid-company": 4}}
+{"question_id": "JPM/2018/page_90.pdf-5", "ranks": {"original": 1, "dense-mpnet": 7, "dense-bge-small": 3, "bm25": 3, "hybrid": 4, "hybrid-company": 4}}
 {"question_id": "AMT/2014/page_160.pdf-4", "ranks": {"original": null, "dense-mpnet": 4, "dense-bge-small": 1, "bm25": 13, "hybrid": 5, "hybrid-company": 1}}
 {"question_id": "PNC/2007/page_92.pdf-2", "ranks": {"original": 75, "dense-mpnet": 16, "dense-bge-small": 2, "bm25": 4, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "ETR/2016/page_23.pdf-3", "ranks": {"original": null, "dense-mpnet": 27, "dense-bge-small": 27, "bm25": 13, "hybrid": 13, "hybrid-company": 13}}
@@ -154,7 +154,7 @@
 {"question_id": "HOLX/2006/page_100.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 42, "bm25": 7, "hybrid": 7, "hybrid-company": 5}}
 {"question_id": "UPS/2007/page_98.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 97, "bm25": 59, "hybrid": 40, "hybrid-company": 1}}
 {"question_id": "CB/2010/page_83.pdf-2", "ranks": {"original": 82, "dense-mpnet": 90, "dense-bge-small": 16, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "GPN/2018/page_94.pdf-1", "ranks": {"original": 46, "dense-mpnet": 7, "dense-bge-small": 8, "bm25": 3, "hybrid": 3, "hybrid-company": 2}}
+{"question_id": "GPN/2018/page_94.pdf-1", "ranks": {"original": 47, "dense-mpnet": 3, "dense-bge-small": 7, "bm25": 3, "hybrid": 3, "hybrid-company": 2}}
 {"question_id": "BLK/2014/page_120.pdf-2", "ranks": {"original": 18, "dense-mpnet": 70, "dense-bge-small": 18, "bm25": 96, "hybrid": 54, "hybrid-company": 10}}
 {"question_id": "AWK/2014/page_121.pdf-4", "ranks": {"original": 1, "dense-mpnet": 10, "dense-bge-small": 6, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "DG/2010/page_136.pdf-1", "ranks": {"original": 31, "dense-mpnet": 10, "dense-bge-small": 16, "bm25": 5, "hybrid": 4, "hybrid-company": 4}}
@@ -304,13 +304,13 @@
 {"question_id": "GS/2013/page_126.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 9, "bm25": 16, "hybrid": 5, "hybrid-company": 1}}
 {"question_id": "ETR/2004/page_281.pdf-1", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 2, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "AES/2001/page_85.pdf-1", "ranks": {"original": 91, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "ABC/2005/page_49.pdf-1", "ranks": {"original": 1, "dense-mpnet": null, "dense-bge-small": 27, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
+{"question_id": "ABC/2005/page_49.pdf-1", "ranks": {"original": 1, "dense-mpnet": 65, "dense-bge-small": 18, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "UNP/2018/page_74.pdf-2", "ranks": {"original": null, "dense-mpnet": 57, "dense-bge-small": 6, "bm25": 4, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "MSI/2014/page_76.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": null, "bm25": 10, "hybrid": 13, "hybrid-company": 2}}
 {"question_id": "ETFC/2012/page_24.pdf-2", "ranks": {"original": null, "dense-mpnet": 2, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "UA/2011/page_69.pdf-1", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "RL/2008/page_23.pdf-1", "ranks": {"original": 7, "dense-mpnet": 7, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "PNC/2012/page_100.pdf-1", "ranks": {"original": 29, "dense-mpnet": 2, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
+{"question_id": "PNC/2012/page_100.pdf-1", "ranks": {"original": 20, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "HWM/2015/page_173.pdf-1", "ranks": {"original": null, "dense-mpnet": 11, "dense-bge-small": 26, "bm25": 5, "hybrid": 6, "hybrid-company": 1}}
 {"question_id": "ECL/2017/page_94.pdf-1", "ranks": {"original": 9, "dense-mpnet": 13, "dense-bge-small": 4, "bm25": 2, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "NKE/2009/page_43.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": null, "bm25": null, "hybrid": 97, "hybrid-company": 1}}
@@ -476,7 +476,7 @@
 {"question_id": "GS/2018/page_78.pdf-2", "ranks": {"original": 3, "dense-mpnet": 30, "dense-bge-small": 5, "bm25": 5, "hybrid": 5, "hybrid-company": 4}}
 {"question_id": "IP/2009/page_45.pdf-1", "ranks": {"original": null, "dense-mpnet": 5, "dense-bge-small": 2, "bm25": 8, "hybrid": 7, "hybrid-company": 7}}
 {"question_id": "PNC/2012/page_247.pdf-4", "ranks": {"original": null, "dense-mpnet": 50, "dense-bge-small": 2, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "AMT/2016/page_49.pdf-2", "ranks": {"original": null, "dense-mpnet": 3, "dense-bge-small": 20, "bm25": 1, "hybrid": 2, "hybrid-company": 1}}
+{"question_id": "AMT/2016/page_49.pdf-2", "ranks": {"original": null, "dense-mpnet": 2, "dense-bge-small": 17, "bm25": 1, "hybrid": 2, "hybrid-company": 1}}
 {"question_id": "RCL/2012/page_75.pdf-3", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 34, "bm25": 2, "hybrid": 2, "hybrid-company": 1}}
 {"question_id": "GS/2017/page_132.pdf-4", "ranks": {"original": 54, "dense-mpnet": 36, "dense-bge-small": 5, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "ZBH/2009/page_58.pdf-1", "ranks": {"original": null, "dense-mpnet": 6, "dense-bge-small": 1, "bm25": 5, "hybrid": 1, "hybrid-company": 1}}
@@ -485,7 +485,7 @@
 {"question_id": "SNA/2007/page_29.pdf-1", "ranks": {"original": 8, "dense-mpnet": 2, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "MSI/2008/page_69.pdf-2", "ranks": {"original": null, "dense-mpnet": 3, "dense-bge-small": 1, "bm25": 3, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "STT/2006/page_95.pdf-2", "ranks": {"original": null, "dense-mpnet": 79, "dense-bge-small": 2, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "AMT/2007/page_29.pdf-1", "ranks": {"original": 11, "dense-mpnet": 30, "dense-bge-small": 33, "bm25": 24, "hybrid": 28, "hybrid-company": 2}}
+{"question_id": "AMT/2007/page_29.pdf-1", "ranks": {"original": 11, "dense-mpnet": 36, "dense-bge-small": 32, "bm25": 24, "hybrid": 28, "hybrid-company": 2}}
 {"question_id": "BLL/2011/page_32.pdf-3", "ranks": {"original": 16, "dense-mpnet": 6, "dense-bge-small": 10, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "MRO/2008/page_45.pdf-3", "ranks": {"original": 20, "dense-mpnet": 1, "dense-bge-small": 2, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "MRK/2013/page_3.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 16, "bm25": 58, "hybrid": 24, "hybrid-company": 1}}
@@ -795,7 +795,7 @@
 {"question_id": "ETR/2016/page_374.pdf-4", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 3, "bm25": 5, "hybrid": 4, "hybrid-company": 4}}
 {"question_id": "CME/2010/page_123.pdf-1", "ranks": {"original": 31, "dense-mpnet": 8, "dense-bge-small": 27, "bm25": 12, "hybrid": 13, "hybrid-company": 1}}
 {"question_id": "UAA/2016/page_42.pdf-1", "ranks": {"original": null, "dense-mpnet": 90, "dense-bge-small": null, "bm25": 90, "hybrid": 82, "hybrid-company": 3}}
-{"question_id": "GPN/2018/page_94.pdf-2", "ranks": {"original": 51, "dense-mpnet": 4, "dense-bge-small": 4, "bm25": 2, "hybrid": 2, "hybrid-company": 1}}
+{"question_id": "GPN/2018/page_94.pdf-2", "ranks": {"original": 52, "dense-mpnet": 3, "dense-bge-small": 4, "bm25": 2, "hybrid": 2, "hybrid-company": 1}}
 {"question_id": "BLL/2011/page_32.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 2, "bm25": 17, "hybrid": 7, "hybrid-company": 1}}
 {"question_id": "ETR/2011/page_17.pdf-1", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 5, "bm25": 1, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "AAL/2013/page_18.pdf-4", "ranks": {"original": null, "dense-mpnet": 86, "dense-bge-small": 7, "bm25": 2, "hybrid": 2, "hybrid-company": 1}}
@@ -815,14 +815,14 @@
 {"question_id": "STT/2011/page_69.pdf-3", "ranks": {"original": 1, "dense-mpnet": 3, "dense-bge-small": 2, "bm25": 5, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "MRO/2013/page_19.pdf-2", "ranks": {"original": 7, "dense-mpnet": 5, "dense-bge-small": 3, "bm25": 3, "hybrid": 3, "hybrid-company": 3}}
 {"question_id": "ABMD/2007/page_78.pdf-1", "ranks": {"original": null, "dense-mpnet": 38, "dense-bge-small": 13, "bm25": 57, "hybrid": 50, "hybrid-company": 3}}
-{"question_id": "ETFC/2018/page_153.pdf-2", "ranks": {"original": null, "dense-mpnet": 54, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
+{"question_id": "ETFC/2018/page_153.pdf-2", "ranks": {"original": null, "dense-mpnet": 10, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "INTC/2013/page_31.pdf-3", "ranks": {"original": 27, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "SNA/2013/page_34.pdf-1", "ranks": {"original": 4, "dense-mpnet": 3, "dense-bge-small": 2, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "ADI/2011/page_61.pdf-1", "ranks": {"original": 17, "dense-mpnet": 5, "dense-bge-small": 1, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "ALLE/2015/page_24.pdf-2", "ranks": {"original": 26, "dense-mpnet": 1, "dense-bge-small": 4, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "JKHY/2017/page_26.pdf-3", "ranks": {"original": 9, "dense-mpnet": 10, "dense-bge-small": 2, "bm25": 7, "hybrid": 3, "hybrid-company": 2}}
 {"question_id": "UNP/2006/page_15.pdf-2", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "GS/2012/page_189.pdf-1", "ranks": {"original": 33, "dense-mpnet": 43, "dense-bge-small": 4, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
+{"question_id": "GS/2012/page_189.pdf-1", "ranks": {"original": 32, "dense-mpnet": 26, "dense-bge-small": 4, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "ECL/2016/page_52.pdf-3", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 72, "bm25": null, "hybrid": null, "hybrid-company": 3}}
 {"question_id": "MAS/2012/page_26.pdf-3", "ranks": {"original": null, "dense-mpnet": 1, "dense-bge-small": 1, "bm25": null, "hybrid": 23, "hybrid-company": 1}}
 {"question_id": "AWK/2017/page_148.pdf-2", "ranks": {"original": null, "dense-mpnet": 9, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
@@ -877,7 +877,7 @@
 {"question_id": "AMT/2005/page_102.pdf-2", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": 2, "bm25": 2, "hybrid": 2, "hybrid-company": 2}}
 {"question_id": "HII/2015/page_121.pdf-3", "ranks": {"original": null, "dense-mpnet": null, "dense-bge-small": null, "bm25": null, "hybrid": null, "hybrid-company": 4}}
 {"question_id": "AMT/2008/page_107.pdf-2", "ranks": {"original": null, "dense-mpnet": 6, "dense-bge-small": 4, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
-{"question_id": "MRO/2004/page_46.pdf-2", "ranks": {"original": null, "dense-mpnet": 90, "dense-bge-small": null, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
+{"question_id": "MRO/2004/page_46.pdf-2", "ranks": {"original": null, "dense-mpnet": 95, "dense-bge-small": null, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "BLK/2012/page_33.pdf-2", "ranks": {"original": null, "dense-mpnet": 10, "dense-bge-small": 49, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "RSG/2009/page_140.pdf-2", "ranks": {"original": 14, "dense-mpnet": 3, "dense-bge-small": 1, "bm25": 1, "hybrid": 1, "hybrid-company": 1}}
 {"question_id": "JPM/2009/page_175.pdf-3", "ranks": {"original": null, "dense-mpnet": 4, "dense-bge-small": 20, "bm25": 3, "hybrid": 3, "hybrid-company": 3}}
