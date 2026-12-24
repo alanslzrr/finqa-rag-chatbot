@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     ollama_connect_timeout: float = Field(5.0, gt=0, alias="OLLAMA_CONNECT_TIMEOUT")
     ollama_read_timeout: float = Field(120.0, gt=0, alias="OLLAMA_READ_TIMEOUT")
     ollama_context_tokens: int = Field(16384, ge=2048, alias="OLLAMA_CONTEXT_TOKENS")
-    max_output_tokens: int = Field(900, ge=64, alias="FINQA_MAX_OUTPUT_TOKENS")
+    max_output_tokens: int = Field(1500, ge=64, alias="FINQA_MAX_OUTPUT_TOKENS")
 
     finnhub_api_key: SecretStr | None = Field(None, alias="FINNHUB_API_KEY")
     finnhub_timeout: float = Field(5.0, gt=0, alias="FINNHUB_TIMEOUT")

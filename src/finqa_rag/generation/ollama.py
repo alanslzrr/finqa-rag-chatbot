@@ -76,7 +76,7 @@ class OllamaClient:
         connect_timeout: float = 5.0,
         read_timeout: float = 120.0,
         context_tokens: int = 16384,
-        max_output_tokens: int = 900,
+        max_output_tokens: int = 1500,
         seed: int = 0,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
