@@ -1,0 +1,30 @@
+{
+  "split": "dev",
+  "seed": 2026,
+  "retrieved_pages": 3,
+  "generation": {
+    "model": "qwen3.5:9b",
+    "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "format": "safetensors",
+    "runner": "mlx",
+    "ollama": "0.40.25",
+    "thinking": false,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 16384,
+      "num_predict": 1500
+    }
+  },
+  "environment": {
+    "machine": "Apple M4 Pro",
+    "system": "Darwin 27.3.0",
+    "python": "3.12.13",
+    "memory": "24 GB",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "bm25s": "0.3.17",
+    "numpy": "2.5.5"
+  }
+}
