@@ -112,10 +112,14 @@ def _failed(records: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     return [record for _, record in sorted(records.items()) if record["outcome"] != "correct"]
 
 
-def attribute_failures(records: dict[str, dict[str, dict[str, Any]]]) -> dict[str, dict[str, int]]:
-    """Count abstentions and other failures of ``retrieved`` by the stage that caused them."""
+def attribute_failures(
+    records: dict[str, dict[str, dict[str, Any]]],
+) -> dict[str, dict[str, list[str]]]:
+    """List abstentions and other failures of ``retrieved`` by the stage that caused them."""
     alone = {record["question_id"] for record in _failed(records["gold-page"])}
-    counts = {stage: {"abstained": 0, "wrong": 0} for stage in FAILURE_STAGES}
+    stages: dict[str, dict[str, list[str]]] = {
+        stage: {"abstained": [], "wrong": []} for stage in FAILURE_STAGES
+    }
     for record in _failed(records["retrieved"]):
         if not record["gold_in_context"]:
             stage = "page_missing"
@@ -123,8 +127,9 @@ def attribute_failures(records: dict[str, dict[str, dict[str, Any]]]) -> dict[st
             stage = "fails_with_gold_page"
         else:
             stage = "lost_among_pages"
-        counts[stage]["abstained" if record["outcome"] == "abstained" else "wrong"] += 1
-    return counts
+        outcome = "abstained" if record["outcome"] == "abstained" else "wrong"
+        stages[stage][outcome].append(record["question_id"])
+    return stages
 
 
 def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, Any]:
@@ -229,14 +234,14 @@ def comparison_table(summary: dict[str, Any]) -> str:
 
 def failure_table(summary: dict[str, Any]) -> str:
     rows = [
-        [FAILURE_STAGES[stage], str(counts["abstained"]), str(counts["wrong"])]
-        for stage, counts in summary["retrieved_failures"].items()
+        [FAILURE_STAGES[stage], str(len(failed["abstained"])), str(len(failed["wrong"]))]
+        for stage, failed in summary["retrieved_failures"].items()
     ]
     return _table(("Three retrieved pages, questions not answered", "Abstained", "Wrong"), rows)
 
 
-def error_table(analysis: dict[str, Any], failures: Sequence[str]) -> str:
-    """Count the causes assigned by hand, one for each failure with the gold page."""
+def error_table(title: str, analysis: dict[str, Any], failures: Sequence[str]) -> str:
+    """Count the causes assigned by reading each of the failures."""
     classified = [case["question_id"] for case in analysis["cases"]]
     if sorted(classified) != sorted(failures):
         differing = sorted(set(classified) ^ set(failures))
@@ -247,7 +252,7 @@ def error_table(analysis: dict[str, Any], failures: Sequence[str]) -> str:
         [analysis["categories"][name], str(count)]
         for name, count in sorted(counts.items(), key=lambda item: (-item[1], order[item[0]]))
     ]
-    return _table(("Gold page given, cause of the failure", "Cases"), rows)
+    return _table((title, "Cases"), rows)
 
 
 def replace_section(text: str, name: str, content: str) -> str:

@@ -160,6 +160,7 @@ def _report(settings: Settings, args: argparse.Namespace) -> int:
     from finqa_rag.evaluation import report
 
     results: Path = args.results_dir
+    analysis = report.load_json(results / "error_analysis.json")
     run = report.load_json(results / "answers_test_run.json")
     questions = load_questions(settings.raw_dir, "test")
     answers = {**run, **report.summarise_answers(results / "answers_test.jsonl", questions)}
@@ -167,13 +168,21 @@ def _report(settings: Settings, args: argparse.Namespace) -> int:
     report.draw_answers(answers, args.chart)
     print(args.chart)
 
+    lost = answers["retrieved_failures"]["lost_among_pages"]
     sections = {
         "retrieval": report.retrieval_table(report.load_json(results / "retrieval_test.json")),
         "answers": report.answer_table(answers),
         "comparisons": report.comparison_table(answers),
         "failures": report.failure_table(answers),
+        "lost": report.error_table(
+            "Correct with the gold page alone, not answered with three pages",
+            analysis["lost_among_pages"],
+            [*lost["abstained"], *lost["wrong"]],
+        ),
         "errors": report.error_table(
-            report.load_json(results / "error_analysis.json"), answers["gold_page_failures"]
+            "Gold page given, cause of the failure",
+            analysis["gold_page"],
+            answers["gold_page_failures"],
         ),
     }
     text = args.readme.read_text(encoding="utf-8")

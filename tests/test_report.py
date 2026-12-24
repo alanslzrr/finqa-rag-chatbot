@@ -85,10 +85,10 @@ def test_error_table_orders_by_count() -> None:
             for question_id, category in (("q1", "b"), ("q2", "a"), ("q3", "b"))
         ],
     }
-    rows = error_table(analysis, ["q3", "q2", "q1"]).splitlines()
+    rows = error_table("Cause", analysis, ["q3", "q2", "q1"]).splitlines()
     assert rows[2:] == ["| Cause B | 2 |", "| Cause A | 1 |"]
     with pytest.raises(ValueError, match="q4"):
-        error_table(analysis, ["q1", "q2", "q3", "q4"])
+        error_table("Cause", analysis, ["q1", "q2", "q3", "q4"])
 
 
 def test_failures_are_attributed_to_the_stage_that_caused_them(tmp_path: Path) -> None:
@@ -103,9 +103,9 @@ def test_failures_are_attributed_to_the_stage_that_caused_them(tmp_path: Path) -
     summary = summarise_answers(write(tmp_path / "a.jsonl", records), QUESTIONS)
     assert summary["gold_page_failures"] == [QUESTIONS[2].question_id]
     assert summary["retrieved_failures"] == {
-        "page_missing": {"abstained": 1, "wrong": 0},
-        "fails_with_gold_page": {"abstained": 0, "wrong": 1},
-        "lost_among_pages": {"abstained": 0, "wrong": 1},
+        "page_missing": {"abstained": [QUESTIONS[0].question_id], "wrong": []},
+        "fails_with_gold_page": {"abstained": [], "wrong": [QUESTIONS[2].question_id]},
+        "lost_among_pages": {"abstained": [], "wrong": [QUESTIONS[1].question_id]},
     }
     assert failure_table(summary).count("\n") == 4
 
