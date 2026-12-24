@@ -1,0 +1,21 @@
+[project]
+session_timeout = 3600
+allow_origins = ["http://localhost", "http://127.0.0.1"]
+
+[features]
+unsafe_allow_html = false
+latex = false
+edit_message = true
+
+[features.spontaneous_file_upload]
+enabled = false
+
+[UI]
+name = "FinQA filings assistant"
+description = "Questions about annual reports, answered by a local model from retrieved pages"
+default_theme = "light"
+cot = "full"
+confirm_new_chat = false
+
+[meta]
+generated_by = "2.12.0"
