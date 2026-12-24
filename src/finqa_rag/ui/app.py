@@ -1,6 +1,7 @@
 """Chat interface. Start it with ``finqa-rag ui``."""
 
 import asyncio
+import logging
 from functools import lru_cache
 
 import chainlit as cl
@@ -14,6 +15,8 @@ from finqa_rag.generation.ollama import ModelError
 from finqa_rag.retrieval.retriever import Hit, PageRetriever, Scope
 from finqa_rag.service import build_assistant, build_client, build_retriever
 from finqa_rag.tools.quotes import StockQuoteTool
+
+logger = logging.getLogger(__name__)
 
 ALL = "All"
 EXAMPLES = (
@@ -33,6 +36,16 @@ EXAMPLES = (
 @lru_cache(maxsize=1)
 def retriever() -> PageRetriever:
     return build_retriever(get_settings())
+
+
+@cl.on_app_startup
+def load_index() -> None:
+    """Load index and embedding model before the first visit instead of during it."""
+    try:
+        retriever()
+    except FileNotFoundError as error:
+        # The chat shows the same message; the server stays up so that it can be read.
+        logger.warning("%s", error)
 
 
 @cl.set_starters  # type: ignore[arg-type]
