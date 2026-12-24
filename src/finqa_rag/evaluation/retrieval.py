@@ -11,6 +11,8 @@ from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 from finqa_rag.chunking import ChunkingConfig, Unit
 from finqa_rag.data.finqa import Page, Question, load_pages, load_questions
 from finqa_rag.evaluation.metrics import (
@@ -145,6 +147,22 @@ class RetrievalLab:
     def rank_original(self, questions: Sequence[Question]) -> list[list[str]]:
         results = self.original().search_many([q.text for q in questions], DEPTH)
         return [[document.page_id for document in documents] for documents in results]
+
+
+def search_latency(lab: RetrievalLab, questions: Sequence[Question]) -> dict[str, float]:
+    """Milliseconds per question for the selected variant, one question at a time."""
+    retriever = lab.retriever(SELECTED)
+    retriever.search(questions[0].text, 3)
+    timings = []
+    for question in questions:
+        started = time.perf_counter()
+        retriever.search(question.text, 3)
+        timings.append(1000 * (time.perf_counter() - started))
+    return {
+        "questions": len(timings),
+        "median": round(float(np.median(timings)), 1),
+        "p95": round(float(np.percentile(timings, 95)), 1),
+    }
 
 
 def summarise(questions: Sequence[Question], rankings: Sequence[Sequence[str]]) -> dict[str, Any]:

@@ -79,8 +79,15 @@ def _ui(_: Settings, args: argparse.Namespace) -> int:
 
 
 def _evaluate_retrieval(settings: Settings, args: argparse.Namespace) -> int:
+    from finqa_rag.data.finqa import load_questions
     from finqa_rag.evaluation.environment import describe
-    from finqa_rag.evaluation.retrieval import TEST_VARIANTS, RetrievalLab, dev_variants, evaluate
+    from finqa_rag.evaluation.retrieval import (
+        TEST_VARIANTS,
+        RetrievalLab,
+        dev_variants,
+        evaluate,
+        search_latency,
+    )
 
     lab = RetrievalLab(settings.raw_dir, settings.cache_dir)
     variants = TEST_VARIANTS if args.split == "test" else dev_variants()
@@ -93,6 +100,9 @@ def _evaluate_retrieval(settings: Settings, args: argparse.Namespace) -> int:
         "environment": describe(),
         "rows": rows,
     }
+    if args.split == "test":
+        questions = load_questions(settings.raw_dir, "test")[:200]
+        summary["search_latency_ms"] = search_latency(lab, questions)
     _write_json(args.output_dir / f"retrieval_{args.split}.json", summary)
     if args.split == "test":
         path = args.output_dir / "retrieval_test_ranks.jsonl"

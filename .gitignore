@@ -16,6 +16,6 @@ dist/
 
 # Chainlit runtime files
 .files/
-.chainlit/translations/
+**/.chainlit/translations/
 
 .DS_Store
