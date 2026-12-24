@@ -171,7 +171,10 @@ def _report(settings: Settings, args: argparse.Namespace) -> int:
         "retrieval": report.retrieval_table(report.load_json(results / "retrieval_test.json")),
         "answers": report.answer_table(answers),
         "comparisons": report.comparison_table(answers),
-        "errors": report.error_table(report.load_json(results / "error_analysis.json")),
+        "failures": report.failure_table(answers),
+        "errors": report.error_table(
+            report.load_json(results / "error_analysis.json"), answers["gold_page_failures"]
+        ),
     }
     text = args.readme.read_text(encoding="utf-8")
     for name, content in sections.items():

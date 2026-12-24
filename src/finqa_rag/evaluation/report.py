@@ -29,6 +29,13 @@ COMPARISONS = (
     ("Company given instead of open search", "retrieved-company", "retrieved"),
 )
 
+#: Where the retrieved condition loses a question, told apart by the gold-page condition.
+FAILURE_STAGES = {
+    "page_missing": "Gold page not among the three retrieved",
+    "fails_with_gold_page": "Gold page retrieved, also failed when it is the only page",
+    "lost_among_pages": "Gold page retrieved, correct when it is the only page",
+}
+
 
 def _share(flags: Sequence[bool]) -> float | None:
     return round(sum(flags) / len(flags), 4) if flags else None
@@ -101,6 +108,25 @@ def compare(
     return {"questions": len(shared), **bootstrap(differences, groups=pages).as_dict()}
 
 
+def _failed(records: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    return [record for _, record in sorted(records.items()) if record["outcome"] != "correct"]
+
+
+def attribute_failures(records: dict[str, dict[str, dict[str, Any]]]) -> dict[str, dict[str, int]]:
+    """Count abstentions and other failures of ``retrieved`` by the stage that caused them."""
+    alone = {record["question_id"] for record in _failed(records["gold-page"])}
+    counts = {stage: {"abstained": 0, "wrong": 0} for stage in FAILURE_STAGES}
+    for record in _failed(records["retrieved"]):
+        if not record["gold_in_context"]:
+            stage = "page_missing"
+        elif record["question_id"] in alone:
+            stage = "fails_with_gold_page"
+        else:
+            stage = "lost_among_pages"
+        counts[stage]["abstained" if record["outcome"] == "abstained" else "wrong"] += 1
+    return counts
+
+
 def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, Any]:
     by_id = {question.question_id: question for question in questions}
     records: dict[str, dict[str, dict[str, Any]]] = {}
@@ -108,6 +134,7 @@ def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, An
         record.update(judge(record, by_id[record["question_id"]]))
         records.setdefault(record["condition"], {})[record["question_id"]] = record
     present = [key for key in CONDITIONS if key in records]
+    both = "gold-page" in records and "retrieved" in records
     return {
         "conditions": {
             key: {
@@ -120,6 +147,10 @@ def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, An
             {"description": label, **compare(records, condition, reference)}
             for label, condition, reference in COMPARISONS
             if condition in records and reference in records
+        ],
+        "retrieved_failures": attribute_failures(records) if both else {},
+        "gold_page_failures": [
+            record["question_id"] for record in _failed(records.get("gold-page", {}))
         ],
     }
 
@@ -196,14 +227,27 @@ def comparison_table(summary: dict[str, Any]) -> str:
     return _table(("Paired comparison, same questions", "Difference in accuracy, points"), rows)
 
 
-def error_table(analysis: dict[str, Any]) -> str:
+def failure_table(summary: dict[str, Any]) -> str:
+    rows = [
+        [FAILURE_STAGES[stage], str(counts["abstained"]), str(counts["wrong"])]
+        for stage, counts in summary["retrieved_failures"].items()
+    ]
+    return _table(("Three retrieved pages, questions not answered", "Abstained", "Wrong"), rows)
+
+
+def error_table(analysis: dict[str, Any], failures: Sequence[str]) -> str:
+    """Count the causes assigned by hand, one for each failure with the gold page."""
+    classified = [case["question_id"] for case in analysis["cases"]]
+    if sorted(classified) != sorted(failures):
+        differing = sorted(set(classified) ^ set(failures))
+        raise ValueError(f"error analysis does not match the failed questions: {differing}")
     counts = Counter(case["category"] for case in analysis["cases"])
     order = {name: position for position, name in enumerate(analysis["categories"])}
     rows = [
         [analysis["categories"][name], str(count)]
         for name, count in sorted(counts.items(), key=lambda item: (-item[1], order[item[0]]))
     ]
-    return _table(("Cause", "Cases"), rows)
+    return _table(("Gold page given, cause of the failure", "Cases"), rows)
 
 
 def replace_section(text: str, name: str, content: str) -> str:
