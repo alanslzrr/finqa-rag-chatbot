@@ -63,6 +63,8 @@ python_version = "3.12"
 strict = true
 packages = ["finqa_rag"]
 mypy_path = "src"
+# Chainlit ships type hints but leaves some methods without them.
+untyped_calls_exclude = ["chainlit"]
 
 [[tool.mypy.overrides]]
 module = ["bm25s.*", "matplotlib.*"]
