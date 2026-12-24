@@ -1,8 +1,21 @@
+# environment and secrets
 .env
 .venv/
+
+# downloaded data, indexes and local caches
+/data/
+/.cache/
+
+# Python
 __pycache__/
-.chainlit/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Chainlit runtime files
 .files/
-chainlit.md
-ollama/
+.chainlit/translations/
+
 .DS_Store
