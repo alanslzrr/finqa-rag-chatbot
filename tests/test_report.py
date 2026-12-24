@@ -24,7 +24,7 @@ def record(condition: str, number: int, response: str, **overrides: Any) -> dict
         "gold_in_context": True,
         "response": response,
         "tools": [],
-        "seconds": float(number),
+        "model_seconds": float(number),
         "prompt_tokens": 100,
         # A stale score must be replaced by the current rules.
         "outcome": "wrong",

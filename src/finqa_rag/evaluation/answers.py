@@ -166,6 +166,7 @@ async def ask(client: OllamaClient, prompt: Prompt, condition: Condition) -> dic
         "prompt_tokens": outcome.prompt_tokens,
         "output_tokens": outcome.output_tokens,
         "truncated": outcome.truncated,
+        "model_seconds": round(outcome.model_seconds, 3),
         "seconds": _elapsed(started),
     }
 

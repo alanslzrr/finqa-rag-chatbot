@@ -45,7 +45,7 @@ def summarise_condition(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
     abstained = [record["outcome"] == "abstained" for record in records]
     with_gold = [record for record in records if record["gold_in_context"]]
     without_gold = [record for record in records if not record["gold_in_context"]]
-    seconds = [record["seconds"] for record in records if "error" not in record]
+    seconds = [record["model_seconds"] for record in records if "error" not in record]
     return {
         "questions": len(records),
         "outcomes": dict(sorted(outcomes.items())),

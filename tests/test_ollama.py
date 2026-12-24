@@ -14,7 +14,14 @@ from finqa_rag.generation.ollama import (
     ToolCall,
 )
 
-DONE = {"message": {"content": ""}, "done": True, "prompt_eval_count": 7, "eval_count": 3}
+DONE = {
+    "message": {"content": ""},
+    "done": True,
+    "prompt_eval_count": 7,
+    "eval_count": 3,
+    "prompt_eval_duration": 1_500_000_000,
+    "eval_duration": 500_000_000,
+}
 
 
 def client_for(handler: Any) -> OllamaClient:
@@ -40,6 +47,7 @@ async def test_stream_yields_text_and_counts() -> None:
     chunks = await collect(client_for(handler))
     assert "".join(chunk.text for chunk in chunks) == "ab"
     assert (chunks[-1].prompt_tokens, chunks[-1].output_tokens) == (7, 3)
+    assert chunks[-1].model_seconds == 2.0
     assert sent[0]["think"] is False
     assert sent[0]["options"]["temperature"] == 0
     assert "tools" not in sent[0]

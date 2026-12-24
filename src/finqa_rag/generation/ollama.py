@@ -46,6 +46,8 @@ class ChatChunk:
     done: bool = False
     prompt_tokens: int = 0
     output_tokens: int = 0
+    #: Time the server spent on this call, without waiting for other requests.
+    model_seconds: float = 0.0
     truncated: bool = False
 
 
@@ -202,5 +204,9 @@ class OllamaClient:
             done=bool(body.get("done")),
             prompt_tokens=int(body.get("prompt_eval_count") or 0),
             output_tokens=int(body.get("eval_count") or 0),
+            model_seconds=(
+                int(body.get("prompt_eval_duration") or 0) + int(body.get("eval_duration") or 0)
+            )
+            / 1e9,
             truncated=body.get("done_reason") == "length",
         )

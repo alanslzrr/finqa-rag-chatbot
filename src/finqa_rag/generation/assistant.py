@@ -39,6 +39,7 @@ class Completed:
     model_calls: int = 0
     prompt_tokens: int = 0
     output_tokens: int = 0
+    model_seconds: float = 0.0
     truncated: bool = False
 
 
@@ -83,6 +84,7 @@ class Assistant:
                 if chunk.done:
                     outcome.prompt_tokens += chunk.prompt_tokens
                     outcome.output_tokens += chunk.output_tokens
+                    outcome.model_seconds += chunk.model_seconds
                     outcome.truncated = chunk.truncated
             outcome.model_calls += 1
             outcome.text += text
