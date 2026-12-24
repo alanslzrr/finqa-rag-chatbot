@@ -15,7 +15,7 @@ RECORD = {
     "table": [["", "2016"], ["other", "$ 2014"]],
     "table_ori": [["", "<i>2016</i>"], ["Other<sup>1</sup>", "$—"], ["", ""]],
     "qa": {
-        "question": "what is  the company 2019s change?\\n",
+        "question": "what is  the company 2019s change?\\\\n",
         "answer": "94",
         "exe_ans": 94,
         "program": "subtract(5829, 5735)",

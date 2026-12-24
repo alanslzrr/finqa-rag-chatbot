@@ -15,6 +15,7 @@ SPLITS = ("train", "dev", "test")
 
 _TAG = re.compile(r"</?(?:i|b|sup|sub)>", re.IGNORECASE)
 _SPACES = re.compile(r"\s+")
+_ESCAPED_NEWLINE = re.compile(r"\\+n")
 _SPACE_BEFORE_PUNCTUATION = re.compile(r"\s+([,.;:%)\]])")
 _SPACE_AFTER_OPENING = re.compile(r"([(\[$])\s+")
 
@@ -107,7 +108,7 @@ def parse_question(record: dict[str, Any], split: str) -> Question:
         question_id=record["id"],
         page_id=page_id_of(record["id"]),
         split=split,
-        text=clean_text(qa["question"].replace("\\n", " ")),
+        text=clean_text(_ESCAPED_NEWLINE.sub(" ", qa["question"])),
         executed_answer=executed if isinstance(executed, str) else float(executed),
         written_answer=str(qa["answer"]).strip(),
         program=qa["program"],
