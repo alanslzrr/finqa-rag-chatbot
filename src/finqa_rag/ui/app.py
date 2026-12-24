@@ -19,15 +19,17 @@ from finqa_rag.tools.quotes import StockQuoteTool
 logger = logging.getLogger(__name__)
 
 ALL = "All"
+PANEL_DELAY_SECONDS = 0.5
 EXAMPLES = (
     (
-        "Entergy: change in net revenue",
-        "What was the net change in net revenue during 2015 for Entergy Corporation?",
+        "Union Pacific: accrued wages",
+        "What was the percentage change in Union Pacific's accrued wages and vacation from 2007 "
+        "to 2008?",
     ),
     (
-        "JPMorgan: trading assets",
-        "What was the percentage change in JPMorgan Chase trading assets in debt and equity "
-        "instruments between 2009 and 2010?",
+        "Intel: owned facilities",
+        "What percentage of Intel's major facilities by square footage were owned as of "
+        "December 28, 2013?",
     ),
     ("Live quote", "What is the current price of AAPL?"),
 )
@@ -98,7 +100,10 @@ def current_scope() -> Scope:
 
 async def search(question: str) -> list[Hit]:
     scope = current_scope()
-    async with cl.Step(name="Search filings", type="retrieval", show_input=False) as step:
+    limits = " ".join(str(value) for value in (scope.ticker, scope.year) if value is not None)
+    # The avatar route accepts letters, digits, spaces, dots, hyphens and underscores only.
+    name = f"filing search - {limits}" if limits else "filing search"
+    async with cl.Step(name=name, type="retrieval", show_input=False) as step:
         found = await asyncio.to_thread(
             retriever().search, question, get_settings().retrieved_pages, scope
         )
@@ -106,24 +111,32 @@ async def search(question: str) -> list[Hit]:
             f"{number}. {hit.page.title} (best match: {hit.unit.kind})"
             for number, hit in enumerate(found, start=1)
         ]
-        limits = [str(value) for value in (scope.ticker, scope.year) if value is not None]
-        step.name = f"Search filings: {' '.join(limits)}" if limits else "Search filings"
         step.output = "\n".join(lines) or "No page matches this company and year."
     return found
 
 
 async def show_tool(used: ToolUsed) -> None:
-    name = "Live quote" if used.call.name == StockQuoteTool.name else "Calculation"
+    name = "live quote" if used.call.name == StockQuoteTool.name else "calculator"
     async with cl.Step(name=name, type="tool", show_input=False) as step:
         step.output = used.result.content
         step.is_error = not used.result.ok
 
 
-def source_elements(hits: list[Hit]) -> list[cl.Text]:
-    return [
-        cl.Text(name=hit.page.title, content=format_page_body(hit.page), display="side")
-        for hit in hits
-    ]
+async def send_sources(hits: list[Hit], message_id: str) -> None:
+    """Attach the pages to the answer and open the best one in the side panel.
+
+    When pages arrive, Chainlit fills the panel with every page of the chat under the title of the
+    last one. The panel is therefore set again after the browser has handled them. It receives a
+    copy, because sending an attached page a second time would restore the full stack.
+    """
+    for hit in hits:
+        page = cl.Text(name=hit.page.title, content=format_page_body(hit.page), display="side")
+        await page.send(for_id=message_id)
+    await asyncio.sleep(PANEL_DELAY_SECONDS)
+    best = hits[0].page
+    copy = cl.Text(name=best.title, content=format_page_body(best), display="page")
+    await cl.ElementSidebar.set_elements([copy], key=message_id)
+    await cl.ElementSidebar.set_title(best.title)
 
 
 @cl.on_message
@@ -161,5 +174,6 @@ async def answer(message: cl.Message) -> None:
     if hits:
         listed = "\n".join(f"{n}. {hit.page.title}" for n, hit in enumerate(hits, start=1))
         await reply.stream_token(f"\n\n**Sources**\n\n{listed}")
-        reply.elements = source_elements(hits)  # type: ignore[assignment]
     await reply.send()
+    if hits:
+        await send_sources(hits, reply.id)
