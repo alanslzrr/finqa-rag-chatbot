@@ -21,7 +21,7 @@ from finqa_rag.evaluation.retrieval import SELECTED, RetrievalLab
 from finqa_rag.generation.assistant import Assistant
 from finqa_rag.generation.context import format_context
 from finqa_rag.generation.grounding import check_tools
-from finqa_rag.generation.ollama import ModelError, OllamaClient
+from finqa_rag.generation.ollama import ModelError, ModelUnavailableError, OllamaClient
 from finqa_rag.generation.prompts import SYSTEM_PROMPT, user_prompt
 from finqa_rag.retrieval.retriever import Hit, Scope
 from finqa_rag.tools.base import Tool, ToolRegistry
@@ -132,7 +132,11 @@ def read_records(path: Path) -> list[dict[str, Any]]:
 
 
 async def ask(client: OllamaClient, prompt: Prompt, condition: Condition) -> dict[str, Any]:
-    """One model run. Model failures are recorded, never dropped."""
+    """One model run.
+
+    Timeouts and error responses are results of the system and are recorded. An unreachable
+    server is not: the exception stops the run, which can be resumed.
+    """
     # Quotes are never needed here, so the tool runs without a key: a call to it is a mistake
     # that the record keeps.
     tools: list[Tool] = [StockQuoteTool(None)]
@@ -142,6 +146,8 @@ async def ask(client: OllamaClient, prompt: Prompt, condition: Condition) -> dic
     started = time.perf_counter()
     try:
         outcome = await assistant.answer_prompt(prompt.user)
+    except ModelUnavailableError:
+        raise
     except ModelError as error:
         return {"error": f"{type(error).__name__}: {error}", "seconds": _elapsed(started)}
     return {

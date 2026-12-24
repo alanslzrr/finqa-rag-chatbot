@@ -16,7 +16,7 @@ class ModelError(RuntimeError):
 
 
 class ModelUnavailableError(ModelError):
-    """The server cannot be reached."""
+    """The server cannot be reached or dropped the connection."""
 
 
 class ModelNotFoundError(ModelError):
@@ -163,14 +163,16 @@ class OllamaClient:
                         yield chunk
                         if chunk.done:
                             return
-        except httpx.ConnectError as error:
+        except httpx.ConnectTimeout as error:
             raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
         except httpx.TimeoutException as error:
             raise ModelTimeoutError(
                 f"The model produced no output for {self.read_timeout:g} seconds."
             ) from error
+        except httpx.ConnectError as error:
+            raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
         except httpx.HTTPError as error:
-            raise ModelResponseError(f"The connection to Ollama failed: {error}") from error
+            raise ModelUnavailableError(f"The connection to Ollama was lost: {error}") from error
         raise ModelResponseError("Ollama closed the stream before finishing the answer.")
 
     async def _raise_for_status(self, response: httpx.Response) -> None:

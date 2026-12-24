@@ -62,11 +62,19 @@ async def test_tool_calls_accept_objects_and_json_strings() -> None:
     ]
 
 
-async def test_unreachable_server() -> None:
+@pytest.mark.parametrize(
+    ("failure", "message"),
+    [
+        (httpx.ConnectError, "No Ollama server"),
+        (httpx.ConnectTimeout, "No Ollama server"),
+        (httpx.RemoteProtocolError, "connection to Ollama was lost"),
+    ],
+)
+async def test_unavailable_server(failure: type[httpx.TransportError], message: str) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("refused", request=request)
+        raise failure("failed", request=request)
 
-    with pytest.raises(ModelUnavailableError, match="No Ollama server"):
+    with pytest.raises(ModelUnavailableError, match=message):
         await collect(client_for(handler))
 
 
