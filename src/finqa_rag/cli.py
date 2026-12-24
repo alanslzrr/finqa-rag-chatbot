@@ -78,6 +78,13 @@ def _ui(_: Settings, args: argparse.Namespace) -> int:
     return subprocess.call(command, env=environment)  # noqa: S603
 
 
+def _evaluate_corpus(settings: Settings, args: argparse.Namespace) -> int:
+    from finqa_rag.evaluation.corpus import describe_corpus
+
+    _write_json(args.output_dir / "corpus.json", describe_corpus(settings.raw_dir))
+    return 0
+
+
 def _evaluate_retrieval(settings: Settings, args: argparse.Namespace) -> int:
     from finqa_rag.data.finqa import load_questions
     from finqa_rag.evaluation.environment import describe
@@ -205,6 +212,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     evaluate = commands.add_parser("evaluate", help="measure retrieval or answers")
     targets = evaluate.add_subparsers(dest="target", required=True)
+
+    corpus = targets.add_parser("corpus", help="count duplicates, cut tables and label noise")
+    corpus.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
+    corpus.set_defaults(run=_evaluate_corpus)
 
     retrieval = targets.add_parser("retrieval", help="recall and MRR at page level")
     retrieval.add_argument("--split", choices=("dev", "test"), default="dev")
