@@ -1,0 +1,1192 @@
+{
+  "split": "dev",
+  "questions": 883,
+  "bootstrap": "95 % percentile interval, 2,000 resamples of pages",
+  "corpus_pages": 2789,
+  "environment": {
+    "machine": "Apple M4 Pro",
+    "system": "Darwin 27.3.0",
+    "python": "3.12.13",
+    "memory": "24 GB",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "bm25s": "0.3.17",
+    "numpy": "2.5.5"
+  },
+  "rows": [
+    {
+      "key": "original",
+      "description": "Original: all-mpnet-base-v2, one uncut document per question",
+      "recall@1": {
+        "mean": 0.1133,
+        "low": 0.0856,
+        "high": 0.1406
+      },
+      "recall@3": {
+        "mean": 0.1404,
+        "low": 0.1093,
+        "high": 0.1721
+      },
+      "recall@5": {
+        "mean": 0.1733,
+        "low": 0.1397,
+        "high": 0.2087
+      },
+      "recall@10": {
+        "mean": 0.2095,
+        "low": 0.1732,
+        "high": 0.246
+      },
+      "mrr": {
+        "mean": 0.1452,
+        "low": 0.1175,
+        "high": 0.1739
+      }
+    },
+    {
+      "key": "bm25-80w",
+      "description": "BM25, units of 80 words",
+      "recall@1": {
+        "mean": 0.4292,
+        "low": 0.3879,
+        "high": 0.4705
+      },
+      "recall@3": {
+        "mean": 0.6467,
+        "low": 0.6051,
+        "high": 0.6875
+      },
+      "recall@5": {
+        "mean": 0.7157,
+        "low": 0.6753,
+        "high": 0.7543
+      },
+      "recall@10": {
+        "mean": 0.7894,
+        "low": 0.7548,
+        "high": 0.8222
+      },
+      "mrr": {
+        "mean": 0.5582,
+        "low": 0.5233,
+        "high": 0.5933
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 80,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "bm25-120w",
+      "description": "BM25, units of 120 words",
+      "recall@1": {
+        "mean": 0.4417,
+        "low": 0.3993,
+        "high": 0.4828
+      },
+      "recall@3": {
+        "mean": 0.6591,
+        "low": 0.6179,
+        "high": 0.7002
+      },
+      "recall@5": {
+        "mean": 0.7316,
+        "low": 0.695,
+        "high": 0.7695
+      },
+      "recall@10": {
+        "mean": 0.7939,
+        "low": 0.7604,
+        "high": 0.8279
+      },
+      "mrr": {
+        "mean": 0.5704,
+        "low": 0.5342,
+        "high": 0.6067
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 120,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "bm25-200w",
+      "description": "BM25, units of 200 words",
+      "recall@1": {
+        "mean": 0.4428,
+        "low": 0.4002,
+        "high": 0.4856
+      },
+      "recall@3": {
+        "mean": 0.6795,
+        "low": 0.6385,
+        "high": 0.7205
+      },
+      "recall@5": {
+        "mean": 0.735,
+        "low": 0.6978,
+        "high": 0.7722
+      },
+      "recall@10": {
+        "mean": 0.7973,
+        "low": 0.7642,
+        "high": 0.8302
+      },
+      "mrr": {
+        "mean": 0.5742,
+        "low": 0.538,
+        "high": 0.6104
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "bm25-300w",
+      "description": "BM25, units of 300 words",
+      "recall@1": {
+        "mean": 0.4371,
+        "low": 0.3952,
+        "high": 0.4806
+      },
+      "recall@3": {
+        "mean": 0.6693,
+        "low": 0.6289,
+        "high": 0.7101
+      },
+      "recall@5": {
+        "mean": 0.7384,
+        "low": 0.6994,
+        "high": 0.7755
+      },
+      "recall@10": {
+        "mean": 0.8041,
+        "low": 0.7713,
+        "high": 0.8364
+      },
+      "mrr": {
+        "mean": 0.5711,
+        "low": 0.5363,
+        "high": 0.6069
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 300,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "bm25-200w-no-header",
+      "description": "BM25, units of 200 words without filing header",
+      "recall@1": {
+        "mean": 0.4168,
+        "low": 0.3763,
+        "high": 0.4597
+      },
+      "recall@3": {
+        "mean": 0.6636,
+        "low": 0.6232,
+        "high": 0.7072
+      },
+      "recall@5": {
+        "mean": 0.7248,
+        "low": 0.6862,
+        "high": 0.7644
+      },
+      "recall@10": {
+        "mean": 0.7916,
+        "low": 0.758,
+        "high": 0.825
+      },
+      "mrr": {
+        "mean": 0.557,
+        "low": 0.522,
+        "high": 0.5939
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": false
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "dense-all-mpnet-base-v2",
+      "description": "all-mpnet-base-v2, units of 200 words",
+      "recall@1": {
+        "mean": 0.214,
+        "low": 0.1806,
+        "high": 0.2489
+      },
+      "recall@3": {
+        "mean": 0.3771,
+        "low": 0.3318,
+        "high": 0.4212
+      },
+      "recall@5": {
+        "mean": 0.4371,
+        "low": 0.3921,
+        "high": 0.4807
+      },
+      "recall@10": {
+        "mean": 0.513,
+        "low": 0.468,
+        "high": 0.5553
+      },
+      "mrr": {
+        "mean": 0.3232,
+        "low": 0.2877,
+        "high": 0.3582
+      },
+      "config": {
+        "mode": "dense",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-standard-score-0.25",
+      "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4632,
+        "low": 0.4196,
+        "high": 0.5066
+      },
+      "recall@3": {
+        "mean": 0.6976,
+        "low": 0.6588,
+        "high": 0.7379
+      },
+      "recall@5": {
+        "mean": 0.7452,
+        "low": 0.7076,
+        "high": 0.7815
+      },
+      "recall@10": {
+        "mean": 0.7984,
+        "low": 0.7648,
+        "high": 0.8314
+      },
+      "mrr": {
+        "mean": 0.5917,
+        "low": 0.5546,
+        "high": 0.6284
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-standard-score-0.5",
+      "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.4564,
+        "low": 0.4128,
+        "high": 0.5006
+      },
+      "recall@3": {
+        "mean": 0.6954,
+        "low": 0.6566,
+        "high": 0.7364
+      },
+      "recall@5": {
+        "mean": 0.7486,
+        "low": 0.7132,
+        "high": 0.7837
+      },
+      "recall@10": {
+        "mean": 0.8052,
+        "low": 0.7708,
+        "high": 0.8369
+      },
+      "mrr": {
+        "mean": 0.5894,
+        "low": 0.5537,
+        "high": 0.6266
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-standard-score-1",
+      "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.4337,
+        "low": 0.3909,
+        "high": 0.4756
+      },
+      "recall@3": {
+        "mean": 0.6727,
+        "low": 0.633,
+        "high": 0.7107
+      },
+      "recall@5": {
+        "mean": 0.7339,
+        "low": 0.6969,
+        "high": 0.7699
+      },
+      "recall@10": {
+        "mean": 0.8063,
+        "low": 0.7722,
+        "high": 0.8385
+      },
+      "mrr": {
+        "mean": 0.5686,
+        "low": 0.5325,
+        "high": 0.6033
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-0.25",
+      "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4066,
+        "low": 0.3651,
+        "high": 0.448
+      },
+      "recall@3": {
+        "mean": 0.6569,
+        "low": 0.6169,
+        "high": 0.6945
+      },
+      "recall@5": {
+        "mean": 0.7237,
+        "low": 0.6867,
+        "high": 0.761
+      },
+      "recall@10": {
+        "mean": 0.7995,
+        "low": 0.7652,
+        "high": 0.8328
+      },
+      "mrr": {
+        "mean": 0.5494,
+        "low": 0.5139,
+        "high": 0.5856
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-0.5",
+      "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.3873,
+        "low": 0.3449,
+        "high": 0.43
+      },
+      "recall@3": {
+        "mean": 0.6127,
+        "low": 0.5713,
+        "high": 0.6541
+      },
+      "recall@5": {
+        "mean": 0.6863,
+        "low": 0.6479,
+        "high": 0.7233
+      },
+      "recall@10": {
+        "mean": 0.7882,
+        "low": 0.7547,
+        "high": 0.8213
+      },
+      "mrr": {
+        "mean": 0.5232,
+        "low": 0.4856,
+        "high": 0.5598
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-1",
+      "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.3284,
+        "low": 0.2886,
+        "high": 0.3666
+      },
+      "recall@3": {
+        "mean": 0.5481,
+        "low": 0.5047,
+        "high": 0.5897
+      },
+      "recall@5": {
+        "mean": 0.6263,
+        "low": 0.585,
+        "high": 0.6648
+      },
+      "recall@10": {
+        "mean": 0.7429,
+        "low": 0.707,
+        "high": 0.7794
+      },
+      "mrr": {
+        "mean": 0.4698,
+        "low": 0.4339,
+        "high": 0.5047
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "dense-bge-base-en-v1.5",
+      "description": "bge-base-en-v1.5, units of 200 words",
+      "recall@1": {
+        "mean": 0.3601,
+        "low": 0.3181,
+        "high": 0.3995
+      },
+      "recall@3": {
+        "mean": 0.5651,
+        "low": 0.5202,
+        "high": 0.6079
+      },
+      "recall@5": {
+        "mean": 0.6274,
+        "low": 0.5842,
+        "high": 0.6718
+      },
+      "recall@10": {
+        "mean": 0.6988,
+        "low": 0.6583,
+        "high": 0.7403
+      },
+      "mrr": {
+        "mean": 0.4839,
+        "low": 0.4446,
+        "high": 0.5204
+      },
+      "config": {
+        "mode": "dense",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-standard-score-0.25",
+      "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4677,
+        "low": 0.4243,
+        "high": 0.5134
+      },
+      "recall@3": {
+        "mean": 0.6954,
+        "low": 0.6567,
+        "high": 0.7354
+      },
+      "recall@5": {
+        "mean": 0.7418,
+        "low": 0.7057,
+        "high": 0.778
+      },
+      "recall@10": {
+        "mean": 0.8109,
+        "low": 0.7789,
+        "high": 0.8441
+      },
+      "mrr": {
+        "mean": 0.5949,
+        "low": 0.5587,
+        "high": 0.6321
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-standard-score-0.5",
+      "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.4858,
+        "low": 0.4442,
+        "high": 0.5292
+      },
+      "recall@3": {
+        "mean": 0.7022,
+        "low": 0.6632,
+        "high": 0.7427
+      },
+      "recall@5": {
+        "mean": 0.7486,
+        "low": 0.7108,
+        "high": 0.7856
+      },
+      "recall@10": {
+        "mean": 0.8075,
+        "low": 0.7731,
+        "high": 0.8406
+      },
+      "mrr": {
+        "mean": 0.6073,
+        "low": 0.5707,
+        "high": 0.6443
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-standard-score-1",
+      "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.479,
+        "low": 0.4373,
+        "high": 0.5218
+      },
+      "recall@3": {
+        "mean": 0.6886,
+        "low": 0.6478,
+        "high": 0.7284
+      },
+      "recall@5": {
+        "mean": 0.7384,
+        "low": 0.7008,
+        "high": 0.7773
+      },
+      "recall@10": {
+        "mean": 0.8086,
+        "low": 0.7731,
+        "high": 0.842
+      },
+      "mrr": {
+        "mean": 0.601,
+        "low": 0.5649,
+        "high": 0.6379
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-0.25",
+      "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4439,
+        "low": 0.4014,
+        "high": 0.4878
+      },
+      "recall@3": {
+        "mean": 0.6897,
+        "low": 0.65,
+        "high": 0.73
+      },
+      "recall@5": {
+        "mean": 0.7429,
+        "low": 0.7054,
+        "high": 0.7798
+      },
+      "recall@10": {
+        "mean": 0.812,
+        "low": 0.7795,
+        "high": 0.8445
+      },
+      "mrr": {
+        "mean": 0.5813,
+        "low": 0.5459,
+        "high": 0.6182
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-0.5",
+      "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.4405,
+        "low": 0.3975,
+        "high": 0.485
+      },
+      "recall@3": {
+        "mean": 0.6693,
+        "low": 0.629,
+        "high": 0.7098
+      },
+      "recall@5": {
+        "mean": 0.735,
+        "low": 0.6965,
+        "high": 0.7728
+      },
+      "recall@10": {
+        "mean": 0.8097,
+        "low": 0.7751,
+        "high": 0.8431
+      },
+      "mrr": {
+        "mean": 0.5743,
+        "low": 0.538,
+        "high": 0.6116
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-1",
+      "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.4315,
+        "low": 0.3911,
+        "high": 0.4745
+      },
+      "recall@3": {
+        "mean": 0.6535,
+        "low": 0.611,
+        "high": 0.6936
+      },
+      "recall@5": {
+        "mean": 0.7225,
+        "low": 0.6833,
+        "high": 0.7632
+      },
+      "recall@10": {
+        "mean": 0.7916,
+        "low": 0.7576,
+        "high": 0.8253
+      },
+      "mrr": {
+        "mean": 0.5631,
+        "low": 0.5271,
+        "high": 0.6
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "dense-bge-small-en-v1.5",
+      "description": "bge-small-en-v1.5, units of 200 words",
+      "recall@1": {
+        "mean": 0.3692,
+        "low": 0.3275,
+        "high": 0.4114
+      },
+      "recall@3": {
+        "mean": 0.5538,
+        "low": 0.5124,
+        "high": 0.5974
+      },
+      "recall@5": {
+        "mean": 0.6025,
+        "low": 0.5586,
+        "high": 0.6467
+      },
+      "recall@10": {
+        "mean": 0.6897,
+        "low": 0.6499,
+        "high": 0.7295
+      },
+      "mrr": {
+        "mean": 0.483,
+        "low": 0.4453,
+        "high": 0.5202
+      },
+      "config": {
+        "mode": "dense",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-standard-score-0.25",
+      "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4824,
+        "low": 0.4406,
+        "high": 0.5273
+      },
+      "recall@3": {
+        "mean": 0.6965,
+        "low": 0.6584,
+        "high": 0.736
+      },
+      "recall@5": {
+        "mean": 0.7429,
+        "low": 0.7057,
+        "high": 0.7788
+      },
+      "recall@10": {
+        "mean": 0.8063,
+        "low": 0.7735,
+        "high": 0.84
+      },
+      "mrr": {
+        "mean": 0.6023,
+        "low": 0.5663,
+        "high": 0.6391
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-standard-score-0.5",
+      "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.4824,
+        "low": 0.4409,
+        "high": 0.5275
+      },
+      "recall@3": {
+        "mean": 0.6954,
+        "low": 0.6553,
+        "high": 0.7359
+      },
+      "recall@5": {
+        "mean": 0.7486,
+        "low": 0.7122,
+        "high": 0.7866
+      },
+      "recall@10": {
+        "mean": 0.8086,
+        "low": 0.7749,
+        "high": 0.8423
+      },
+      "mrr": {
+        "mean": 0.6048,
+        "low": 0.5685,
+        "high": 0.6419
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-standard-score-1",
+      "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.487,
+        "low": 0.4458,
+        "high": 0.5302
+      },
+      "recall@3": {
+        "mean": 0.6886,
+        "low": 0.6481,
+        "high": 0.7296
+      },
+      "recall@5": {
+        "mean": 0.7384,
+        "low": 0.7,
+        "high": 0.7773
+      },
+      "recall@10": {
+        "mean": 0.8086,
+        "low": 0.7755,
+        "high": 0.8412
+      },
+      "mrr": {
+        "mean": 0.6031,
+        "low": 0.5674,
+        "high": 0.6402
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-0.25",
+      "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 0.25",
+      "recall@1": {
+        "mean": 0.4507,
+        "low": 0.4107,
+        "high": 0.4932
+      },
+      "recall@3": {
+        "mean": 0.6784,
+        "low": 0.6374,
+        "high": 0.7201
+      },
+      "recall@5": {
+        "mean": 0.7441,
+        "low": 0.7062,
+        "high": 0.7813
+      },
+      "recall@10": {
+        "mean": 0.8086,
+        "low": 0.7763,
+        "high": 0.8422
+      },
+      "mrr": {
+        "mean": 0.5808,
+        "low": 0.5464,
+        "high": 0.6167
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.25,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-0.5",
+      "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 0.5",
+      "recall@1": {
+        "mean": 0.4643,
+        "low": 0.4253,
+        "high": 0.5058
+      },
+      "recall@3": {
+        "mean": 0.6602,
+        "low": 0.62,
+        "high": 0.702
+      },
+      "recall@5": {
+        "mean": 0.7373,
+        "low": 0.6998,
+        "high": 0.775
+      },
+      "recall@10": {
+        "mean": 0.8075,
+        "low": 0.7754,
+        "high": 0.8398
+      },
+      "mrr": {
+        "mean": 0.5858,
+        "low": 0.5511,
+        "high": 0.6215
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-1",
+      "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 1",
+      "recall@1": {
+        "mean": 0.4304,
+        "low": 0.3893,
+        "high": 0.4691
+      },
+      "recall@3": {
+        "mean": 0.6433,
+        "low": 0.6032,
+        "high": 0.6845
+      },
+      "recall@5": {
+        "mean": 0.7101,
+        "low": 0.6704,
+        "high": 0.7503
+      },
+      "recall@10": {
+        "mean": 0.7826,
+        "low": 0.7481,
+        "high": 0.8156
+      },
+      "mrr": {
+        "mean": 0.5597,
+        "low": 0.5243,
+        "high": 0.5945
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "reciprocal-rank",
+        "dense_weight": 1.0,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    }
+  ]
+}

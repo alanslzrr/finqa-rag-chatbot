@@ -1,0 +1,273 @@
+{
+  "split": "test",
+  "questions": 1147,
+  "bootstrap": "95 % percentile interval, 2,000 resamples of pages",
+  "corpus_pages": 2789,
+  "environment": {
+    "machine": "Apple M4 Pro",
+    "system": "Darwin 27.3.0",
+    "python": "3.12.13",
+    "memory": "24 GB",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "bm25s": "0.3.17",
+    "numpy": "2.5.5"
+  },
+  "rows": [
+    {
+      "key": "original",
+      "description": "Original: all-mpnet-base-v2, one uncut document per question",
+      "recall@1": {
+        "mean": 0.0994,
+        "low": 0.0766,
+        "high": 0.1226
+      },
+      "recall@3": {
+        "mean": 0.1168,
+        "low": 0.0935,
+        "high": 0.1416
+      },
+      "recall@5": {
+        "mean": 0.1552,
+        "low": 0.1274,
+        "high": 0.1828
+      },
+      "recall@10": {
+        "mean": 0.2119,
+        "low": 0.1798,
+        "high": 0.2445
+      },
+      "mrr": {
+        "mean": 0.1297,
+        "low": 0.1071,
+        "high": 0.1532
+      }
+    },
+    {
+      "key": "dense-mpnet",
+      "description": "all-mpnet-base-v2, units",
+      "recall@1": {
+        "mean": 0.218,
+        "low": 0.187,
+        "high": 0.2487
+      },
+      "recall@3": {
+        "mean": 0.3609,
+        "low": 0.324,
+        "high": 0.3975
+      },
+      "recall@5": {
+        "mean": 0.415,
+        "low": 0.3785,
+        "high": 0.4514
+      },
+      "recall@10": {
+        "mean": 0.51,
+        "low": 0.4724,
+        "high": 0.5463
+      },
+      "mrr": {
+        "mean": 0.3174,
+        "low": 0.2875,
+        "high": 0.3475
+      },
+      "config": {
+        "mode": "dense",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
+        "company_given": false
+      }
+    },
+    {
+      "key": "dense-bge-small",
+      "description": "bge-small-en-v1.5, units",
+      "recall@1": {
+        "mean": 0.3592,
+        "low": 0.3268,
+        "high": 0.391
+      },
+      "recall@3": {
+        "mean": 0.5231,
+        "low": 0.4851,
+        "high": 0.56
+      },
+      "recall@5": {
+        "mean": 0.599,
+        "low": 0.5622,
+        "high": 0.6356
+      },
+      "recall@10": {
+        "mean": 0.6783,
+        "low": 0.6448,
+        "high": 0.7111
+      },
+      "mrr": {
+        "mean": 0.4679,
+        "low": 0.4367,
+        "high": 0.4974
+      },
+      "config": {
+        "mode": "dense",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "bm25",
+      "description": "BM25, units",
+      "recall@1": {
+        "mean": 0.4734,
+        "low": 0.4366,
+        "high": 0.5115
+      },
+      "recall@3": {
+        "mean": 0.6513,
+        "low": 0.6165,
+        "high": 0.6861
+      },
+      "recall@5": {
+        "mean": 0.7228,
+        "low": 0.691,
+        "high": 0.7545
+      },
+      "recall@10": {
+        "mean": 0.8003,
+        "low": 0.772,
+        "high": 0.8275
+      },
+      "mrr": {
+        "mean": 0.5861,
+        "low": 0.5544,
+        "high": 0.6172
+      },
+      "config": {
+        "mode": "bm25",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": null,
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid",
+      "description": "BM25 + bge-small, units",
+      "recall@1": {
+        "mean": 0.4952,
+        "low": 0.4589,
+        "high": 0.5316
+      },
+      "recall@3": {
+        "mean": 0.6713,
+        "low": 0.6364,
+        "high": 0.7057
+      },
+      "recall@5": {
+        "mean": 0.7428,
+        "low": 0.7104,
+        "high": 0.7734
+      },
+      "recall@10": {
+        "mean": 0.8213,
+        "low": 0.7937,
+        "high": 0.8479
+      },
+      "mrr": {
+        "mean": 0.6092,
+        "low": 0.5783,
+        "high": 0.6393
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": false
+      }
+    },
+    {
+      "key": "hybrid-company",
+      "description": "BM25 + bge-small, units, company given",
+      "recall@1": {
+        "mean": 0.7018,
+        "low": 0.6664,
+        "high": 0.7361
+      },
+      "recall@3": {
+        "mean": 0.9058,
+        "low": 0.8848,
+        "high": 0.925
+      },
+      "recall@5": {
+        "mean": 0.9608,
+        "low": 0.9456,
+        "high": 0.9746
+      },
+      "recall@10": {
+        "mean": 0.9895,
+        "low": 0.9817,
+        "high": 0.9964
+      },
+      "mrr": {
+        "mean": 0.8104,
+        "low": 0.7873,
+        "high": 0.8333
+      },
+      "config": {
+        "mode": "hybrid",
+        "fusion": "standard-score",
+        "dense_weight": 0.5,
+        "k1": 1.2,
+        "b": 0.75,
+        "chunking": {
+          "max_words": 200,
+          "overlap_sentences": 1,
+          "caption_words": 40,
+          "filing_header": true
+        },
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "company_given": true
+      }
+    }
+  ],
+  "search_latency_ms": {
+    "questions": 200,
+    "median": 8.8,
+    "p95": 12.7
+  }
+}
