@@ -1,0 +1,277 @@
+"""Turn stored results into the summary JSON, the README tables and the chart.
+
+Responses are scored again from their stored text, so the summary always reflects the current
+scoring rules and no number is copied by hand.
+"""
+
+import json
+import re
+from collections import Counter
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from finqa_rag.data.finqa import Question
+from finqa_rag.evaluation.answers import judge, read_records
+from finqa_rag.evaluation.conditions import CONDITIONS, TEST_CONDITIONS
+from finqa_rag.evaluation.metrics import bootstrap
+
+#: (label, condition, reference condition): differences on the same questions.
+COMPARISONS = (
+    (
+        "Whole page instead of the 1,500-character cut, gold page given",
+        "gold-page",
+        "gold-page-cut",
+    ),
+    ("New pipeline instead of the original", "retrieved", "original"),
+    ("Company given instead of open search", "retrieved-company", "retrieved"),
+)
+
+
+def _share(flags: Sequence[bool]) -> float | None:
+    return round(sum(flags) / len(flags), 4) if flags else None
+
+
+def _page_of(record: dict[str, Any]) -> str:
+    return str(record["question_id"]).rsplit("-", 1)[0]
+
+
+def summarise_condition(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    outcomes = Counter(record["outcome"] for record in records)
+    groups = [_page_of(record) for record in records]
+    correct = [record["outcome"] == "correct" for record in records]
+    abstained = [record["outcome"] == "abstained" for record in records]
+    with_gold = [record for record in records if record["gold_in_context"]]
+    without_gold = [record for record in records if not record["gold_in_context"]]
+    seconds = [record["seconds"] for record in records if "error" not in record]
+    return {
+        "questions": len(records),
+        "outcomes": dict(sorted(outcomes.items())),
+        "accuracy": bootstrap(correct, groups=groups).as_dict(),
+        "strict_accuracy": _share([bool(record["strict_correct"]) for record in records]),
+        "abstention": bootstrap(abstained, groups=groups).as_dict(),
+        "gold_page_in_context": {
+            "questions": len(with_gold),
+            "accuracy": _share([record["outcome"] == "correct" for record in with_gold]),
+            "abstention": _share([record["outcome"] == "abstained" for record in with_gold]),
+        },
+        "gold_page_missing": {
+            "questions": len(without_gold),
+            "accuracy": _share([record["outcome"] == "correct" for record in without_gold]),
+            "abstention": _share([record["outcome"] == "abstained" for record in without_gold]),
+        },
+        "latency_seconds": {
+            "median": round(float(np.median(seconds)), 1),
+            "p95": round(float(np.percentile(seconds, 95)), 1),
+        },
+        "median_prompt_tokens": int(
+            np.median([record.get("prompt_tokens", 0) for record in records])
+        ),
+        "used_calculator": _share([_used(record, "calculate") for record in records]),
+        "called_quote_tool": _share(
+            [_used(record, "get_live_stock_snapshot") for record in records]
+        ),
+        "calculation_with_unprinted_operand": _share(
+            [
+                bool(record.get("unprinted_operands"))
+                for record in records
+                if _used(record, "calculate")
+            ]
+        ),
+    }
+
+
+def _used(record: dict[str, Any], tool: str) -> bool:
+    return any(call["name"] == tool for call in record.get("tools", []))
+
+
+def compare(
+    records: dict[str, dict[str, dict[str, Any]]], condition: str, reference: str
+) -> dict[str, Any]:
+    """Paired difference in accuracy with a bootstrap interval over pages."""
+    shared = sorted(records[condition].keys() & records[reference].keys())
+    differences = [
+        float(records[condition][key]["outcome"] == "correct")
+        - float(records[reference][key]["outcome"] == "correct")
+        for key in shared
+    ]
+    pages = [key.rsplit("-", 1)[0] for key in shared]
+    return {"questions": len(shared), **bootstrap(differences, groups=pages).as_dict()}
+
+
+def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, Any]:
+    by_id = {question.question_id: question for question in questions}
+    records: dict[str, dict[str, dict[str, Any]]] = {}
+    for record in read_records(path):
+        record.update(judge(record, by_id[record["question_id"]]))
+        records.setdefault(record["condition"], {})[record["question_id"]] = record
+    present = [key for key in CONDITIONS if key in records]
+    return {
+        "conditions": {
+            key: {
+                "description": CONDITIONS[key].description,
+                **summarise_condition(list(records[key].values())),
+            }
+            for key in present
+        },
+        "comparisons": [
+            {"description": label, **compare(records, condition, reference)}
+            for label, condition, reference in COMPARISONS
+            if condition in records and reference in records
+        ],
+    }
+
+
+def _percent(value: float | None) -> str:
+    return "n/a" if value is None else f"{100 * value:.1f}"
+
+
+def _interval(estimate: dict[str, float]) -> str:
+    return (
+        f"{100 * estimate['mean']:.1f} ({100 * estimate['low']:.1f}-{100 * estimate['high']:.1f})"
+    )
+
+
+def _table(header: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
+    alignment = ["---", *["---:"] * (len(header) - 1)]
+    return "\n".join("| " + " | ".join(cells) + " |" for cells in (header, alignment, *rows))
+
+
+def retrieval_table(summary: dict[str, Any]) -> str:
+    header = ("Retrieval", "Recall@1", "Recall@3", "Recall@5", "Recall@10", "MRR")
+    rows = []
+    for row in summary["rows"]:
+        recalls = [_interval(row[f"recall@{cutoff}"]) for cutoff in (1, 3, 5, 10)]
+        mrr = row["mrr"]
+        rows.append(
+            [
+                row["description"],
+                *recalls,
+                f"{mrr['mean']:.3f} ({mrr['low']:.3f}-{mrr['high']:.3f})",
+            ]
+        )
+    return _table(header, rows)
+
+
+def answer_table(summary: dict[str, Any]) -> str:
+    header = (
+        "Context",
+        "Accuracy",
+        "Abstained",
+        "Wrong",
+        "Gold page in context",
+        "Latency, median / p95",
+    )
+    rows = []
+    for key in TEST_CONDITIONS:
+        row = summary["conditions"].get(key)
+        if row is None:
+            continue
+        other = 1 - row["accuracy"]["mean"] - row["abstention"]["mean"]
+        latency = row["latency_seconds"]
+        share = row["gold_page_in_context"]["questions"] / row["questions"]
+        rows.append(
+            [
+                row["description"],
+                _interval(row["accuracy"]),
+                _percent(row["abstention"]["mean"]),
+                _percent(other),
+                f"{100 * share:.0f} %",
+                f"{latency['median']:.1f} s / {latency['p95']:.1f} s",
+            ]
+        )
+    return _table(header, rows)
+
+
+def comparison_table(summary: dict[str, Any]) -> str:
+    rows = [
+        [
+            row["description"],
+            f"{100 * row['mean']:+.1f} ({100 * row['low']:+.1f} to {100 * row['high']:+.1f})",
+        ]
+        for row in summary["comparisons"]
+    ]
+    return _table(("Paired comparison, same questions", "Difference in accuracy, points"), rows)
+
+
+def error_table(analysis: dict[str, Any]) -> str:
+    counts = Counter(case["category"] for case in analysis["cases"])
+    order = {name: position for position, name in enumerate(analysis["categories"])}
+    rows = [
+        [analysis["categories"][name], str(count)]
+        for name, count in sorted(counts.items(), key=lambda item: (-item[1], order[item[0]]))
+    ]
+    return _table(("Cause", "Cases"), rows)
+
+
+def replace_section(text: str, name: str, content: str) -> str:
+    """Replace what is between ``<!-- name:start -->`` and ``<!-- name:end -->``."""
+    pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(\n<!-- {name}:end -->)", re.DOTALL)
+    updated, count = pattern.subn(lambda match: match[1] + content + match[2], text)
+    if count != 1:
+        raise ValueError(f"expected one section called {name}, found {count}")
+    return updated
+
+
+def draw_answers(summary: dict[str, Any], path: Path) -> None:
+    """Share of correct, abstained and wrong answers in each condition."""
+    import matplotlib as mpl
+
+    mpl.use("Agg")
+    import matplotlib.pyplot as plt
+
+    ink, muted, surface = "#191919", "#666666", "#ffffff"
+    series = (
+        ("Correct", "#257de0", surface),
+        ("Abstained", "#d4d4d4", ink),
+        ("Wrong", "#f47230", ink),
+    )
+    keys = [key for key in TEST_CONDITIONS if key in summary["conditions"]]
+    figure, axis = plt.subplots(figsize=(9.6, 0.62 * len(keys) + 1.5), dpi=200)
+    figure.patch.set_facecolor(surface)
+    for position, key in enumerate(keys):
+        row = summary["conditions"][key]
+        correct, abstained = row["accuracy"]["mean"], row["abstention"]["mean"]
+        left = 0.0
+        shares = (correct, abstained, max(0.0, 1 - correct - abstained))
+        for (_, color, text_color), share in zip(series, shares, strict=True):
+            axis.barh(
+                position, 100 * share, left=left, height=0.56,
+                color=color, edgecolor=surface, linewidth=2,
+            )  # fmt: skip
+            if share >= 0.04:
+                axis.text(
+                    left + 50 * share, position, f"{100 * share:.0f} %",
+                    ha="center", va="center", fontsize=9.5, color=text_color,
+                )  # fmt: skip
+            left += 100 * share
+    axis.set_yticks(range(len(keys)), [CONDITIONS[key].description for key in keys])
+    axis.invert_yaxis()
+    axis.set_xlim(0, 100)
+    axis.set_xticks([])
+    axis.tick_params(length=0, labelsize=10, labelcolor=ink)
+    for spine in axis.spines.values():
+        spine.set_visible(False)
+    questions = summary["conditions"][keys[0]]["questions"]
+    figure.suptitle(
+        f"Answers of the local model on {questions} FinQA test questions",
+        x=0.012, ha="left", fontsize=12.5, fontweight="bold", color=ink,
+    )  # fmt: skip
+    handles = [mpl.patches.Patch(color=color, label=label) for label, color, _ in series]
+    legend = axis.legend(
+        handles=handles, loc="lower left", bbox_to_anchor=(0, 1.0), ncols=3, frameon=False,
+        fontsize=9.5, handlelength=1, handleheight=1, borderaxespad=0.2,
+    )  # fmt: skip
+    for text in legend.get_texts():
+        text.set_color(muted)
+    figure.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, facecolor=surface)
+    plt.close(figure)
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    value: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return value
