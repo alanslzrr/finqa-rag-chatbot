@@ -109,13 +109,36 @@ class OllamaClient:
     async def aclose(self) -> None:
         await self._http.aclose()
 
-    async def installed_models(self) -> list[str]:
+    async def _get(self, path: str) -> dict[str, Any]:
         try:
-            response = await self._http.get("/api/tags")
+            response = await self._http.get(path)
             response.raise_for_status()
-            return [str(model["name"]) for model in response.json().get("models", [])]
-        except httpx.HTTPError as error:
+            body: dict[str, Any] = response.json()
+        except (httpx.HTTPError, ValueError) as error:
             raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
+        return body
+
+    async def installed_models(self) -> list[str]:
+        return [str(model["name"]) for model in (await self._get("/api/tags")).get("models", [])]
+
+    async def describe(self) -> dict[str, Any]:
+        """Server version, model digest and options, recorded with evaluation results."""
+        models = (await self._get("/api/tags")).get("models", [])
+        model = next((item for item in models if item["name"] == self.model), None)
+        if model is None:
+            raise ModelNotFoundError(
+                f"Model {self.model} is not installed. Run `ollama pull {self.model}`."
+            )
+        details = model.get("details", {})
+        return {
+            "model": self.model,
+            "digest": model.get("digest"),
+            "format": details.get("format"),
+            "runner": details.get("runner"),
+            "ollama": (await self._get("/api/version")).get("version"),
+            "thinking": False,
+            "options": self._options,
+        }
 
     async def chat(
         self, messages: Sequence[Message], tools: Sequence[dict[str, Any]] = ()

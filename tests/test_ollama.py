@@ -95,3 +95,20 @@ async def test_missing_model_names_the_pull_command() -> None:
 async def test_bad_responses(response: httpx.Response) -> None:
     with pytest.raises(ModelResponseError):
         await collect(client_for(lambda _: response))
+
+
+async def test_describe_records_the_model_digest() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/version":
+            return httpx.Response(200, json={"version": "1.2"})
+        return httpx.Response(200, json={"models": [{"name": "m", "digest": "abc"}]})
+
+    async with client_for(handler) as client:
+        described = await client.describe()
+    assert (described["digest"], described["ollama"]) == ("abc", "1.2")
+
+
+async def test_describe_requires_the_model() -> None:
+    async with client_for(lambda _: httpx.Response(200, json={"models": []})) as client:
+        with pytest.raises(ModelNotFoundError):
+            await client.describe()
