@@ -2,7 +2,11 @@
 
 [![CI](https://github.com/alanslzrr/finqa-rag-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/alanslzrr/finqa-rag-chatbot/actions/workflows/ci.yml)
 
-A question-answering assistant over annual report pages from [FinQA](https://github.com/czyssrs/FinQA). It retrieves whole filing pages with a hybrid of BM25 and dense search, answers with a local model served by Ollama, does arithmetic through a calculator tool and shows the pages it used. A second tool fetches live stock quotes from Finnhub when a key is configured.
+**Answers about annual reports, with the calculation and the pages behind them.**
+
+This project comes from the need to find a figure in long financial reports and to be able to check it. Its main value is verifiable answers: each one shows the pages that it used and the calculation that it made, and the language model runs on the user's own computer.
+
+The assistant works on annual report pages from [FinQA](https://github.com/czyssrs/FinQA). It retrieves whole filing pages with a hybrid of BM25 and dense search, answers with a local model served by Ollama, does arithmetic through a calculator tool and shows the pages it used. A second tool fetches live stock quotes from Finnhub when a key is configured.
 
 **Technologies:** Python 3.12, sentence-transformers, PyTorch, bm25s, NumPy, Ollama, HTTPX, Pydantic, Chainlit, Matplotlib, uv, pytest, Ruff, mypy, GitHub Actions.
 
