@@ -1,155 +1,189 @@
-# Financial RAG Chatbot with Ollama Tool Calling
+# FinQA RAG chatbot
 
-[← Back to portfolio](../README.md) · [← Previous: Speech](../speech/README.md)
+A question-answering assistant over annual report pages from [FinQA](https://github.com/czyssrs/FinQA) (2,789 pages, 137 US public companies). It retrieves whole filing pages with a hybrid of BM25 and dense search, answers with a local model served by Ollama, does arithmetic through a calculator tool and shows the pages it used. A second tool fetches live stock quotes from Finnhub when a key is configured.
 
-#### Author : Salazar Alan Ariel
+The repository includes the evaluation: page-level retrieval on the full FinQA test split and numeric accuracy of the local model under six context conditions, with every response stored.
 
-This folder is a self-contained application that builds on the retrieval techniques from [LLMs & RAG](../llms-and-rag/README.md): a financial Q&A chatbot grounded on the FinQA corpus, served through a Chainlit UI, and extended with live market data via Ollama tool calling and the Finnhub API.
+![Answer about JPMorgan Chase's 2010 annual report with its calculation and sources; the page with the cited figures is open beside it](docs/images/chat-answer.png)
 
-## Links
+## Results
 
-- **Repository (this folder on GitHub):** [NLP_portfolio_salazar_alan/tree/main/rag-financial-chatbot](https://github.com/alanslzrr/NLP_portfolio_salazar_alan/tree/main/rag-financial-chatbot)
-- **FinQA RAG dataset (Hugging Face):** [alanslzr/finqa-rag](https://huggingface.co/datasets/alanslzr/finqa-rag)
+### Retrieval
 
-## Objective
+All 1,147 test questions, searched against the 2,789 pages of the three splits. Values are percentages (MRR is a fraction) with 95 % bootstrap intervals over pages.
 
-On this lab i built a Retrieval-Augmented Generation (RAG) chatbot focused on financial question answering. the motivation is because on the main project of semester this is the topic. The system combines a curated financial corpus with a local LLM running on Ollama, and extends it with live market data through Ollama's tool calling feature and the Finnhub API.
+<!-- retrieval:start -->
+| Retrieval | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original: all-mpnet-base-v2, one uncut document per question | 10.0 (7.8-12.3) | 11.8 (9.4-14.2) | 15.6 (12.8-18.4) | 21.2 (18.0-24.4) | 0.131 (0.108-0.154) |
+| all-mpnet-base-v2, units | 21.9 (18.8-25.0) | 36.3 (32.6-39.9) | 41.6 (37.9-45.3) | 51.2 (47.5-54.8) | 0.318 (0.289-0.348) |
+| bge-small-en-v1.5, units | 35.9 (32.7-39.1) | 52.3 (48.5-56.0) | 59.9 (56.2-63.6) | 67.8 (64.5-71.1) | 0.468 (0.437-0.497) |
+| BM25, units | 47.3 (43.7-51.1) | 65.1 (61.7-68.6) | 72.3 (69.1-75.4) | 80.0 (77.2-82.8) | 0.586 (0.554-0.617) |
+| BM25 + bge-small, units | 49.5 (45.9-53.2) | 67.1 (63.6-70.6) | 74.3 (71.0-77.3) | 82.1 (79.4-84.8) | 0.609 (0.578-0.639) |
+| BM25 + bge-small, units, company given | 70.2 (66.6-73.6) | 90.6 (88.5-92.5) | 96.1 (94.6-97.5) | 99.0 (98.2-99.6) | 0.810 (0.787-0.833) |
+<!-- retrieval:end -->
 
-The main goal is to answer financial questions using real document evidence (not hallucinated facts), and optionally enrich those answers with real-time stock prices when the user asks for them.
+The hybrid index places the source page among the first three for 67.1 % of the questions, against 11.8 % for the index of the original version. Many FinQA questions do not name the company they refer to. When it is given, the figure is 90.6 %.
 
-## Architecture
+### Answers
 
-![RAG Pipeline](assets/rag_pipeline_noBg.svg)
+The same 120 test questions, chosen at random with a fixed seed, were asked in six conditions to `qwen3.5:9b`. An answer is correct when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes answers without a final figure. The *gold page* is the page from which the question was written. Latency is the time the model needed on an Apple M4 Pro with 24 GB of memory.
 
-The pipeline has three main stages:
+<!-- answers:start -->
+| Context | Accuracy | Abstained | Wrong | Gold page in context | Latency, median / p95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gold page given, whole | 76.7 (68.8-83.9) | 7.5 | 15.8 | 100 % | 4.9 s / 7.5 s |
+| Gold page given, cut to 1,500 characters | 25.8 (17.8-34.4) | 60.0 | 14.2 | 100 % | 2.8 s / 5.6 s |
+| Original pipeline: dense top 2, cut to 1,500 characters | 6.7 (2.5-11.4) | 73.3 | 20.0 | 13 % | 4.5 s / 7.6 s |
+| Hybrid top 3, whole pages | 43.3 (34.7-52.0) | 19.2 | 37.5 | 67 % | 9.5 s / 14.7 s |
+| Hybrid top 3, whole pages, company given | 64.2 (55.6-72.8) | 11.7 | 24.2 | 87 % | 10.2 s / 13.7 s |
+| Hybrid top 3 with the gold page removed | 12.5 (7.0-18.5) | 46.7 | 40.8 | 0 % | 10.8 s / 14.3 s |
+<!-- answers:end -->
 
-1. **Retrieval** - The user question is embedded with `all-mpnet-base-v2` and compared against the pre-computed FinQA embeddings using FAISS. The top-k most relevant documents are retrieved.
+![Share of correct, abstained and wrong answers in each condition](docs/images/answers.png)
 
-2. **Generation** - The retrieved documents are formatted into a prompt and sent to Ollama's `/api/chat` endpoint with the tool schema included. Ollama decides whether to answer directly or call a tool first.
+<!-- comparisons:start -->
+| Paired comparison, same questions | Difference in accuracy, points |
+| --- | ---: |
+| Whole page instead of the 1,500-character cut, gold page given | +50.8 (+40.8 to +61.0) |
+| New pipeline instead of the original | +36.7 (+27.1 to +45.8) |
+| Company given instead of open search | +20.8 (+13.0 to +28.8) |
+<!-- comparisons:end -->
 
-3. **Tool calling** - If the model decides it needs live market data, it calls `get_live_stock_snapshot(symbol)` which hits the Finnhub Quote API. The result is sent back to Ollama as a tool message, and the model generates the final answer incorporating the live data.
+- **Cutting the page is the largest loss.** With the same gold page, accuracy is 76.7 % when the model reads it whole and 25.8 % when it reads the 1,500-character extract used by the original version. In the whole test split that cut removes the table completely in 430 of the 864 questions whose evidence is in a table ([`results/corpus.json`](results/corpus.json)).
+- **The new pipeline answers more questions, and also gives more wrong answers.** It is correct in 43.3 % of the cases against 6.7 %. The original abstains in 73.3 %, so its share of wrong answers is lower: 20.0 % against 37.5 %.
+- **Abstention is unreliable.** When the gold page is removed from the search, the assistant reports that the answer is not found in 46.7 % of the cases and gives a wrong one in 40.8 %. The other 12.5 % are correct; in 10 of those 15 cases another page prints the same figures.
+- **The calculator did not raise accuracy.** On 30 dev questions with the gold page, 23 answers were correct with it and 23 without it; four outcomes changed, two in each direction ([`results/answers_dev.jsonl`](results/answers_dev.jsonl)). It is kept because it shows the operands of each result.
 
-![Tool Calling Flow](assets/tool_calling_noBg.svg)
+## How it works
 
-## Ollama Configuration
-
-I use Ollama as the local inference server. The model runs on `http://localhost:11434` and I chose `qwen3.5:9b` because it supports tool calling and runs well on consumer hardware.
-
-Key configuration choices:
-- **`stream: false`** for tool calling requests, because tool calls need the complete response to parse function arguments before executing them.
-- **`think: false`** to keep responses faster and avoid verbose reasoning output.
-- **Tool schema** follows the [Ollama tool calling format](https://docs.ollama.com/features/tool-calling), where tools are defined as JSON schemas and passed in the `tools` field of the chat request.
-
-The chat flow with tools uses two HTTP calls: the first sends the prompt with tools, and if the model returns `tool_calls`, I execute them and send a second request with the tool results appended as `role: "tool"` messages.
-
-References:
-- [Ollama API documentation](https://docs.ollama.com/api/chat)
-- [Ollama tool calling](https://docs.ollama.com/features/tool-calling)
-
-## Finnhub Integration
-
-I added a single tool called `get_live_stock_snapshot(symbol)` that calls the [Finnhub Quote endpoint](https://finnhub.io/docs/api/quote). It returns: current price, daily change (absolute and percent), open, high, low, and previous close.
-
-This tool is registered in the Ollama request as a JSON schema. The model decides autonomously when to call it based on the user's question. For example, if the user asks "What is the current price of AAPL?", the model will invoke the tool and incorporate the real-time data into its response.
-
-References:
-- [Finnhub API documentation](https://finnhub.io/docs/api)
-- [Finnhub Quote endpoint](https://finnhub.io/docs/api/quote)
-
-## Hugging Face Pipeline
-
-The FinQA dataset from IBM Research contains ~8k financial Q&A pairs extracted from real SEC filings. The raw dataset uses a legacy loading script that is no longer compatible with modern versions of the `datasets` library, so I download the JSON files directly from the [original GitHub repository](https://github.com/czyssrs/FinQA) and parse them manually.
-
-![Hugging Face Pipeline](assets/hf_pipeline_noBg.svg)
-
-The pipeline has two steps:
-
-1. **`prepare_finqa_dataset.py`** - Downloads the raw FinQA data, normalizes each example (serializes tables, joins text sections, extracts answers), and uploads the cleaned dataset to Hugging Face as [`alanslzr/finqa-rag`](https://huggingface.co/datasets/alanslzr/finqa-rag) on the `main` revision.
-
-2. **`push_embeddings_to_hugging_face.py`** - Loads the cleaned dataset, generates embeddings for each document using `all-mpnet-base-v2`, and uploads the result to the `embedded` revision. This revision includes an `embeddings` column that the app loads at startup and indexes with FAISS.
-
-By hosting both revisions on Hugging Face, the app can load the pre-computed embeddings at startup without recomputing them every time. Below we can see the final dataset hosted on Hugging Face, with columns for the question, answer, source split, FinQA ID, gold evidence, and the serialized text used for embedding.
-
-![Hugging Face Dataset](assets/hugging-face-dataset.png)
-
-## Value
-
-The final system combines three capabilities that make it more useful than a basic chatbot:
-
-- **Grounded answers** - Every response is backed by real financial documents from SEC filings. The model does not invent numbers or facts; it answers based on retrieved evidence.
-- **Live market data** - Through Ollama's tool calling and Finnhub, the model can fetch real-time stock prices when the user asks for them, bridging the gap between historical documents and current market conditions.
-- **Fully local inference** - The LLM runs entirely on Ollama, so there are no API costs for generation and no data leaves the machine.
-
-## Live Testing
-
-I tested the chatbot with different types of queries to verify both the RAG retrieval and the real-time tool calling.
-
-### Apple stock price
-
-In this example I asked the chatbot for the current price of Apple. The model called `get_live_stock_snapshot("AAPL")` through Finnhub and returned the price at $255.92, with a daily change of +$0.29 (+0.11%).
-
-![Apple price - Chainlit](assets/test-apple-price-chainlit.png)
-
-To verify the result, I compared it against the real Apple stock page at the same moment. The price, change, and percentage match exactly.
-
-![Apple price - Real](assets/test-apple-real-price.png)
-
-### Amazon stock price
-
-I also tested with Amazon. The chatbot returned a price of $209.77 with a decrease of -$0.80 (-0.38%) from the previous close of $210.57.
-
-![Amazon price - Chainlit](assets/test-amazon-price-chainlit.png)
-
-Again, comparing with the real Amazon stock page confirms the data is accurate and pulled in real time from Finnhub.
-
-![Amazon price - Real](assets/test-amazon-real-price.png)
-
-### RAG document retrieval
-
-In this example I asked "What financial trends are described in the context?" to test the RAG pipeline without triggering the Finnhub tool. The model retrieved relevant documents from the FinQA corpus and answered based on the financial context about institutional client services, market-making strategies, and mortgage market activities. No tool was called because the question was about historical document content, not live market data.
-
-![RAG test - Hugging Face data](assets/test-hugging-data-rag.png)
-
-## Setup
-
-### Environment variables
-
-Create a `.env` file:
-
-```bash
-HF_TOKEN=your_hugging_face_token # need some permision on the repo created 
-FINNHUB_API_KEY=your_finnhub_api_key #easy to obtain, not more than thre clicks
-OLLAMA_URL=http://localhost:11434
-OLLAMA_MODEL=qwen3.5:9b
+```mermaid
+flowchart LR
+  subgraph Preparation
+    A[FinQA, pinned commit] --> B[Distinct pages]
+    B --> C[Units: whole table,<br/>200-word text windows]
+    C --> D[(BM25 and vectors)]
+  end
+  subgraph Question
+    Q[Question and optional<br/>company or year] --> R[Score units]
+    D --> R
+    R --> P[Best unit per page,<br/>fused score, top 3 pages]
+    P --> M[Local model<br/>via Ollama]
+    M <--> T[Tools: calculate,<br/>live quote]
+    M --> U[Answer, calculations<br/>and source pages]
+  end
 ```
 
-### Install dependencies
+A page is indexed as one unit with its whole table and a few text windows made of whole sentences. Each unit carries the id of its parent page. Units are only searched: the model always receives the complete pages, so a table is never cut.
+
+| Module | Responsibility |
+| --- | --- |
+| [`data`](src/finqa_rag/data) | Pinned download with checksums, pages and questions |
+| [`chunking.py`](src/finqa_rag/chunking.py) | Table and text units with their parent page |
+| [`retrieval`](src/finqa_rag/retrieval) | BM25, embeddings, fusion, index files, company and year scope |
+| [`generation`](src/finqa_rag/generation) | Prompt, streaming Ollama client with timeouts, bounded tool loop, operand check |
+| [`tools`](src/finqa_rag/tools) | Exact calculator and Finnhub quote |
+| [`ui`](src/finqa_rag/ui) | Chainlit interface |
+| [`evaluation`](src/finqa_rag/evaluation) | Metrics, answer scoring, the original pipeline as baseline, report |
+
+## Quick start
+
+Requirements: [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and about 8 GB of free memory for the model.
 
 ```bash
-pip install -r requirements.txt
+ollama pull qwen3.5:9b          # 7.6 GB
+uv sync                         # Python 3.12 and locked dependencies
+uv run finqa-rag download       # FinQA, 104 MB, verified by checksum
+uv run finqa-rag index          # embeds 14,136 units
+uv run finqa-rag ui             # http://localhost:8000
 ```
 
-### Prepare the dataset
+A question can also be asked in the terminal:
 
 ```bash
-python -m text_embeddings_finance.prepare_finqa_dataset
-python -m text_embeddings_finance.push_embeddings_to_hugging_face
+uv run finqa-rag ask "What was the percentage change in Union Pacific's accrued wages and vacation from 2007 to 2008?"
+uv run finqa-rag ask "What was the percentage change in trading assets in debt and equity instruments between 2009 and 2010?" --company JPM --year 2010
 ```
 
-### Run Ollama
+Every setting has a default. To change one, copy [`.env.example`](.env.example) to `.env`. `FINNHUB_API_KEY` enables live quotes; without it the tool returns that quotes are disabled and the assistant says so.
 
-Use your local Ollama installation:
+The settings panel limits the search to one company, one year or both:
+
+![Settings panel with the company JPM and the annual report 2010 selected](docs/images/chat-scope.png)
+
+## Evaluation
 
 ```bash
-ollama pull qwen3.5:9b
+uv run finqa-rag evaluate corpus                       # duplicates, cut tables, label noise
+uv run finqa-rag evaluate retrieval --split dev        # grid behind the defaults
+uv run finqa-rag evaluate retrieval --split test       # table above
+uv run finqa-rag evaluate answers --split test --sample 120   # resumable, needs Ollama
+uv run finqa-rag report                                # tables and chart of this README
 ```
 
-### Run the app
+Choices were made on the dev split; the test split was scored with the result. [docs/evaluation.md](docs/evaluation.md) describes the conditions, the scoring rules, the reproduced original pipeline and the known problems of the data. Raw outputs are in [`results`](results): the rank of every test question, every model response with its tool calls, and the model digest, versions, seed and hardware.
+
+## Error analysis
+
+Causes of the questions that the three-page condition does not answer, obtained by comparing it with the gold-page condition on the same questions:
+
+<!-- failures:start -->
+| Three retrieved pages, questions not answered | Abstained | Wrong |
+| --- | ---: | ---: |
+| Gold page not among the three retrieved | 15 | 20 |
+| Gold page retrieved, also failed when it is the only page | 6 | 10 |
+| Gold page retrieved, correct when it is the only page | 2 | 15 |
+<!-- failures:end -->
+
+The questions lost only because of the extra pages, and the failures when the gold page is given, were read next to the page and the reference program. [`results/error_analysis.json`](results/error_analysis.json) has one note per case.
+
+<!-- lost:start -->
+| Correct with the gold page alone, not answered with three pages | Cases |
+| --- | ---: |
+| Used a figure of another company | 5 |
+| Used a figure from another annual report of the same company | 5 |
+| Misread the right page | 5 |
+| Abstained although the page has the figures | 2 |
+<!-- lost:end -->
+
+<!-- errors:start -->
+| Gold page given, cause of the failure | Cases |
+| --- | ---: |
+| Error in the question or in the reference answer | 9 |
+| Wrong row, column or period, or a figure left out | 5 |
+| Right figures, wrong quantity or formula | 5 |
+| Abstained although the page has the figures | 4 |
+| Question open to another reading that the page supports | 4 |
+| No final answer | 1 |
+<!-- errors:end -->
+
+## Limitations
+
+- **The assistant can state wrong figures.** The prompt asks for figures from the excerpts only, but nothing enforces it. After each answer the interface lists operands of the calculations that are not printed in the retrieved pages. This check does not detect a printed figure taken from the wrong row, year or company: in the three-page condition it flagged 1 of the 41 answers with a wrong figure.
+- **Questions that do not name a company are ambiguous.** The assistant may answer from the page of another filing that fits the question equally well.
+- **The corpus is FinQA, not full filings.** Each document is one page of a report from 1999 to 2019, and its running text is lower-cased by the dataset.
+- **Each question is independent.** Earlier messages of the conversation are not sent to the model.
+- **One model and one run per question were evaluated.** The answer sample is small, so differences of a few points between conditions are not meaningful.
+- **Live quotes were tested with stubbed responses only.** No Finnhub key was available for this version.
+
+## Network use
+
+Questions, filings and answers stay on the machine when Ollama runs locally. These requests leave it: the FinQA download, the embedding model from the Hugging Face Hub (set `HF_HUB_OFFLINE=1` after the first run to stop later checks), the ticker symbol sent to Finnhub when the quote tool is used with a key, and a KaTeX style sheet that the Chainlit page loads from jsDelivr.
+
+## Development
 
 ```bash
-chainlit run ui_chainlit.py
+uv run ruff format --check . && uv run ruff check .
+uv run mypy
+uv run pytest       # no network, dataset or model needed
 ```
 
----
+## Data and licence
 
-[← Back to portfolio](../README.md)
+The code is released under the [MIT License](LICENSE).
+
+The data is not stored in this repository, except for the test and dev questions quoted in `results`. FinQA is distributed by its authors under the MIT License, Copyright (c) 2021 Zhiyu Chen:
+
+> Zhiyu Chen, Wenhu Chen, Charese Smiley, Sameena Shah, Iana Borova, Dylan Langdon, Reema Moussa, Matt Beane, Ting-Hao Huang, Bryan Routledge and William Yang Wang. [FinQA: A Dataset of Numerical Reasoning over Financial Data](https://arxiv.org/abs/2109.00122). EMNLP 2021.
+
+`qwen3.5:9b`, `BAAI/bge-small-en-v1.5` and `all-mpnet-base-v2` are downloaded from their publishers under their own licences.
