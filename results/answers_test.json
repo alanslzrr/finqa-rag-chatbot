@@ -1,0 +1,405 @@
+{
+  "split": "test",
+  "seed": 2026,
+  "retrieved_pages": 3,
+  "generation": {
+    "model": "qwen3.5:9b",
+    "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "format": "safetensors",
+    "runner": "mlx",
+    "ollama": "0.40.25",
+    "thinking": false,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 16384,
+      "num_predict": 1500
+    }
+  },
+  "environment": {
+    "machine": "Apple M4 Pro",
+    "system": "Darwin 27.3.0",
+    "python": "3.12.13",
+    "memory": "24 GB",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "bm25s": "0.3.17",
+    "numpy": "2.5.5"
+  },
+  "conditions": {
+    "gold-page": {
+      "description": "Gold page given, whole",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 9,
+        "correct": 92,
+        "unparsed": 1,
+        "wrong": 18
+      },
+      "accuracy": {
+        "mean": 0.7667,
+        "low": 0.6875,
+        "high": 0.839
+      },
+      "strict_accuracy": 0.7333,
+      "abstention": {
+        "mean": 0.075,
+        "low": 0.0328,
+        "high": 0.123
+      },
+      "gold_page_in_context": {
+        "questions": 120,
+        "accuracy": 0.7667,
+        "abstention": 0.075
+      },
+      "gold_page_missing": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "latency_seconds": {
+        "median": 4.9,
+        "p95": 7.5
+      },
+      "median_prompt_tokens": 3308,
+      "used_calculator": 0.8583,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": 0.0
+    },
+    "gold-page-cut": {
+      "description": "Gold page given, cut to 1,500 characters",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 72,
+        "correct": 31,
+        "wrong": 17
+      },
+      "accuracy": {
+        "mean": 0.2583,
+        "low": 0.178,
+        "high": 0.3443
+      },
+      "strict_accuracy": 0.2417,
+      "abstention": {
+        "mean": 0.6,
+        "low": 0.5085,
+        "high": 0.6949
+      },
+      "gold_page_in_context": {
+        "questions": 120,
+        "accuracy": 0.2583,
+        "abstention": 0.6
+      },
+      "gold_page_missing": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "latency_seconds": {
+        "median": 2.8,
+        "p95": 5.6
+      },
+      "median_prompt_tokens": 1140,
+      "used_calculator": 0.375,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": 0.0
+    },
+    "original": {
+      "description": "Original pipeline: dense top 2, cut to 1,500 characters",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 88,
+        "correct": 8,
+        "unparsed": 1,
+        "wrong": 23
+      },
+      "accuracy": {
+        "mean": 0.0667,
+        "low": 0.0252,
+        "high": 0.1138
+      },
+      "strict_accuracy": 0.0583,
+      "abstention": {
+        "mean": 0.7333,
+        "low": 0.6434,
+        "high": 0.8083
+      },
+      "gold_page_in_context": {
+        "questions": 16,
+        "accuracy": 0.3125,
+        "abstention": 0.375
+      },
+      "gold_page_missing": {
+        "questions": 104,
+        "accuracy": 0.0288,
+        "abstention": 0.7885
+      },
+      "latency_seconds": {
+        "median": 4.5,
+        "p95": 7.6
+      },
+      "median_prompt_tokens": 1494,
+      "used_calculator": 0.0,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": null
+    },
+    "retrieved": {
+      "description": "Hybrid top 3, whole pages",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 23,
+        "correct": 52,
+        "unparsed": 4,
+        "wrong": 41
+      },
+      "accuracy": {
+        "mean": 0.4333,
+        "low": 0.3471,
+        "high": 0.5203
+      },
+      "strict_accuracy": 0.3917,
+      "abstention": {
+        "mean": 0.1917,
+        "low": 0.121,
+        "high": 0.265
+      },
+      "gold_page_in_context": {
+        "questions": 80,
+        "accuracy": 0.5875,
+        "abstention": 0.1
+      },
+      "gold_page_missing": {
+        "questions": 40,
+        "accuracy": 0.125,
+        "abstention": 0.375
+      },
+      "latency_seconds": {
+        "median": 9.5,
+        "p95": 14.7
+      },
+      "median_prompt_tokens": 6988,
+      "used_calculator": 0.7083,
+      "called_quote_tool": 0.025,
+      "calculation_with_unprinted_operand": 0.0118
+    },
+    "retrieved-company": {
+      "description": "Hybrid top 3, whole pages, company given",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 14,
+        "correct": 77,
+        "wrong": 29
+      },
+      "accuracy": {
+        "mean": 0.6417,
+        "low": 0.5556,
+        "high": 0.7281
+      },
+      "strict_accuracy": 0.5917,
+      "abstention": {
+        "mean": 0.1167,
+        "low": 0.0588,
+        "high": 0.175
+      },
+      "gold_page_in_context": {
+        "questions": 104,
+        "accuracy": 0.7212,
+        "abstention": 0.0673
+      },
+      "gold_page_missing": {
+        "questions": 16,
+        "accuracy": 0.125,
+        "abstention": 0.4375
+      },
+      "latency_seconds": {
+        "median": 10.2,
+        "p95": 13.7
+      },
+      "median_prompt_tokens": 6852,
+      "used_calculator": 0.775,
+      "called_quote_tool": 0.025,
+      "calculation_with_unprinted_operand": 0.0215
+    },
+    "absent": {
+      "description": "Hybrid top 3 with the gold page removed",
+      "questions": 120,
+      "outcomes": {
+        "abstained": 56,
+        "correct": 15,
+        "unparsed": 1,
+        "wrong": 48
+      },
+      "accuracy": {
+        "mean": 0.125,
+        "low": 0.0696,
+        "high": 0.1849
+      },
+      "strict_accuracy": 0.0917,
+      "abstention": {
+        "mean": 0.4667,
+        "low": 0.377,
+        "high": 0.5593
+      },
+      "gold_page_in_context": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "gold_page_missing": {
+        "questions": 120,
+        "accuracy": 0.125,
+        "abstention": 0.4667
+      },
+      "latency_seconds": {
+        "median": 10.8,
+        "p95": 14.3
+      },
+      "median_prompt_tokens": 5625,
+      "used_calculator": 0.45,
+      "called_quote_tool": 0.0917,
+      "calculation_with_unprinted_operand": 0.0185
+    }
+  },
+  "comparisons": [
+    {
+      "description": "Whole page instead of the 1,500-character cut, gold page given",
+      "questions": 120,
+      "mean": 0.5083,
+      "low": 0.4083,
+      "high": 0.6098
+    },
+    {
+      "description": "New pipeline instead of the original",
+      "questions": 120,
+      "mean": 0.3667,
+      "low": 0.2705,
+      "high": 0.4584
+    },
+    {
+      "description": "Company given instead of open search",
+      "questions": 120,
+      "mean": 0.2083,
+      "low": 0.1304,
+      "high": 0.288
+    }
+  ],
+  "retrieved_failures": {
+    "page_missing": {
+      "abstained": [
+        "AWK/2013/page_122.pdf-2",
+        "BDX/2018/page_106.pdf-3",
+        "DISH/2010/page_117.pdf-2",
+        "ETR/2016/page_23.pdf-2",
+        "HII/2015/page_121.pdf-3",
+        "HOLX/2007/page_126.pdf-1",
+        "HOLX/2007/page_93.pdf-1",
+        "JPM/2008/page_87.pdf-2",
+        "MAS/2012/page_26.pdf-1",
+        "MAS/2017/page_27.pdf-1",
+        "MRK/2013/page_3.pdf-1",
+        "RCL/2012/page_75.pdf-1",
+        "STT/2011/page_69.pdf-2",
+        "UNP/2011/page_24.pdf-2",
+        "ZBH/2015/page_57.pdf-1"
+      ],
+      "wrong": [
+        "ABMD/2007/page_78.pdf-1",
+        "ADBE/2008/page_74.pdf-1",
+        "ADBE/2008/page_74.pdf-4",
+        "AMT/2012/page_50.pdf-2",
+        "AWK/2012/page_117.pdf-3",
+        "BLK/2012/page_33.pdf-4",
+        "BLK/2014/page_120.pdf-2",
+        "CE/2016/page_19.pdf-2",
+        "ETFC/2011/page_144.pdf-1",
+        "ETR/2008/page_298.pdf-4",
+        "FBHS/2017/page_83.pdf-2",
+        "GPN/2013/page_92.pdf-2",
+        "GS/2014/page_40.pdf-2",
+        "HOLX/2006/page_71.pdf-1",
+        "HOLX/2009/page_127.pdf-4",
+        "HOLX/2009/page_151.pdf-3",
+        "LMT/2014/page_50.pdf-1",
+        "PKG/2013/page_88.pdf-2",
+        "SNA/2013/page_34.pdf-2",
+        "STT/2009/page_127.pdf-1"
+      ]
+    },
+    "fails_with_gold_page": {
+      "abstained": [
+        "C/2008/page_22.pdf-4",
+        "DISH/2011/page_122.pdf-3",
+        "HIG/2011/page_53.pdf-4",
+        "K/2013/page_23.pdf-1",
+        "MAR/2004/page_45.pdf-2",
+        "SYY/2006/page_71.pdf-2"
+      ],
+      "wrong": [
+        "AMT/2003/page_102.pdf-4",
+        "AMT/2006/page_104.pdf-3",
+        "AMT/2007/page_29.pdf-4",
+        "AWK/2014/page_121.pdf-3",
+        "ECL/2017/page_79.pdf-2",
+        "FIS/2016/page_31.pdf-4",
+        "HWM/2018/page_96.pdf-2",
+        "JPM/2009/page_175.pdf-1",
+        "STT/2007/page_111.pdf-4",
+        "STT/2009/page_25.pdf-2"
+      ]
+    },
+    "lost_among_pages": {
+      "abstained": [
+        "AAL/2013/page_18.pdf-1",
+        "ABC/2005/page_49.pdf-1"
+      ],
+      "wrong": [
+        "AMAT/2013/page_37.pdf-1",
+        "AWK/2017/page_148.pdf-2",
+        "CME/2017/page_89.pdf-2",
+        "INTC/2015/page_41.pdf-4",
+        "IP/2006/page_30.pdf-2",
+        "IP/2006/page_35.pdf-1",
+        "JKHY/2017/page_26.pdf-2",
+        "K/2006/page_52.pdf-2",
+        "LMT/2014/page_91.pdf-3",
+        "MRO/2003/page_45.pdf-3",
+        "PNC/2015/page_93.pdf-2",
+        "PPG/2006/page_42.pdf-4",
+        "SLG/2011/page_91.pdf-2",
+        "UNP/2010/page_21.pdf-3",
+        "ZBH/2009/page_58.pdf-2"
+      ]
+    }
+  },
+  "gold_page_failures": [
+    "AMT/2003/page_102.pdf-4",
+    "AMT/2006/page_104.pdf-3",
+    "AMT/2007/page_29.pdf-4",
+    "AMT/2012/page_50.pdf-2",
+    "AWK/2014/page_121.pdf-3",
+    "BLK/2012/page_33.pdf-4",
+    "BLK/2014/page_120.pdf-2",
+    "C/2008/page_22.pdf-4",
+    "CE/2016/page_19.pdf-2",
+    "DISH/2011/page_122.pdf-3",
+    "ECL/2017/page_79.pdf-2",
+    "ETFC/2011/page_144.pdf-1",
+    "ETR/2016/page_23.pdf-2",
+    "FBHS/2017/page_83.pdf-2",
+    "FIS/2016/page_31.pdf-4",
+    "HIG/2011/page_53.pdf-4",
+    "HOLX/2006/page_71.pdf-1",
+    "HOLX/2007/page_126.pdf-1",
+    "HWM/2018/page_96.pdf-2",
+    "JPM/2009/page_175.pdf-1",
+    "K/2013/page_23.pdf-1",
+    "MAR/2004/page_45.pdf-2",
+    "MAS/2012/page_26.pdf-1",
+    "STT/2007/page_111.pdf-4",
+    "STT/2009/page_127.pdf-1",
+    "STT/2009/page_25.pdf-2",
+    "SYY/2006/page_71.pdf-2",
+    "UNP/2018/page_74.pdf-2"
+  ]
+}
