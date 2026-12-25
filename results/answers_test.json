@@ -33,24 +33,24 @@
       "questions": 120,
       "outcomes": {
         "abstained": 9,
-        "correct": 92,
+        "correct": 91,
         "unparsed": 1,
-        "wrong": 18
+        "wrong": 19
       },
       "accuracy": {
-        "mean": 0.7667,
-        "low": 0.6875,
-        "high": 0.839
+        "mean": 0.758333,
+        "low": 0.677376,
+        "high": 0.831968
       },
-      "strict_accuracy": 0.7333,
+      "strict_accuracy": 0.733333,
       "abstention": {
         "mean": 0.075,
-        "low": 0.0328,
-        "high": 0.123
+        "low": 0.03278,
+        "high": 0.122951
       },
       "gold_page_in_context": {
         "questions": 120,
-        "accuracy": 0.7667,
+        "accuracy": 0.758333,
         "abstention": 0.075
       },
       "gold_page_missing": {
@@ -63,9 +63,13 @@
         "p95": 7.5
       },
       "median_prompt_tokens": 3308,
-      "used_calculator": 0.8583,
+      "used_calculator": 0.858333,
       "called_quote_tool": 0.0,
-      "calculation_with_unprinted_operand": 0.0
+      "calculation_with_unprinted_operand": 0.0,
+      "wrong_figures": {
+        "questions": 19,
+        "with_unprinted_operand": 0
+      }
     },
     "gold-page-cut": {
       "description": "Gold page given, cut to 1,500 characters",
@@ -76,19 +80,19 @@
         "wrong": 17
       },
       "accuracy": {
-        "mean": 0.2583,
-        "low": 0.178,
-        "high": 0.3443
+        "mean": 0.258333,
+        "low": 0.177966,
+        "high": 0.344262
       },
-      "strict_accuracy": 0.2417,
+      "strict_accuracy": 0.241667,
       "abstention": {
         "mean": 0.6,
-        "low": 0.5085,
-        "high": 0.6949
+        "low": 0.508471,
+        "high": 0.694915
       },
       "gold_page_in_context": {
         "questions": 120,
-        "accuracy": 0.2583,
+        "accuracy": 0.258333,
         "abstention": 0.6
       },
       "gold_page_missing": {
@@ -103,7 +107,11 @@
       "median_prompt_tokens": 1140,
       "used_calculator": 0.375,
       "called_quote_tool": 0.0,
-      "calculation_with_unprinted_operand": 0.0
+      "calculation_with_unprinted_operand": 0.0,
+      "wrong_figures": {
+        "questions": 17,
+        "with_unprinted_operand": 0
+      }
     },
     "original": {
       "description": "Original pipeline: dense top 2, cut to 1,500 characters",
@@ -115,15 +123,15 @@
         "wrong": 23
       },
       "accuracy": {
-        "mean": 0.0667,
-        "low": 0.0252,
-        "high": 0.1138
+        "mean": 0.066667,
+        "low": 0.02521,
+        "high": 0.113821
       },
-      "strict_accuracy": 0.0583,
+      "strict_accuracy": 0.058333,
       "abstention": {
-        "mean": 0.7333,
-        "low": 0.6434,
-        "high": 0.8083
+        "mean": 0.733333,
+        "low": 0.643448,
+        "high": 0.808333
       },
       "gold_page_in_context": {
         "questions": 16,
@@ -132,8 +140,8 @@
       },
       "gold_page_missing": {
         "questions": 104,
-        "accuracy": 0.0288,
-        "abstention": 0.7885
+        "accuracy": 0.028846,
+        "abstention": 0.788462
       },
       "latency_seconds": {
         "median": 4.5,
@@ -142,7 +150,11 @@
       "median_prompt_tokens": 1494,
       "used_calculator": 0.0,
       "called_quote_tool": 0.0,
-      "calculation_with_unprinted_operand": null
+      "calculation_with_unprinted_operand": null,
+      "wrong_figures": {
+        "questions": 23,
+        "with_unprinted_operand": 0
+      }
     },
     "retrieved": {
       "description": "Hybrid top 3, whole pages",
@@ -154,15 +166,15 @@
         "wrong": 41
       },
       "accuracy": {
-        "mean": 0.4333,
-        "low": 0.3471,
-        "high": 0.5203
+        "mean": 0.433333,
+        "low": 0.347058,
+        "high": 0.520325
       },
-      "strict_accuracy": 0.3917,
+      "strict_accuracy": 0.391667,
       "abstention": {
-        "mean": 0.1917,
-        "low": 0.121,
-        "high": 0.265
+        "mean": 0.191667,
+        "low": 0.120968,
+        "high": 0.264957
       },
       "gold_page_in_context": {
         "questions": 80,
@@ -179,33 +191,37 @@
         "p95": 14.7
       },
       "median_prompt_tokens": 6988,
-      "used_calculator": 0.7083,
+      "used_calculator": 0.708333,
       "called_quote_tool": 0.025,
-      "calculation_with_unprinted_operand": 0.0118
+      "calculation_with_unprinted_operand": 0.011765,
+      "wrong_figures": {
+        "questions": 41,
+        "with_unprinted_operand": 1
+      }
     },
     "retrieved-company": {
       "description": "Hybrid top 3, whole pages, company given",
       "questions": 120,
       "outcomes": {
         "abstained": 14,
-        "correct": 77,
-        "wrong": 29
+        "correct": 76,
+        "wrong": 30
       },
       "accuracy": {
-        "mean": 0.6417,
-        "low": 0.5556,
-        "high": 0.7281
+        "mean": 0.633333,
+        "low": 0.547826,
+        "high": 0.720363
       },
-      "strict_accuracy": 0.5917,
+      "strict_accuracy": 0.591667,
       "abstention": {
-        "mean": 0.1167,
-        "low": 0.0588,
+        "mean": 0.116667,
+        "low": 0.058824,
         "high": 0.175
       },
       "gold_page_in_context": {
         "questions": 104,
-        "accuracy": 0.7212,
-        "abstention": 0.0673
+        "accuracy": 0.711538,
+        "abstention": 0.067308
       },
       "gold_page_missing": {
         "questions": 16,
@@ -219,7 +235,11 @@
       "median_prompt_tokens": 6852,
       "used_calculator": 0.775,
       "called_quote_tool": 0.025,
-      "calculation_with_unprinted_operand": 0.0215
+      "calculation_with_unprinted_operand": 0.021505,
+      "wrong_figures": {
+        "questions": 30,
+        "with_unprinted_operand": 0
+      }
     },
     "absent": {
       "description": "Hybrid top 3 with the gold page removed",
@@ -232,14 +252,14 @@
       },
       "accuracy": {
         "mean": 0.125,
-        "low": 0.0696,
-        "high": 0.1849
+        "low": 0.06955,
+        "high": 0.184874
       },
-      "strict_accuracy": 0.0917,
+      "strict_accuracy": 0.091667,
       "abstention": {
-        "mean": 0.4667,
-        "low": 0.377,
-        "high": 0.5593
+        "mean": 0.466667,
+        "low": 0.377049,
+        "high": 0.559322
       },
       "gold_page_in_context": {
         "questions": 0,
@@ -249,7 +269,7 @@
       "gold_page_missing": {
         "questions": 120,
         "accuracy": 0.125,
-        "abstention": 0.4667
+        "abstention": 0.466667
       },
       "latency_seconds": {
         "median": 10.8,
@@ -257,31 +277,47 @@
       },
       "median_prompt_tokens": 5625,
       "used_calculator": 0.45,
-      "called_quote_tool": 0.0917,
-      "calculation_with_unprinted_operand": 0.0185
+      "called_quote_tool": 0.091667,
+      "calculation_with_unprinted_operand": 0.018519,
+      "wrong_figures": {
+        "questions": 48,
+        "with_unprinted_operand": 1
+      }
     }
   },
   "comparisons": [
     {
       "description": "Whole page instead of the 1,500-character cut, gold page given",
+      "condition": "gold-page",
+      "reference": "gold-page-cut",
       "questions": 120,
-      "mean": 0.5083,
-      "low": 0.4083,
-      "high": 0.6098
+      "correct_only_in_condition": 62,
+      "correct_only_in_reference": 2,
+      "mean": 0.5,
+      "low": 0.401639,
+      "high": 0.601695
     },
     {
       "description": "New pipeline instead of the original",
+      "condition": "retrieved",
+      "reference": "original",
       "questions": 120,
-      "mean": 0.3667,
-      "low": 0.2705,
-      "high": 0.4584
+      "correct_only_in_condition": 48,
+      "correct_only_in_reference": 4,
+      "mean": 0.366667,
+      "low": 0.270452,
+      "high": 0.458383
     },
     {
       "description": "Company given instead of open search",
+      "condition": "retrieved-company",
+      "reference": "retrieved",
       "questions": 120,
-      "mean": 0.2083,
-      "low": 0.1304,
-      "high": 0.288
+      "correct_only_in_condition": 27,
+      "correct_only_in_reference": 3,
+      "mean": 0.2,
+      "low": 0.121946,
+      "high": 0.277323
     }
   ],
   "retrieved_failures": {
@@ -377,6 +413,7 @@
     "AMT/2006/page_104.pdf-3",
     "AMT/2007/page_29.pdf-4",
     "AMT/2012/page_50.pdf-2",
+    "AWK/2012/page_117.pdf-3",
     "AWK/2014/page_121.pdf-3",
     "BLK/2012/page_33.pdf-4",
     "BLK/2014/page_120.pdf-2",
@@ -401,5 +438,22 @@
     "STT/2009/page_25.pdf-2",
     "SYY/2006/page_71.pdf-2",
     "UNP/2018/page_74.pdf-2"
+  ],
+  "correct_without_gold_page": [
+    "AAL/2014/page_15.pdf-2",
+    "AAL/2016/page_8.pdf-4",
+    "ADI/2011/page_61.pdf-1",
+    "AMT/2003/page_102.pdf-2",
+    "AMT/2014/page_160.pdf-4",
+    "AWK/2013/page_122.pdf-3",
+    "DRE/2005/page_30.pdf-1",
+    "ETR/2016/page_150.pdf-2",
+    "GS/2013/page_149.pdf-1",
+    "MAS/2012/page_26.pdf-2",
+    "MRO/2017/page_96.pdf-4",
+    "PNC/2012/page_247.pdf-1",
+    "SNA/2013/page_34.pdf-3",
+    "STT/2009/page_127.pdf-3",
+    "UNP/2015/page_56.pdf-2"
   ]
 }
