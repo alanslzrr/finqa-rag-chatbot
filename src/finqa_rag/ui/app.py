@@ -141,6 +141,9 @@ async def send_sources(hits: list[Hit], message_id: str) -> None:
 
 @cl.on_message
 async def answer(message: cl.Message) -> None:
+    # An empty list closes the panel. Without this, a page of the previous question would stay
+    # open beside an answer that has another source or none.
+    await cl.ElementSidebar.set_elements([])
     try:
         hits = await search(message.content)
     except FileNotFoundError as error:
