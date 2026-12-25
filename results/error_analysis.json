@@ -1,0 +1,334 @@
+{
+  "method": "Every answer was read next to its page and reference program and given one cause.",
+  "gold_page": {
+    "categories": {
+      "faulty": "Error in the question or in the reference answer",
+      "wrong_figure": "Wrong row, column or period, or a figure left out",
+      "wrong_calculation": "Right figures, wrong quantity or formula",
+      "abstained": "Abstained although the page has the figures",
+      "ambiguous": "Question open to another reading that the page supports",
+      "no_final_answer": "No final answer"
+    },
+    "cases": [
+      {
+        "question_id": "HOLX/2006/page_71.pdf-1",
+        "category": "abstained",
+        "note": "Asks for a market price; options times exercise price is on the page."
+      },
+      {
+        "question_id": "AMT/2007/page_29.pdf-4",
+        "category": "ambiguous",
+        "note": "Used 57,100 sq ft from the text; the reference uses 57,800 from the table."
+      },
+      {
+        "question_id": "BLK/2014/page_120.pdf-2",
+        "category": "wrong_figure",
+        "note": "Left out 2015 when adding the commitments due by 2017."
+      },
+      {
+        "question_id": "BLK/2012/page_33.pdf-4",
+        "category": "faulty",
+        "note": "The question asks for long-term debt; the reference uses long-term assets under management."
+      },
+      {
+        "question_id": "STT/2009/page_25.pdf-2",
+        "category": "faulty",
+        "note": "Answered -22.58 %; the program divides by the later year and the written answer is truncated to -22 %."
+      },
+      {
+        "question_id": "C/2008/page_22.pdf-4",
+        "category": "wrong_figure",
+        "note": "Added a gain of another transaction, 729, instead of the 2006 total, 123."
+      },
+      {
+        "question_id": "SYY/2006/page_71.pdf-2",
+        "category": "faulty",
+        "note": "The question asks for July 2006 to July 2007; the reference uses fiscal 2005 and 2006."
+      },
+      {
+        "question_id": "AWK/2014/page_121.pdf-3",
+        "category": "faulty",
+        "note": "The question asks for the increase from 2014 to 2014."
+      },
+      {
+        "question_id": "ETR/2016/page_23.pdf-2",
+        "category": "wrong_calculation",
+        "note": "Gave a percentage instead of the net change."
+      },
+      {
+        "question_id": "ETFC/2011/page_144.pdf-1",
+        "category": "no_final_answer",
+        "note": "Repeated the same calculation until the call limit, with the ratio as a percentage."
+      },
+      {
+        "question_id": "MAR/2004/page_45.pdf-2",
+        "category": "faulty",
+        "note": "The question asks for 2014; the page and the reference are of 2004."
+      },
+      {
+        "question_id": "HWM/2018/page_96.pdf-2",
+        "category": "wrong_calculation",
+        "note": "Multiplied a price difference by one share count instead of comparing two products."
+      },
+      {
+        "question_id": "AMT/2003/page_102.pdf-4",
+        "category": "faulty",
+        "note": "Answered the coupon, 6.25 %; the reference divides accrued interest by principal."
+      },
+      {
+        "question_id": "FIS/2016/page_31.pdf-4",
+        "category": "wrong_calculation",
+        "note": "Gave the final value of the investment instead of the gain."
+      },
+      {
+        "question_id": "STT/2009/page_127.pdf-1",
+        "category": "faulty",
+        "note": "The question asks for repurchases; the reference multiplies warrants by their exercise price."
+      },
+      {
+        "question_id": "FBHS/2017/page_83.pdf-2",
+        "category": "ambiguous",
+        "note": "The question names no years; answered 2015 to 2016, the reference uses 2016 to 2017."
+      },
+      {
+        "question_id": "AMT/2006/page_104.pdf-3",
+        "category": "ambiguous",
+        "note": "Answered the change from 2005 to 2006; the reference is the ratio of both balances."
+      },
+      {
+        "question_id": "MAS/2012/page_26.pdf-1",
+        "category": "abstained",
+        "note": "The authorised and remaining share counts are on the page."
+      },
+      {
+        "question_id": "HIG/2011/page_53.pdf-4",
+        "category": "faulty",
+        "note": "The question asks for reinsurance accounts; the reference uses increases in asbestos reserves."
+      },
+      {
+        "question_id": "CE/2016/page_19.pdf-2",
+        "category": "wrong_calculation",
+        "note": "Gave a percentage instead of the net change."
+      },
+      {
+        "question_id": "JPM/2009/page_175.pdf-1",
+        "category": "wrong_figure",
+        "note": "Subtracted derivative receivables instead of trading liabilities."
+      },
+      {
+        "question_id": "ECL/2017/page_79.pdf-2",
+        "category": "ambiguous",
+        "note": "Divided by total consideration, 798.3; the reference uses net consideration, 605.5."
+      },
+      {
+        "question_id": "DISH/2011/page_122.pdf-3",
+        "category": "abstained",
+        "note": "Current assets and liabilities are in the purchase price allocation."
+      },
+      {
+        "question_id": "AMT/2012/page_50.pdf-2",
+        "category": "abstained",
+        "note": "Calculated the reference value and rejected it because the price excludes fees."
+      },
+      {
+        "question_id": "STT/2007/page_111.pdf-4",
+        "category": "faulty",
+        "note": "Answered 10.34 %; the program returns the absolute change and the written answer is rounded to 10 %."
+      },
+      {
+        "question_id": "K/2013/page_23.pdf-1",
+        "category": "wrong_calculation",
+        "note": "Applied the growth rate to 2012 instead of 2013."
+      },
+      {
+        "question_id": "HOLX/2007/page_126.pdf-1",
+        "category": "wrong_figure",
+        "note": "Left goodwill out of the sum of intangible assets."
+      },
+      {
+        "question_id": "UNP/2018/page_74.pdf-2",
+        "category": "wrong_figure",
+        "note": "Read the operating lease column instead of capital leases."
+      }
+    ]
+  },
+  "lost_among_pages": {
+    "categories": {
+      "other_company": "Used a figure of another company",
+      "other_filing": "Used a figure from another annual report of the same company",
+      "right_page": "Misread the right page",
+      "abstained": "Abstained although the page has the figures"
+    },
+    "cases": [
+      {
+        "question_id": "CME/2017/page_89.pdf-2",
+        "category": "other_company",
+        "note": "The question names no company; answered with the tax rates of AES."
+      },
+      {
+        "question_id": "K/2006/page_52.pdf-2",
+        "category": "other_company",
+        "note": "Averaged two years of K and one of BLL."
+      },
+      {
+        "question_id": "ZBH/2009/page_58.pdf-2",
+        "category": "other_company",
+        "note": "The question names no company; answered with the table of MS."
+      },
+      {
+        "question_id": "PPG/2006/page_42.pdf-4",
+        "category": "other_company",
+        "note": "The question names no company; answered with the warranty reserve of ABMD."
+      },
+      {
+        "question_id": "UNP/2010/page_21.pdf-3",
+        "category": "other_company",
+        "note": "Added share purchases of three companies."
+      },
+      {
+        "question_id": "MRO/2003/page_45.pdf-3",
+        "category": "other_filing",
+        "note": "Took the last year from the 2008 report."
+      },
+      {
+        "question_id": "LMT/2014/page_91.pdf-3",
+        "category": "other_filing",
+        "note": "Took 2016 from the 2015 report, which revised the estimate."
+      },
+      {
+        "question_id": "INTC/2015/page_41.pdf-4",
+        "category": "other_filing",
+        "note": "The question names no year; answered with the 2013 report."
+      },
+      {
+        "question_id": "JKHY/2017/page_26.pdf-2",
+        "category": "other_filing",
+        "note": "The question names no year; answered with the 2019 report."
+      },
+      {
+        "question_id": "IP/2006/page_30.pdf-2",
+        "category": "other_filing",
+        "note": "Divided by the 2005 total of the 2005 report, later restated."
+      },
+      {
+        "question_id": "IP/2006/page_35.pdf-1",
+        "category": "right_page",
+        "note": "Divided by the subtotal, 988, instead of the total, 1,009."
+      },
+      {
+        "question_id": "PNC/2015/page_93.pdf-2",
+        "category": "right_page",
+        "note": "Stated the right total and divided by the sum of two rows."
+      },
+      {
+        "question_id": "AMAT/2013/page_37.pdf-1",
+        "category": "right_page",
+        "note": "Gave the final value of the investment instead of the gain."
+      },
+      {
+        "question_id": "AWK/2017/page_148.pdf-2",
+        "category": "right_page",
+        "note": "Read average borrowings of 2016 instead of maximum borrowings."
+      },
+      {
+        "question_id": "SLG/2011/page_91.pdf-2",
+        "category": "right_page",
+        "note": "Wrote 1.6 million as 16,000,000 in the calculation."
+      },
+      {
+        "question_id": "AAL/2013/page_18.pdf-1",
+        "category": "abstained",
+        "note": "Quoted the 2012 figure and then stated that it was missing."
+      },
+      {
+        "question_id": "ABC/2005/page_49.pdf-1",
+        "category": "abstained",
+        "note": "Paired the severance costs of ABC with the net income of UA and then gave up."
+      }
+    ]
+  },
+  "correct_without_gold_page": {
+    "categories": {
+      "same_figures": "Another page prints the same figures",
+      "similar_figure": "Similar figure of another year or report, within the tolerance",
+      "unrelated": "Unrelated figures"
+    },
+    "cases": [
+      {
+        "question_id": "PNC/2012/page_247.pdf-1",
+        "category": "same_figures",
+        "note": "The 2013 report prints the 2012 figures."
+      },
+      {
+        "question_id": "MRO/2017/page_96.pdf-4",
+        "category": "same_figures",
+        "note": "The 2018 report prints the 2016 rates."
+      },
+      {
+        "question_id": "SNA/2013/page_34.pdf-3",
+        "category": "same_figures",
+        "note": "The 2012 report prints both index values."
+      },
+      {
+        "question_id": "STT/2009/page_127.pdf-3",
+        "category": "same_figures",
+        "note": "Another page of the 2009 report prints the pre-tax losses."
+      },
+      {
+        "question_id": "GS/2013/page_149.pdf-1",
+        "category": "same_figures",
+        "note": "Another page of 2013 and the 2012 report print both balances."
+      },
+      {
+        "question_id": "DRE/2005/page_30.pdf-1",
+        "category": "same_figures",
+        "note": "The 2004 report prints both gains."
+      },
+      {
+        "question_id": "ETR/2016/page_150.pdf-2",
+        "category": "same_figures",
+        "note": "An earlier report describes the same bond issue."
+      },
+      {
+        "question_id": "AAL/2014/page_15.pdf-2",
+        "category": "similar_figure",
+        "note": "Used the headcount of 2015, within the tolerance."
+      },
+      {
+        "question_id": "AWK/2013/page_122.pdf-3",
+        "category": "same_figures",
+        "note": "The 2012 report prints both figures."
+      },
+      {
+        "question_id": "UNP/2015/page_56.pdf-2",
+        "category": "similar_figure",
+        "note": "Used the route miles of 2014, within the tolerance."
+      },
+      {
+        "question_id": "ADI/2011/page_61.pdf-1",
+        "category": "same_figures",
+        "note": "Earlier reports describe the same swap."
+      },
+      {
+        "question_id": "AMT/2003/page_102.pdf-2",
+        "category": "similar_figure",
+        "note": "Used the slightly different maturities of an adjacent report, within the tolerance."
+      },
+      {
+        "question_id": "AAL/2016/page_8.pdf-4",
+        "category": "similar_figure",
+        "note": "Used the headcount of 2015, within the tolerance."
+      },
+      {
+        "question_id": "AMT/2014/page_160.pdf-4",
+        "category": "unrelated",
+        "note": "Yes or no question answered with the expenses of two other companies."
+      },
+      {
+        "question_id": "MAS/2012/page_26.pdf-2",
+        "category": "same_figures",
+        "note": "Another company prints the same index values."
+      }
+    ]
+  }
+}
