@@ -21,6 +21,14 @@ QUOTE = {"c": 255.92, "d": 0.29, "dp": 0.1134, "o": 254.1, "h": 256.2, "l": 253.
         ("sum(1, 2, 3) / 3", 2),
         ("max(1, 5) - min(4, 2)", 3),
         ("abs(-7)", 7),
+        ("max(100, 200)", 200),
+        ("sum(126, 111, 112)", 349),
+        ("max(1016, 1135)", 1135),
+        ("max(1,5)", 5),  # one digit after the comma cannot be a thousands group
+        ("max(1234,5678)", 5678),
+        ("1,016 + max(2, 3)", 1019),
+        ("max((5,829 - 5,735), 3)", 94),  # the inner parentheses are not an argument list
+        ("abs(5,735 - 5,829)", 94),  # abs takes a single argument
     ],
 )
 def test_calculate(expression: str, value: float) -> None:
@@ -45,6 +53,27 @@ def test_calculate(expression: str, value: float) -> None:
 def test_calculate_rejects(expression: str) -> None:
     with pytest.raises(CalculationError):
         calculate(expression)
+
+
+@pytest.mark.parametrize(
+    ("expression", "function"),
+    [
+        ("max(100,200)", "max"),
+        ("sum(126,111,112)", "sum"),
+        ("min(119,860)", "min"),
+        ("max(1,016, 1,135)", "max"),
+        ("max(1,016, 2)", "max"),
+        ("2 * sum (1,016,200)", "sum"),
+        ("max(abs(-3), 1,016)", "max"),
+    ],
+)
+async def test_an_ambiguous_comma_is_rejected_with_an_explanation(
+    expression: str, function: str
+) -> None:
+    result = await CalculatorTool().run({"expression": expression})
+    assert not result.ok
+    assert f"ambiguous inside {function}()" in result.content
+    assert "put a space after each comma" in result.content
 
 
 async def test_calculator_reports_a_rejected_expression() -> None:

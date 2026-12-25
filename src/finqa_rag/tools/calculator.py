@@ -22,6 +22,8 @@ _FUNCTIONS: dict[str, Callable[[list[float]], float]] = {
     "sum": math.fsum,
 }
 _MAX_LENGTH = 300
+_SEPARATOR = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_LIST_CALL = re.compile(rf"\b({'|'.join(_FUNCTIONS)})\s*$")
 
 
 class CalculationError(ValueError):
@@ -52,13 +54,39 @@ def _evaluate(node: ast.expr) -> float:
     )
 
 
+def _remove_thousands_separators(text: str) -> str:
+    """Join ``5,829`` into ``5829``, except where the comma may separate two arguments."""
+    kept: list[str] = []
+    calls: list[str | None] = []  # function of each open parenthesis, if it takes a list
+    for position, character in enumerate(text):
+        if character == "(":
+            call = _LIST_CALL.search(text, 0, position)
+            calls.append(call[1] if call else None)
+        elif character == ")" and calls:
+            calls.pop()
+        elif character == "," and _SEPARATOR.match(text, position):
+            if calls and calls[-1]:
+                raise CalculationError(
+                    f"a comma between digits is ambiguous inside {calls[-1]}(); write numbers "
+                    "without thousands separators and put a space after each comma, as in "
+                    f"{calls[-1]}(1016, 1135)"
+                )
+            continue
+        kept.append(character)
+    return "".join(kept)
+
+
 def calculate(expression: str) -> float:
-    """Evaluate an arithmetic expression; ``$``, thousands separators and ``%`` are accepted."""
+    """Evaluate an arithmetic expression; ``$``, thousands separators and ``%`` are accepted.
+
+    Inside ``min``, ``max`` and ``sum`` a comma separates arguments, so ``max(100,200)`` could be
+    one number or two and is rejected.
+    """
     if len(expression) > _MAX_LENGTH:
         raise CalculationError(f"the expression is longer than {_MAX_LENGTH} characters")
     text = expression.replace("$", "").replace("\u2212", "-").replace("\u00d7", "*")
     text = text.replace("\u00f7", "/").replace("^", "**")
-    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
+    text = _remove_thousands_separators(text)
     text = re.sub(r"(\d+(?:\.\d+)?|\.\d+)\s*%", r"(\1/100)", text)
     try:
         result = _evaluate(ast.parse(text.strip(), mode="eval").body)
