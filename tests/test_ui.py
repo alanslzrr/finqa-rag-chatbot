@@ -28,6 +28,7 @@ class Screen:
     """What the browser would show: messages, attached pages and the side panel."""
 
     messages: list[str] = field(default_factory=list)
+    removed: list[str] = field(default_factory=list)
     attached: list[tuple[str, str, str]] = field(default_factory=list)
     panel: list[tuple[str, str]] = field(default_factory=list)
     title: str = ""
@@ -75,6 +76,9 @@ def screen(app: ModuleType, monkeypatch: pytest.MonkeyPatch) -> Screen:
 
         async def send(self) -> None:
             shown.messages.append(self.content)
+
+        async def remove(self) -> None:
+            shown.removed.append(self.content)
 
     class FakeStep:
         def __init__(self, **_: Any) -> None: ...
@@ -147,3 +151,18 @@ async def test_panel_of_the_previous_question_is_closed(
     await reply(app, monkeypatch, HITS, ModelUnavailableError("No Ollama server answers."))
     assert screen.messages[-1] == "No Ollama server answers."
     assert screen.panel == []
+
+
+async def test_a_draft_before_a_tool_call_is_not_shown_twice(
+    app: ModuleType, screen: Screen, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    call = ToolUsed(ToolCall("calculate", {"expression": "46 + 8"}), ToolResult(True, "54"))
+    completed = Completed("Owned: 46\n\nTotal: 54", [call])
+    events = (TextDelta("Owned: 46"), call, TextDelta("\n\n"), TextDelta("Total: 54"), completed)
+    await reply(app, monkeypatch, [], *events)
+    assert screen.removed == ["Owned: 46"]
+    assert screen.messages[0].startswith("Total: 54")
+
+    # Without any text after the call, the draft is the answer.
+    await reply(app, monkeypatch, [], TextDelta("Total: 54"), call, Completed("Total: 54", [call]))
+    assert screen.messages[-1].startswith("Total: 54")

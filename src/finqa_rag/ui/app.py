@@ -157,8 +157,13 @@ async def answer(message: cl.Message) -> None:
             async for event in build_assistant(settings, client).stream(message.content, pages):
                 match event:
                     case TextDelta(text=text):
-                        await reply.stream_token(text)
+                        # The model separates text around a tool call with blank lines.
+                        await reply.stream_token(text if reply.content else text.lstrip())
                     case ToolUsed():
+                        if reply.content:
+                            # The model repeats its draft after the call, below the tool step.
+                            await reply.remove()
+                            reply = cl.Message(content="")
                         await show_tool(event)
                     case Completed():
                         completed = event
@@ -166,6 +171,8 @@ async def answer(message: cl.Message) -> None:
         await cl.ErrorMessage(content=str(error)).send()
         return
 
+    if not reply.content:
+        await reply.stream_token(completed.text.strip())
     missing = check_tools(completed.tools, format_context(pages))
     if missing:
         listed = ", ".join(f"{value:,.10g}" for value in missing)
