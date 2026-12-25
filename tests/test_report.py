@@ -5,13 +5,14 @@ from typing import Any
 import pytest
 
 from conftest import make_question
-from finqa_rag.evaluation.answers import judge, sample_questions
+from finqa_rag.evaluation.answers import judge, read_records, sample_questions
 from finqa_rag.evaluation.report import (
     answer_table,
     comparison_table,
     error_table,
     failure_table,
-    replace_section,
+    rescore_answers,
+    rescore_retrieval,
     summarise_answers,
 )
 
@@ -38,6 +39,10 @@ def write(path: Path, records: list[dict[str, Any]]) -> Path:
     return path
 
 
+def summarise(path: Path, records: list[dict[str, Any]]) -> dict[str, Any]:
+    return summarise_answers(rescore_answers(write(path, records), QUESTIONS))
+
+
 def test_summary_rescores_and_separates_missing_evidence(tmp_path: Path) -> None:
     records = [
         record("retrieved", 0, "Final answer: 94"),
@@ -47,7 +52,7 @@ def test_summary_rescores_and_separates_missing_evidence(tmp_path: Path) -> None
         record("original", 0, "Final answer: 1"),
         record("original", 1, "Final answer: 1"),
     ]
-    summary = summarise_answers(write(tmp_path / "a.jsonl", records), QUESTIONS)
+    summary = summarise(tmp_path / "a.jsonl", records)
     row = summary["conditions"]["retrieved"]
     assert row["outcomes"] == {"abstained": 1, "correct": 1, "wrong": 2}
     assert row["accuracy"]["mean"] == 0.25
@@ -55,15 +60,58 @@ def test_summary_rescores_and_separates_missing_evidence(tmp_path: Path) -> None
     assert row["gold_page_missing"] == {"questions": 2, "accuracy": 0.0, "abstention": 0.5}
     assert [item["mean"] for item in summary["comparisons"]] == [0.5]
     assert summary["comparisons"][0]["questions"] == 2
+    assert summary["comparisons"][0]["correct_only_in_condition"] == 1
+    assert summary["comparisons"][0]["correct_only_in_reference"] == 0
     assert "Hybrid top 3" in answer_table(summary)
     assert "+50.0" in comparison_table(summary)
+
+
+def test_rescoring_updates_the_stored_outcome_and_keeps_the_response(tmp_path: Path) -> None:
+    path = write(tmp_path / "a.jsonl", [record("retrieved", 0, "Final answer: 94 — ok")])
+    rescore_answers(path, QUESTIONS)
+    stored = read_records(path)[0]
+    assert (stored["outcome"], stored["strict_correct"]) == ("correct", True)
+    assert stored["response"] == "Final answer: 94 — ok"
+    first = path.read_bytes()
+    rescore_answers(path, QUESTIONS)
+    assert path.read_bytes() == first
+
+
+def test_quoted_counts_come_from_the_records(tmp_path: Path) -> None:
+    flagged = {"unprinted_operands": [5.0]}
+    records = [
+        record("absent", 0, "Final answer: 94", gold_in_context=False, **flagged),
+        record("absent", 1, "Final answer: 7", gold_in_context=False, **flagged),
+        record("absent", 2, "Final answer: 8", gold_in_context=False),
+        record("absent", 3, "no final line", gold_in_context=False, **flagged),
+    ]
+    summary = summarise(tmp_path / "a.jsonl", records)
+    assert summary["correct_without_gold_page"] == [QUESTIONS[0].question_id]
+    # An answer without a final figure is not an answer with a wrong figure.
+    assert summary["conditions"]["absent"]["wrong_figures"] == {
+        "questions": 2,
+        "with_unprinted_operand": 1,
+    }
+
+
+def test_retrieval_is_computed_from_the_stored_ranks(tmp_path: Path) -> None:
+    ranks = [1, None, 4, 2]
+    records = [
+        {"question_id": question.question_id, "ranks": {"bm25": rank}}
+        for question, rank in zip(QUESTIONS, ranks, strict=True)
+    ]
+    stale = {"questions": 9, "corpus_pages": 5, "rows": [{"key": "bm25", "mrr": {"mean": 0.9}}]}
+    summary = rescore_retrieval(stale, write(tmp_path / "ranks.jsonl", records))
+    assert (summary["questions"], summary["corpus_pages"]) == (4, 5)
+    assert summary["rows"][0]["mrr"]["mean"] == 0.4375
+    assert summary["rows"][0]["recall@3"]["mean"] == 0.5
 
 
 def test_failed_calls_count_as_not_correct(tmp_path: Path) -> None:
     failed = record("retrieved", 1, "")
     failed.pop("response")
     records = [record("retrieved", 0, "Final answer: 94"), {**failed, "error": "ModelTimeoutError"}]
-    row = summarise_answers(write(tmp_path / "a.jsonl", records), QUESTIONS)["conditions"]
+    row = summarise(tmp_path / "a.jsonl", records)["conditions"]
     assert row["retrieved"]["accuracy"]["mean"] == 0.5
     assert row["retrieved"]["outcomes"] == {"correct": 1, "error": 1}
 
@@ -100,7 +148,7 @@ def test_failures_are_attributed_to_the_stage_that_caused_them(tmp_path: Path) -
         record("retrieved", 2, "Final answer: 5"),
         record("retrieved", 3, "Final answer: 94"),
     ]
-    summary = summarise_answers(write(tmp_path / "a.jsonl", records), QUESTIONS)
+    summary = summarise(tmp_path / "a.jsonl", records)
     assert summary["gold_page_failures"] == [QUESTIONS[2].question_id]
     assert summary["retrieved_failures"] == {
         "page_missing": {"abstained": [QUESTIONS[0].question_id], "wrong": []},
@@ -108,13 +156,3 @@ def test_failures_are_attributed_to_the_stage_that_caused_them(tmp_path: Path) -
         "lost_among_pages": {"abstained": [], "wrong": [QUESTIONS[1].question_id]},
     }
     assert failure_table(summary).count("\n") == 4
-
-
-def test_replace_section() -> None:
-    text = "x\n<!-- t:start -->\nold\n<!-- t:end -->\ny"
-    filled = "x\n<!-- t:start -->\nnew\n<!-- t:end -->\ny"
-    assert replace_section(text, "t", "new") == filled
-    assert replace_section(filled, "t", "new") == filled
-    assert replace_section("x\n<!-- t:start -->\n<!-- t:end -->\ny", "t", "new") == filled
-    with pytest.raises(ValueError, match="missing"):
-        replace_section(text, "missing", "new")

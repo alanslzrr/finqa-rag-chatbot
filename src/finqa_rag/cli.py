@@ -166,38 +166,24 @@ async def _run_answers(settings: Settings, args: argparse.Namespace) -> int:
 
 def _report(settings: Settings, args: argparse.Namespace) -> int:
     from finqa_rag.data.finqa import load_questions
-    from finqa_rag.evaluation import report
+    from finqa_rag.evaluation import readme, report
 
     results: Path = args.results_dir
-    analysis = report.load_json(results / "error_analysis.json")
-    run = report.load_json(results / "answers_test_run.json")
-    questions = load_questions(settings.raw_dir, "test")
-    answers = {**run, **report.summarise_answers(results / "answers_test.jsonl", questions)}
-    _write_json(results / "answers_test.json", answers)
-    report.draw_answers(answers, args.chart)
+    ranks = results / "retrieval_test_ranks.jsonl"
+    retrieval = readme.load_json(results / "retrieval_test.json")
+    _write_json(results / "retrieval_test.json", report.rescore_retrieval(retrieval, ranks))
+    answers = {}
+    for split in ("dev", "test"):
+        questions = load_questions(settings.raw_dir, split)
+        records = report.rescore_answers(results / f"answers_{split}.jsonl", questions)
+        run = readme.load_json(results / f"answers_{split}_run.json")
+        answers[split] = {**run, **report.summarise_answers(records)}
+        _write_json(results / f"answers_{split}.json", answers[split])
+    report.draw_answers(answers["test"], args.chart)
     print(args.chart)
 
-    lost = answers["retrieved_failures"]["lost_among_pages"]
-    sections = {
-        "retrieval": report.retrieval_table(report.load_json(results / "retrieval_test.json")),
-        "answers": report.answer_table(answers),
-        "comparisons": report.comparison_table(answers),
-        "failures": report.failure_table(answers),
-        "lost": report.error_table(
-            "Correct with the gold page alone, not answered with three pages",
-            analysis["lost_among_pages"],
-            [*lost["abstained"], *lost["wrong"]],
-        ),
-        "errors": report.error_table(
-            "Gold page given, cause of the failure",
-            analysis["gold_page"],
-            answers["gold_page_failures"],
-        ),
-    }
     text = args.readme.read_text(encoding="utf-8")
-    for name, content in sections.items():
-        text = report.replace_section(text, name, content)
-    args.readme.write_text(text, encoding="utf-8")
+    args.readme.write_text(readme.fill(text, readme.sections(results)), encoding="utf-8")
     print(args.readme)
     return 0
 
@@ -253,7 +239,9 @@ def build_parser() -> argparse.ArgumentParser:
     answers.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     answers.set_defaults(run=_evaluate_answers)
 
-    report = commands.add_parser("report", help="render the README tables and chart from results/")
+    report = commands.add_parser(
+        "report", help="score the stored results again and fill the README"
+    )
     report.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     report.add_argument("--readme", type=Path, default=Path("README.md"))
     report.add_argument("--chart", type=Path, default=Path("docs/images/answers.png"))

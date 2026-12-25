@@ -1,11 +1,10 @@
-"""Turn stored results into the summary JSON, the README tables and the chart.
+"""Turn stored results into summaries, tables and the chart.
 
-Responses are scored again from their stored text, so the summary always reflects the current
-scoring rules and no number is copied by hand.
+Ranks and responses are scored again from the stored files, so the summaries always reflect the
+current rules.
 """
 
 import json
-import re
 from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
@@ -13,10 +12,10 @@ from typing import Any
 
 import numpy as np
 
-from finqa_rag.data.finqa import Question
+from finqa_rag.data.finqa import Question, page_id_of
 from finqa_rag.evaluation.answers import judge, read_records
 from finqa_rag.evaluation.conditions import CONDITIONS, TEST_CONDITIONS
-from finqa_rag.evaluation.metrics import bootstrap
+from finqa_rag.evaluation.metrics import DECIMALS, RECALL_CUTOFFS, bootstrap, summarise_ranks
 
 #: (label, condition, reference condition): differences on the same questions.
 COMPARISONS = (
@@ -27,6 +26,7 @@ COMPARISONS = (
     ),
     ("New pipeline instead of the original", "retrieved", "original"),
     ("Company given instead of open search", "retrieved-company", "retrieved"),
+    ("Calculator offered instead of withheld", "gold-page", "gold-page-no-calculator"),
 )
 
 #: Where the retrieved condition loses a question, told apart by the gold-page condition.
@@ -38,21 +38,29 @@ FAILURE_STAGES = {
 
 
 def _share(flags: Sequence[bool]) -> float | None:
-    return round(sum(flags) / len(flags), 4) if flags else None
+    return round(sum(flags) / len(flags), DECIMALS) if flags else None
 
 
-def _page_of(record: dict[str, Any]) -> str:
-    return str(record["question_id"]).rsplit("-", 1)[0]
+def rescore_retrieval(summary: dict[str, Any], ranks: Path) -> dict[str, Any]:
+    """Compute recall and MRR of every row again from the stored rank of each question."""
+    records = read_records(ranks)
+    pages = [page_id_of(record["question_id"]) for record in records]
+    rows = [
+        {**row, **summarise_ranks([record["ranks"][row["key"]] for record in records], pages)}
+        for row in summary["rows"]
+    ]
+    return {**summary, "questions": len(records), "rows": rows}
 
 
 def summarise_condition(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
     outcomes = Counter(record["outcome"] for record in records)
-    groups = [_page_of(record) for record in records]
+    groups = [page_id_of(record["question_id"]) for record in records]
     correct = [record["outcome"] == "correct" for record in records]
     abstained = [record["outcome"] == "abstained" for record in records]
     with_gold = [record for record in records if record["gold_in_context"]]
     without_gold = [record for record in records if not record["gold_in_context"]]
     seconds = [record["model_seconds"] for record in records if "error" not in record]
+    wrong = [record for record in records if record["outcome"] == "wrong"]
     return {
         "questions": len(records),
         "outcomes": dict(sorted(outcomes.items())),
@@ -87,6 +95,10 @@ def summarise_condition(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
                 if _used(record, "calculate")
             ]
         ),
+        "wrong_figures": {
+            "questions": len(wrong),
+            "with_unprinted_operand": sum(bool(r.get("unprinted_operands")) for r in wrong),
+        },
     }
 
 
@@ -104,12 +116,22 @@ def compare(
         - float(records[reference][key]["outcome"] == "correct")
         for key in shared
     ]
-    pages = [key.rsplit("-", 1)[0] for key in shared]
-    return {"questions": len(shared), **bootstrap(differences, groups=pages).as_dict()}
+    return {
+        "condition": condition,
+        "reference": reference,
+        "questions": len(shared),
+        "correct_only_in_condition": differences.count(1.0),
+        "correct_only_in_reference": differences.count(-1.0),
+        **bootstrap(differences, groups=[page_id_of(key) for key in shared]).as_dict(),
+    }
 
 
 def _failed(records: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     return [record for _, record in sorted(records.items()) if record["outcome"] != "correct"]
+
+
+def _correct(records: dict[str, dict[str, Any]]) -> list[str]:
+    return [key for key, record in sorted(records.items()) if record["outcome"] == "correct"]
 
 
 def attribute_failures(
@@ -132,11 +154,20 @@ def attribute_failures(
     return stages
 
 
-def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, Any]:
+def rescore_answers(path: Path, questions: Sequence[Question]) -> list[dict[str, Any]]:
+    """Score every stored response again and update the outcome stored beside it."""
     by_id = {question.question_id: question for question in questions}
-    records: dict[str, dict[str, dict[str, Any]]] = {}
-    for record in read_records(path):
+    records = read_records(path)
+    for record in records:
         record.update(judge(record, by_id[record["question_id"]]))
+    lines = (json.dumps(record, ensure_ascii=False) + "\n" for record in records)
+    path.write_text("".join(lines), encoding="utf-8")
+    return records
+
+
+def summarise_answers(scored: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    records: dict[str, dict[str, dict[str, Any]]] = {}
+    for record in scored:
         records.setdefault(record["condition"], {})[record["question_id"]] = record
     present = [key for key in CONDITIONS if key in records]
     both = "gold-page" in records and "retrieved" in records
@@ -157,6 +188,7 @@ def summarise_answers(path: Path, questions: Sequence[Question]) -> dict[str, An
         "gold_page_failures": [
             record["question_id"] for record in _failed(records.get("gold-page", {}))
         ],
+        "correct_without_gold_page": _correct(records.get("absent", {})),
     }
 
 
@@ -179,7 +211,7 @@ def retrieval_table(summary: dict[str, Any]) -> str:
     header = ("Retrieval", "Recall@1", "Recall@3", "Recall@5", "Recall@10", "MRR")
     rows = []
     for row in summary["rows"]:
-        recalls = [_interval(row[f"recall@{cutoff}"]) for cutoff in (1, 3, 5, 10)]
+        recalls = [_interval(row[f"recall@{cutoff}"]) for cutoff in RECALL_CUTOFFS]
         mrr = row["mrr"]
         rows.append(
             [
@@ -240,28 +272,24 @@ def failure_table(summary: dict[str, Any]) -> str:
     return _table(("Three retrieved pages, questions not answered", "Abstained", "Wrong"), rows)
 
 
+def count_causes(analysis: dict[str, Any], questions: Sequence[str]) -> Counter[str]:
+    """Cases of each category, after checking that exactly ``questions`` were classified."""
+    classified = [case["question_id"] for case in analysis["cases"]]
+    if sorted(classified) != sorted(questions):
+        differing = sorted(set(classified) ^ set(questions))
+        raise ValueError(f"error analysis does not match the stored answers: {differing}")
+    return Counter(case["category"] for case in analysis["cases"])
+
+
 def error_table(title: str, analysis: dict[str, Any], failures: Sequence[str]) -> str:
     """Count the causes assigned by reading each of the failures."""
-    classified = [case["question_id"] for case in analysis["cases"]]
-    if sorted(classified) != sorted(failures):
-        differing = sorted(set(classified) ^ set(failures))
-        raise ValueError(f"error analysis does not match the failed questions: {differing}")
-    counts = Counter(case["category"] for case in analysis["cases"])
+    counts = count_causes(analysis, failures)
     order = {name: position for position, name in enumerate(analysis["categories"])}
     rows = [
         [analysis["categories"][name], str(count)]
         for name, count in sorted(counts.items(), key=lambda item: (-item[1], order[item[0]]))
     ]
     return _table((title, "Cases"), rows)
-
-
-def replace_section(text: str, name: str, content: str) -> str:
-    """Replace what is between ``<!-- name:start -->`` and ``<!-- name:end -->``."""
-    pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.DOTALL)
-    updated, count = pattern.subn(lambda match: f"{match[1]}{content}\n{match[2]}", text)
-    if count != 1:
-        raise ValueError(f"expected one section called {name}, found {count}")
-    return updated
 
 
 def draw_answers(summary: dict[str, Any], path: Path) -> None:
@@ -319,8 +347,3 @@ def draw_answers(summary: dict[str, Any], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, facecolor=surface)
     plt.close(figure)
-
-
-def load_json(path: Path) -> dict[str, Any]:
-    value: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-    return value
