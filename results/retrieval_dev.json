@@ -19,58 +19,58 @@
       "key": "original",
       "description": "Original: all-mpnet-base-v2, one uncut document per question",
       "recall@1": {
-        "mean": 0.1144,
-        "low": 0.0864,
-        "high": 0.1419
+        "mean": 0.114383,
+        "low": 0.086376,
+        "high": 0.141862
       },
       "recall@3": {
-        "mean": 0.1404,
-        "low": 0.1093,
-        "high": 0.1721
+        "mean": 0.14043,
+        "low": 0.109339,
+        "high": 0.172068
       },
       "recall@5": {
-        "mean": 0.1733,
-        "low": 0.1397,
-        "high": 0.2087
+        "mean": 0.173273,
+        "low": 0.139747,
+        "high": 0.208718
       },
       "recall@10": {
-        "mean": 0.2095,
-        "low": 0.1732,
-        "high": 0.246
+        "mean": 0.209513,
+        "low": 0.173164,
+        "high": 0.245995
       },
       "mrr": {
-        "mean": 0.1462,
-        "low": 0.118,
-        "high": 0.1753
+        "mean": 0.146152,
+        "low": 0.117979,
+        "high": 0.175338
       }
     },
     {
       "key": "bm25-80w",
       "description": "BM25, units of 80 words",
       "recall@1": {
-        "mean": 0.4292,
-        "low": 0.3879,
-        "high": 0.4705
+        "mean": 0.429219,
+        "low": 0.387874,
+        "high": 0.470455
       },
       "recall@3": {
-        "mean": 0.6467,
-        "low": 0.6051,
-        "high": 0.6875
+        "mean": 0.646659,
+        "low": 0.605105,
+        "high": 0.687507
       },
       "recall@5": {
-        "mean": 0.7157,
-        "low": 0.6753,
-        "high": 0.7543
+        "mean": 0.715742,
+        "low": 0.675324,
+        "high": 0.754348
       },
       "recall@10": {
-        "mean": 0.7894,
-        "low": 0.7548,
-        "high": 0.8222
+        "mean": 0.789354,
+        "low": 0.754801,
+        "high": 0.822224
       },
       "mrr": {
-        "mean": 0.5582,
-        "low": 0.5233,
-        "high": 0.5933
+        "mean": 0.558222,
+        "low": 0.523287,
+        "high": 0.593278
       },
       "config": {
         "mode": "bm25",
@@ -92,29 +92,29 @@
       "key": "bm25-120w",
       "description": "BM25, units of 120 words",
       "recall@1": {
-        "mean": 0.4417,
-        "low": 0.3993,
-        "high": 0.4828
+        "mean": 0.441676,
+        "low": 0.399317,
+        "high": 0.482841
       },
       "recall@3": {
-        "mean": 0.6591,
-        "low": 0.6179,
-        "high": 0.7002
+        "mean": 0.659117,
+        "low": 0.617876,
+        "high": 0.700224
       },
       "recall@5": {
-        "mean": 0.7316,
-        "low": 0.695,
-        "high": 0.7695
+        "mean": 0.731597,
+        "low": 0.695022,
+        "high": 0.769508
       },
       "recall@10": {
-        "mean": 0.7939,
-        "low": 0.7604,
+        "mean": 0.793884,
+        "low": 0.760363,
         "high": 0.8279
       },
       "mrr": {
-        "mean": 0.5704,
-        "low": 0.5342,
-        "high": 0.6067
+        "mean": 0.570429,
+        "low": 0.53422,
+        "high": 0.606652
       },
       "config": {
         "mode": "bm25",
@@ -136,29 +136,29 @@
       "key": "bm25-200w",
       "description": "BM25, units of 200 words",
       "recall@1": {
-        "mean": 0.4428,
-        "low": 0.4002,
-        "high": 0.4856
+        "mean": 0.442809,
+        "low": 0.400224,
+        "high": 0.48565
       },
       "recall@3": {
-        "mean": 0.6795,
-        "low": 0.6385,
-        "high": 0.7205
+        "mean": 0.679502,
+        "low": 0.638527,
+        "high": 0.720457
       },
       "recall@5": {
-        "mean": 0.735,
-        "low": 0.6978,
-        "high": 0.7722
+        "mean": 0.734994,
+        "low": 0.697777,
+        "high": 0.77218
       },
       "recall@10": {
-        "mean": 0.7973,
-        "low": 0.7642,
-        "high": 0.8302
+        "mean": 0.797282,
+        "low": 0.764169,
+        "high": 0.830215
       },
       "mrr": {
-        "mean": 0.5742,
-        "low": 0.538,
-        "high": 0.6104
+        "mean": 0.574152,
+        "low": 0.538008,
+        "high": 0.610395
       },
       "config": {
         "mode": "bm25",
@@ -180,29 +180,29 @@
       "key": "bm25-300w",
       "description": "BM25, units of 300 words",
       "recall@1": {
-        "mean": 0.4371,
-        "low": 0.3952,
-        "high": 0.4806
+        "mean": 0.437146,
+        "low": 0.395243,
+        "high": 0.480644
       },
       "recall@3": {
-        "mean": 0.6693,
-        "low": 0.6289,
-        "high": 0.7101
+        "mean": 0.669309,
+        "low": 0.628856,
+        "high": 0.71012
       },
       "recall@5": {
-        "mean": 0.7384,
-        "low": 0.6994,
-        "high": 0.7755
+        "mean": 0.738392,
+        "low": 0.699417,
+        "high": 0.775513
       },
       "recall@10": {
-        "mean": 0.8041,
-        "low": 0.7713,
-        "high": 0.8364
+        "mean": 0.804077,
+        "low": 0.771259,
+        "high": 0.836365
       },
       "mrr": {
-        "mean": 0.5711,
-        "low": 0.5363,
-        "high": 0.6069
+        "mean": 0.571136,
+        "low": 0.536301,
+        "high": 0.606894
       },
       "config": {
         "mode": "bm25",
@@ -224,29 +224,29 @@
       "key": "bm25-200w-no-header",
       "description": "BM25, units of 200 words without filing header",
       "recall@1": {
-        "mean": 0.4168,
-        "low": 0.3763,
-        "high": 0.4597
+        "mean": 0.416761,
+        "low": 0.376302,
+        "high": 0.459744
       },
       "recall@3": {
-        "mean": 0.6636,
-        "low": 0.6232,
-        "high": 0.7072
+        "mean": 0.663647,
+        "low": 0.623158,
+        "high": 0.707238
       },
       "recall@5": {
-        "mean": 0.7248,
-        "low": 0.6862,
-        "high": 0.7644
+        "mean": 0.724802,
+        "low": 0.686187,
+        "high": 0.764436
       },
       "recall@10": {
-        "mean": 0.7916,
-        "low": 0.758,
-        "high": 0.825
+        "mean": 0.791619,
+        "low": 0.758008,
+        "high": 0.825002
       },
       "mrr": {
-        "mean": 0.557,
-        "low": 0.522,
-        "high": 0.5939
+        "mean": 0.557025,
+        "low": 0.522032,
+        "high": 0.593892
       },
       "config": {
         "mode": "bm25",
@@ -268,29 +268,29 @@
       "key": "dense-all-mpnet-base-v2",
       "description": "all-mpnet-base-v2, units of 200 words",
       "recall@1": {
-        "mean": 0.2186,
-        "low": 0.1861,
-        "high": 0.2526
+        "mean": 0.218573,
+        "low": 0.186097,
+        "high": 0.252587
       },
       "recall@3": {
-        "mean": 0.3794,
-        "low": 0.3341,
-        "high": 0.4237
+        "mean": 0.379388,
+        "low": 0.334057,
+        "high": 0.423711
       },
       "recall@5": {
-        "mean": 0.4394,
-        "low": 0.394,
-        "high": 0.4828
+        "mean": 0.439411,
+        "low": 0.393972,
+        "high": 0.482774
       },
       "recall@10": {
-        "mean": 0.513,
-        "low": 0.468,
-        "high": 0.5553
+        "mean": 0.513024,
+        "low": 0.468012,
+        "high": 0.555313
       },
       "mrr": {
-        "mean": 0.3265,
-        "low": 0.2909,
-        "high": 0.361
+        "mean": 0.326507,
+        "low": 0.290852,
+        "high": 0.361024
       },
       "config": {
         "mode": "dense",
@@ -312,29 +312,29 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-0.25",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4643,
-        "low": 0.4211,
-        "high": 0.5076
+        "mean": 0.464326,
+        "low": 0.421107,
+        "high": 0.507648
       },
       "recall@3": {
-        "mean": 0.6976,
-        "low": 0.6588,
-        "high": 0.7379
+        "mean": 0.697622,
+        "low": 0.658752,
+        "high": 0.737887
       },
       "recall@5": {
-        "mean": 0.7452,
-        "low": 0.7076,
-        "high": 0.7815
+        "mean": 0.745187,
+        "low": 0.707588,
+        "high": 0.78147
       },
       "recall@10": {
-        "mean": 0.7984,
-        "low": 0.7648,
-        "high": 0.8314
+        "mean": 0.798414,
+        "low": 0.764832,
+        "high": 0.831385
       },
       "mrr": {
-        "mean": 0.592,
-        "low": 0.5554,
-        "high": 0.6289
+        "mean": 0.59205,
+        "low": 0.555365,
+        "high": 0.628858
       },
       "config": {
         "mode": "hybrid",
@@ -356,29 +356,29 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-0.5",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4575,
-        "low": 0.4139,
-        "high": 0.5017
+        "mean": 0.457531,
+        "low": 0.413909,
+        "high": 0.501695
       },
       "recall@3": {
-        "mean": 0.6954,
-        "low": 0.6566,
-        "high": 0.7364
+        "mean": 0.695357,
+        "low": 0.656563,
+        "high": 0.736427
       },
       "recall@5": {
-        "mean": 0.7486,
-        "low": 0.7132,
-        "high": 0.7837
+        "mean": 0.748584,
+        "low": 0.713158,
+        "high": 0.783662
       },
       "recall@10": {
-        "mean": 0.8052,
-        "low": 0.7708,
-        "high": 0.8369
+        "mean": 0.80521,
+        "low": 0.770805,
+        "high": 0.836922
       },
       "mrr": {
-        "mean": 0.5898,
-        "low": 0.5536,
-        "high": 0.6268
+        "mean": 0.589768,
+        "low": 0.553607,
+        "high": 0.626815
       },
       "config": {
         "mode": "hybrid",
@@ -400,29 +400,29 @@
       "key": "hybrid-all-mpnet-base-v2-standard-score-1",
       "description": "BM25 + all-mpnet-base-v2, standard-score fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.4349,
-        "low": 0.3917,
-        "high": 0.477
+        "mean": 0.434881,
+        "low": 0.39174,
+        "high": 0.477045
       },
       "recall@3": {
-        "mean": 0.6727,
-        "low": 0.633,
-        "high": 0.7107
+        "mean": 0.672707,
+        "low": 0.63299,
+        "high": 0.710743
       },
       "recall@5": {
-        "mean": 0.7339,
-        "low": 0.6969,
-        "high": 0.7699
+        "mean": 0.733862,
+        "low": 0.696859,
+        "high": 0.769926
       },
       "recall@10": {
-        "mean": 0.8063,
-        "low": 0.7722,
-        "high": 0.8385
+        "mean": 0.806342,
+        "low": 0.772185,
+        "high": 0.838499
       },
       "mrr": {
-        "mean": 0.569,
-        "low": 0.5327,
-        "high": 0.6042
+        "mean": 0.568972,
+        "low": 0.532716,
+        "high": 0.604205
       },
       "config": {
         "mode": "hybrid",
@@ -444,29 +444,29 @@
       "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-0.25",
       "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4066,
-        "low": 0.3651,
-        "high": 0.448
+        "mean": 0.406569,
+        "low": 0.36515,
+        "high": 0.448019
       },
       "recall@3": {
-        "mean": 0.6557,
-        "low": 0.6158,
-        "high": 0.6936
+        "mean": 0.655719,
+        "low": 0.615819,
+        "high": 0.693646
       },
       "recall@5": {
-        "mean": 0.7237,
-        "low": 0.6867,
-        "high": 0.761
+        "mean": 0.723669,
+        "low": 0.686704,
+        "high": 0.761046
       },
       "recall@10": {
-        "mean": 0.7995,
-        "low": 0.7652,
-        "high": 0.8328
+        "mean": 0.799547,
+        "low": 0.765223,
+        "high": 0.832758
       },
       "mrr": {
-        "mean": 0.5493,
-        "low": 0.5136,
-        "high": 0.5853
+        "mean": 0.549325,
+        "low": 0.513649,
+        "high": 0.585281
       },
       "config": {
         "mode": "hybrid",
@@ -488,29 +488,29 @@
       "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-0.5",
       "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.3884,
-        "low": 0.3457,
-        "high": 0.431
+        "mean": 0.388448,
+        "low": 0.345734,
+        "high": 0.431015
       },
       "recall@3": {
-        "mean": 0.6127,
-        "low": 0.5713,
-        "high": 0.6541
+        "mean": 0.612684,
+        "low": 0.571272,
+        "high": 0.654147
       },
       "recall@5": {
-        "mean": 0.6863,
-        "low": 0.6479,
-        "high": 0.7233
+        "mean": 0.686297,
+        "low": 0.647854,
+        "high": 0.72331
       },
       "recall@10": {
-        "mean": 0.7882,
-        "low": 0.7547,
-        "high": 0.8213
+        "mean": 0.788222,
+        "low": 0.754736,
+        "high": 0.821269
       },
       "mrr": {
-        "mean": 0.5239,
-        "low": 0.4866,
-        "high": 0.5608
+        "mean": 0.523914,
+        "low": 0.486554,
+        "high": 0.560827
       },
       "config": {
         "mode": "hybrid",
@@ -532,29 +532,29 @@
       "key": "hybrid-all-mpnet-base-v2-reciprocal-rank-1",
       "description": "BM25 + all-mpnet-base-v2, reciprocal-rank fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.333,
-        "low": 0.2941,
-        "high": 0.3716
+        "mean": 0.332956,
+        "low": 0.294118,
+        "high": 0.371592
       },
       "recall@3": {
-        "mean": 0.5493,
-        "low": 0.5052,
-        "high": 0.5908
+        "mean": 0.549264,
+        "low": 0.505176,
+        "high": 0.590817
       },
       "recall@5": {
-        "mean": 0.6263,
-        "low": 0.585,
-        "high": 0.6648
+        "mean": 0.626274,
+        "low": 0.585022,
+        "high": 0.664807
       },
       "recall@10": {
-        "mean": 0.7441,
-        "low": 0.7085,
-        "high": 0.7807
+        "mean": 0.744054,
+        "low": 0.708465,
+        "high": 0.780712
       },
       "mrr": {
-        "mean": 0.4727,
-        "low": 0.4373,
-        "high": 0.5072
+        "mean": 0.472688,
+        "low": 0.437278,
+        "high": 0.507231
       },
       "config": {
         "mode": "hybrid",
@@ -576,29 +576,29 @@
       "key": "dense-bge-base-en-v1.5",
       "description": "bge-base-en-v1.5, units of 200 words",
       "recall@1": {
-        "mean": 0.3613,
-        "low": 0.3192,
-        "high": 0.4007
+        "mean": 0.361268,
+        "low": 0.319173,
+        "high": 0.400685
       },
       "recall@3": {
-        "mean": 0.5651,
-        "low": 0.5202,
-        "high": 0.6079
+        "mean": 0.565119,
+        "low": 0.520223,
+        "high": 0.60791
       },
       "recall@5": {
-        "mean": 0.6263,
-        "low": 0.5831,
-        "high": 0.6708
+        "mean": 0.626274,
+        "low": 0.583148,
+        "high": 0.670799
       },
       "recall@10": {
-        "mean": 0.6988,
-        "low": 0.6583,
-        "high": 0.7403
+        "mean": 0.698754,
+        "low": 0.658255,
+        "high": 0.740323
       },
       "mrr": {
-        "mean": 0.4844,
-        "low": 0.4448,
-        "high": 0.5207
+        "mean": 0.484374,
+        "low": 0.44477,
+        "high": 0.520706
       },
       "config": {
         "mode": "dense",
@@ -620,29 +620,29 @@
       "key": "hybrid-bge-base-en-v1.5-standard-score-0.25",
       "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4677,
-        "low": 0.4243,
-        "high": 0.5134
+        "mean": 0.467724,
+        "low": 0.424308,
+        "high": 0.51337
       },
       "recall@3": {
-        "mean": 0.6954,
-        "low": 0.6567,
-        "high": 0.7354
+        "mean": 0.695357,
+        "low": 0.656692,
+        "high": 0.735392
       },
       "recall@5": {
-        "mean": 0.7418,
-        "low": 0.7057,
-        "high": 0.778
+        "mean": 0.741789,
+        "low": 0.705743,
+        "high": 0.778041
       },
       "recall@10": {
-        "mean": 0.8109,
-        "low": 0.7789,
-        "high": 0.8441
+        "mean": 0.810872,
+        "low": 0.778934,
+        "high": 0.844101
       },
       "mrr": {
-        "mean": 0.5949,
-        "low": 0.5587,
-        "high": 0.6321
+        "mean": 0.59489,
+        "low": 0.558683,
+        "high": 0.632125
       },
       "config": {
         "mode": "hybrid",
@@ -664,29 +664,29 @@
       "key": "hybrid-bge-base-en-v1.5-standard-score-0.5",
       "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4858,
-        "low": 0.4442,
-        "high": 0.5292
+        "mean": 0.485844,
+        "low": 0.444177,
+        "high": 0.529215
       },
       "recall@3": {
-        "mean": 0.7022,
-        "low": 0.6632,
-        "high": 0.7427
+        "mean": 0.702152,
+        "low": 0.663201,
+        "high": 0.742667
       },
       "recall@5": {
-        "mean": 0.7486,
-        "low": 0.7108,
-        "high": 0.7856
+        "mean": 0.748584,
+        "low": 0.710759,
+        "high": 0.78564
       },
       "recall@10": {
-        "mean": 0.8075,
-        "low": 0.7731,
-        "high": 0.8406
+        "mean": 0.807475,
+        "low": 0.773101,
+        "high": 0.840648
       },
       "mrr": {
-        "mean": 0.6073,
-        "low": 0.5707,
-        "high": 0.6443
+        "mean": 0.607323,
+        "low": 0.570683,
+        "high": 0.644262
       },
       "config": {
         "mode": "hybrid",
@@ -708,29 +708,29 @@
       "key": "hybrid-bge-base-en-v1.5-standard-score-1",
       "description": "BM25 + bge-base-en-v1.5, standard-score fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.479,
-        "low": 0.4373,
-        "high": 0.5218
+        "mean": 0.479049,
+        "low": 0.437283,
+        "high": 0.521799
       },
       "recall@3": {
-        "mean": 0.6886,
-        "low": 0.6478,
-        "high": 0.7284
+        "mean": 0.688562,
+        "low": 0.647778,
+        "high": 0.728398
       },
       "recall@5": {
-        "mean": 0.7384,
-        "low": 0.7008,
-        "high": 0.7773
+        "mean": 0.738392,
+        "low": 0.700776,
+        "high": 0.777286
       },
       "recall@10": {
-        "mean": 0.8086,
-        "low": 0.7731,
-        "high": 0.842
+        "mean": 0.808607,
+        "low": 0.773065,
+        "high": 0.841986
       },
       "mrr": {
-        "mean": 0.601,
-        "low": 0.5649,
-        "high": 0.6379
+        "mean": 0.600956,
+        "low": 0.564851,
+        "high": 0.637858
       },
       "config": {
         "mode": "hybrid",
@@ -752,29 +752,29 @@
       "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-0.25",
       "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4439,
-        "low": 0.4014,
-        "high": 0.4878
+        "mean": 0.443941,
+        "low": 0.401362,
+        "high": 0.487809
       },
       "recall@3": {
-        "mean": 0.6886,
-        "low": 0.6486,
-        "high": 0.729
+        "mean": 0.688562,
+        "low": 0.648581,
+        "high": 0.729006
       },
       "recall@5": {
-        "mean": 0.7429,
-        "low": 0.7054,
-        "high": 0.7798
+        "mean": 0.742922,
+        "low": 0.705413,
+        "high": 0.779839
       },
       "recall@10": {
-        "mean": 0.812,
-        "low": 0.7795,
-        "high": 0.8445
+        "mean": 0.812005,
+        "low": 0.779543,
+        "high": 0.844497
       },
       "mrr": {
-        "mean": 0.5812,
-        "low": 0.5458,
-        "high": 0.6181
+        "mean": 0.58119,
+        "low": 0.545772,
+        "high": 0.618103
       },
       "config": {
         "mode": "hybrid",
@@ -796,29 +796,29 @@
       "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-0.5",
       "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4394,
-        "low": 0.3968,
-        "high": 0.4841
+        "mean": 0.439411,
+        "low": 0.396789,
+        "high": 0.484053
       },
       "recall@3": {
-        "mean": 0.6693,
-        "low": 0.629,
-        "high": 0.7098
+        "mean": 0.669309,
+        "low": 0.628977,
+        "high": 0.709807
       },
       "recall@5": {
-        "mean": 0.735,
-        "low": 0.6965,
-        "high": 0.7728
+        "mean": 0.734994,
+        "low": 0.696487,
+        "high": 0.772835
       },
       "recall@10": {
-        "mean": 0.8097,
-        "low": 0.7751,
-        "high": 0.8431
+        "mean": 0.80974,
+        "low": 0.775148,
+        "high": 0.843073
       },
       "mrr": {
-        "mean": 0.5737,
-        "low": 0.5376,
-        "high": 0.6111
+        "mean": 0.573716,
+        "low": 0.537645,
+        "high": 0.611097
       },
       "config": {
         "mode": "hybrid",
@@ -840,29 +840,29 @@
       "key": "hybrid-bge-base-en-v1.5-reciprocal-rank-1",
       "description": "BM25 + bge-base-en-v1.5, reciprocal-rank fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.4304,
-        "low": 0.3898,
-        "high": 0.4732
+        "mean": 0.430351,
+        "low": 0.389771,
+        "high": 0.473227
       },
       "recall@3": {
-        "mean": 0.6523,
-        "low": 0.61,
-        "high": 0.6934
+        "mean": 0.652322,
+        "low": 0.609977,
+        "high": 0.693426
       },
       "recall@5": {
-        "mean": 0.7225,
-        "low": 0.6833,
-        "high": 0.7632
+        "mean": 0.722537,
+        "low": 0.683314,
+        "high": 0.763161
       },
       "recall@10": {
-        "mean": 0.7916,
-        "low": 0.7576,
-        "high": 0.8253
+        "mean": 0.791619,
+        "low": 0.757647,
+        "high": 0.825311
       },
       "mrr": {
-        "mean": 0.5624,
-        "low": 0.5265,
-        "high": 0.5991
+        "mean": 0.562437,
+        "low": 0.526502,
+        "high": 0.599113
       },
       "config": {
         "mode": "hybrid",
@@ -884,29 +884,29 @@
       "key": "dense-bge-small-en-v1.5",
       "description": "bge-small-en-v1.5, units of 200 words",
       "recall@1": {
-        "mean": 0.3692,
-        "low": 0.3275,
-        "high": 0.4114
+        "mean": 0.369196,
+        "low": 0.327487,
+        "high": 0.411373
       },
       "recall@3": {
-        "mean": 0.5538,
-        "low": 0.5124,
-        "high": 0.5974
+        "mean": 0.553794,
+        "low": 0.512387,
+        "high": 0.597377
       },
       "recall@5": {
-        "mean": 0.6025,
-        "low": 0.5586,
-        "high": 0.6467
+        "mean": 0.602492,
+        "low": 0.558587,
+        "high": 0.64668
       },
       "recall@10": {
-        "mean": 0.6897,
-        "low": 0.6499,
-        "high": 0.7295
+        "mean": 0.689694,
+        "low": 0.649873,
+        "high": 0.729546
       },
       "mrr": {
-        "mean": 0.4829,
-        "low": 0.4454,
-        "high": 0.5202
+        "mean": 0.482851,
+        "low": 0.445367,
+        "high": 0.52016
       },
       "config": {
         "mode": "dense",
@@ -928,29 +928,29 @@
       "key": "hybrid-bge-small-en-v1.5-standard-score-0.25",
       "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4824,
-        "low": 0.4406,
-        "high": 0.5273
+        "mean": 0.482446,
+        "low": 0.440632,
+        "high": 0.527338
       },
       "recall@3": {
-        "mean": 0.6965,
-        "low": 0.6584,
-        "high": 0.736
+        "mean": 0.696489,
+        "low": 0.658449,
+        "high": 0.735956
       },
       "recall@5": {
-        "mean": 0.7429,
-        "low": 0.7057,
-        "high": 0.7788
+        "mean": 0.742922,
+        "low": 0.705745,
+        "high": 0.778762
       },
       "recall@10": {
-        "mean": 0.8063,
-        "low": 0.7735,
-        "high": 0.84
+        "mean": 0.806342,
+        "low": 0.773513,
+        "high": 0.839954
       },
       "mrr": {
-        "mean": 0.6023,
-        "low": 0.5663,
-        "high": 0.6391
+        "mean": 0.602285,
+        "low": 0.566293,
+        "high": 0.639127
       },
       "config": {
         "mode": "hybrid",
@@ -972,29 +972,29 @@
       "key": "hybrid-bge-small-en-v1.5-standard-score-0.5",
       "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4824,
-        "low": 0.4409,
-        "high": 0.5275
+        "mean": 0.482446,
+        "low": 0.440934,
+        "high": 0.527508
       },
       "recall@3": {
-        "mean": 0.6954,
-        "low": 0.6553,
-        "high": 0.7359
+        "mean": 0.695357,
+        "low": 0.655323,
+        "high": 0.735939
       },
       "recall@5": {
-        "mean": 0.7486,
-        "low": 0.7122,
-        "high": 0.7866
+        "mean": 0.748584,
+        "low": 0.712218,
+        "high": 0.786637
       },
       "recall@10": {
-        "mean": 0.8086,
-        "low": 0.7749,
-        "high": 0.8423
+        "mean": 0.808607,
+        "low": 0.774918,
+        "high": 0.842292
       },
       "mrr": {
-        "mean": 0.6048,
-        "low": 0.5685,
-        "high": 0.6419
+        "mean": 0.604772,
+        "low": 0.56846,
+        "high": 0.641911
       },
       "config": {
         "mode": "hybrid",
@@ -1016,29 +1016,29 @@
       "key": "hybrid-bge-small-en-v1.5-standard-score-1",
       "description": "BM25 + bge-small-en-v1.5, standard-score fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.487,
-        "low": 0.4458,
-        "high": 0.5302
+        "mean": 0.486976,
+        "low": 0.445848,
+        "high": 0.530208
       },
       "recall@3": {
-        "mean": 0.6886,
-        "low": 0.6481,
-        "high": 0.7296
+        "mean": 0.688562,
+        "low": 0.648101,
+        "high": 0.729583
       },
       "recall@5": {
-        "mean": 0.7384,
+        "mean": 0.738392,
         "low": 0.7,
-        "high": 0.7773
+        "high": 0.777263
       },
       "recall@10": {
-        "mean": 0.8086,
-        "low": 0.7755,
-        "high": 0.8412
+        "mean": 0.808607,
+        "low": 0.775461,
+        "high": 0.841201
       },
       "mrr": {
-        "mean": 0.6031,
-        "low": 0.5674,
-        "high": 0.6402
+        "mean": 0.603148,
+        "low": 0.56739,
+        "high": 0.640173
       },
       "config": {
         "mode": "hybrid",
@@ -1060,29 +1060,29 @@
       "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-0.25",
       "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 0.25",
       "recall@1": {
-        "mean": 0.4507,
-        "low": 0.4107,
-        "high": 0.4932
+        "mean": 0.450736,
+        "low": 0.410652,
+        "high": 0.493183
       },
       "recall@3": {
-        "mean": 0.6784,
-        "low": 0.6374,
-        "high": 0.7201
+        "mean": 0.678369,
+        "low": 0.637367,
+        "high": 0.720053
       },
       "recall@5": {
-        "mean": 0.7441,
-        "low": 0.7062,
-        "high": 0.7813
+        "mean": 0.744054,
+        "low": 0.706207,
+        "high": 0.781252
       },
       "recall@10": {
-        "mean": 0.8086,
-        "low": 0.7763,
-        "high": 0.8422
+        "mean": 0.808607,
+        "low": 0.776283,
+        "high": 0.842169
       },
       "mrr": {
-        "mean": 0.5808,
-        "low": 0.5464,
-        "high": 0.6167
+        "mean": 0.580826,
+        "low": 0.546439,
+        "high": 0.616703
       },
       "config": {
         "mode": "hybrid",
@@ -1104,29 +1104,29 @@
       "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-0.5",
       "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 0.5",
       "recall@1": {
-        "mean": 0.4643,
-        "low": 0.4253,
-        "high": 0.5058
+        "mean": 0.464326,
+        "low": 0.425306,
+        "high": 0.50577
       },
       "recall@3": {
-        "mean": 0.6602,
-        "low": 0.62,
-        "high": 0.702
+        "mean": 0.660249,
+        "low": 0.619997,
+        "high": 0.701959
       },
       "recall@5": {
-        "mean": 0.7373,
-        "low": 0.6998,
-        "high": 0.775
+        "mean": 0.737259,
+        "low": 0.699753,
+        "high": 0.775001
       },
       "recall@10": {
-        "mean": 0.8075,
-        "low": 0.7754,
-        "high": 0.8398
+        "mean": 0.807475,
+        "low": 0.775435,
+        "high": 0.839775
       },
       "mrr": {
-        "mean": 0.5858,
-        "low": 0.5511,
-        "high": 0.6215
+        "mean": 0.585813,
+        "low": 0.551113,
+        "high": 0.621451
       },
       "config": {
         "mode": "hybrid",
@@ -1148,29 +1148,29 @@
       "key": "hybrid-bge-small-en-v1.5-reciprocal-rank-1",
       "description": "BM25 + bge-small-en-v1.5, reciprocal-rank fusion, dense weight 1",
       "recall@1": {
-        "mean": 0.4304,
-        "low": 0.3893,
-        "high": 0.4691
+        "mean": 0.430351,
+        "low": 0.38926,
+        "high": 0.469116
       },
       "recall@3": {
-        "mean": 0.6433,
-        "low": 0.6032,
-        "high": 0.6845
+        "mean": 0.643262,
+        "low": 0.603207,
+        "high": 0.684515
       },
       "recall@5": {
-        "mean": 0.7101,
-        "low": 0.6704,
-        "high": 0.7503
+        "mean": 0.710079,
+        "low": 0.670366,
+        "high": 0.750288
       },
       "recall@10": {
-        "mean": 0.7826,
-        "low": 0.7481,
-        "high": 0.8156
+        "mean": 0.782559,
+        "low": 0.748066,
+        "high": 0.815614
       },
       "mrr": {
-        "mean": 0.5597,
-        "low": 0.5243,
-        "high": 0.5945
+        "mean": 0.559651,
+        "low": 0.524319,
+        "high": 0.594538
       },
       "config": {
         "mode": "hybrid",

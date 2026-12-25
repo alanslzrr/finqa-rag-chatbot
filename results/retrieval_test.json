@@ -19,58 +19,58 @@
       "key": "original",
       "description": "Original: all-mpnet-base-v2, one uncut document per question",
       "recall@1": {
-        "mean": 0.1003,
-        "low": 0.0777,
-        "high": 0.1235
+        "mean": 0.100262,
+        "low": 0.077669,
+        "high": 0.123536
       },
       "recall@3": {
-        "mean": 0.1177,
-        "low": 0.0943,
-        "high": 0.1422
+        "mean": 0.117698,
+        "low": 0.094323,
+        "high": 0.142236
       },
       "recall@5": {
-        "mean": 0.1561,
-        "low": 0.1282,
-        "high": 0.1842
+        "mean": 0.156059,
+        "low": 0.128181,
+        "high": 0.184169
       },
       "recall@10": {
-        "mean": 0.2119,
-        "low": 0.1798,
-        "high": 0.2445
+        "mean": 0.211857,
+        "low": 0.179822,
+        "high": 0.244501
       },
       "mrr": {
-        "mean": 0.1305,
-        "low": 0.1078,
-        "high": 0.1539
+        "mean": 0.13048,
+        "low": 0.107787,
+        "high": 0.153881
       }
     },
     {
       "key": "dense-mpnet",
       "description": "all-mpnet-base-v2, units",
       "recall@1": {
-        "mean": 0.2188,
-        "low": 0.1876,
-        "high": 0.2498
+        "mean": 0.218832,
+        "low": 0.187555,
+        "high": 0.249787
       },
       "recall@3": {
-        "mean": 0.3627,
-        "low": 0.326,
-        "high": 0.399
+        "mean": 0.362685,
+        "low": 0.325968,
+        "high": 0.398973
       },
       "recall@5": {
-        "mean": 0.4159,
-        "low": 0.3793,
-        "high": 0.453
+        "mean": 0.415867,
+        "low": 0.379338,
+        "high": 0.45303
       },
       "recall@10": {
-        "mean": 0.5118,
+        "mean": 0.51177,
         "low": 0.4746,
-        "high": 0.5479
+        "high": 0.547935
       },
       "mrr": {
-        "mean": 0.3184,
-        "low": 0.2886,
-        "high": 0.3485
+        "mean": 0.318383,
+        "low": 0.288569,
+        "high": 0.348475
       },
       "config": {
         "mode": "dense",
@@ -92,29 +92,29 @@
       "key": "dense-bge-small",
       "description": "bge-small-en-v1.5, units",
       "recall@1": {
-        "mean": 0.3592,
-        "low": 0.3268,
-        "high": 0.391
+        "mean": 0.359198,
+        "low": 0.326808,
+        "high": 0.390964
       },
       "recall@3": {
-        "mean": 0.5231,
-        "low": 0.4851,
-        "high": 0.56
+        "mean": 0.523104,
+        "low": 0.48512,
+        "high": 0.560001
       },
       "recall@5": {
-        "mean": 0.599,
-        "low": 0.5622,
-        "high": 0.6356
+        "mean": 0.598954,
+        "low": 0.562153,
+        "high": 0.635637
       },
       "recall@10": {
-        "mean": 0.6783,
-        "low": 0.6448,
-        "high": 0.7111
+        "mean": 0.678291,
+        "low": 0.644841,
+        "high": 0.711092
       },
       "mrr": {
-        "mean": 0.4679,
-        "low": 0.4368,
-        "high": 0.4974
+        "mean": 0.467944,
+        "low": 0.436782,
+        "high": 0.497392
       },
       "config": {
         "mode": "dense",
@@ -136,29 +136,29 @@
       "key": "bm25",
       "description": "BM25, units",
       "recall@1": {
-        "mean": 0.4734,
-        "low": 0.4366,
-        "high": 0.5115
+        "mean": 0.473409,
+        "low": 0.436563,
+        "high": 0.511517
       },
       "recall@3": {
-        "mean": 0.6513,
-        "low": 0.6165,
-        "high": 0.6861
+        "mean": 0.651264,
+        "low": 0.616461,
+        "high": 0.68605
       },
       "recall@5": {
-        "mean": 0.7228,
-        "low": 0.691,
-        "high": 0.7545
+        "mean": 0.722755,
+        "low": 0.691006,
+        "high": 0.754522
       },
       "recall@10": {
-        "mean": 0.8003,
-        "low": 0.772,
-        "high": 0.8275
+        "mean": 0.800349,
+        "low": 0.771961,
+        "high": 0.827498
       },
       "mrr": {
-        "mean": 0.5861,
-        "low": 0.5544,
-        "high": 0.6172
+        "mean": 0.586057,
+        "low": 0.554366,
+        "high": 0.617221
       },
       "config": {
         "mode": "bm25",
@@ -180,29 +180,29 @@
       "key": "hybrid",
       "description": "BM25 + bge-small, units",
       "recall@1": {
-        "mean": 0.4952,
-        "low": 0.4589,
-        "high": 0.5316
+        "mean": 0.495205,
+        "low": 0.458911,
+        "high": 0.531557
       },
       "recall@3": {
-        "mean": 0.6713,
-        "low": 0.6364,
-        "high": 0.7057
+        "mean": 0.671316,
+        "low": 0.63644,
+        "high": 0.705726
       },
       "recall@5": {
-        "mean": 0.7428,
-        "low": 0.7104,
-        "high": 0.7734
+        "mean": 0.742807,
+        "low": 0.710402,
+        "high": 0.773439
       },
       "recall@10": {
-        "mean": 0.8213,
-        "low": 0.7937,
-        "high": 0.8479
+        "mean": 0.821273,
+        "low": 0.793659,
+        "high": 0.847939
       },
       "mrr": {
-        "mean": 0.6092,
-        "low": 0.5783,
-        "high": 0.6393
+        "mean": 0.609184,
+        "low": 0.578305,
+        "high": 0.639303
       },
       "config": {
         "mode": "hybrid",
@@ -224,29 +224,29 @@
       "key": "hybrid-company",
       "description": "BM25 + bge-small, units, company given",
       "recall@1": {
-        "mean": 0.7018,
-        "low": 0.6664,
-        "high": 0.7361
+        "mean": 0.701831,
+        "low": 0.666384,
+        "high": 0.736124
       },
       "recall@3": {
-        "mean": 0.9058,
-        "low": 0.8848,
-        "high": 0.925
+        "mean": 0.905841,
+        "low": 0.884847,
+        "high": 0.924981
       },
       "recall@5": {
-        "mean": 0.9608,
-        "low": 0.9456,
-        "high": 0.9746
+        "mean": 0.960767,
+        "low": 0.945631,
+        "high": 0.974606
       },
       "recall@10": {
-        "mean": 0.9895,
-        "low": 0.9817,
+        "mean": 0.989538,
+        "low": 0.981674,
         "high": 0.9964
       },
       "mrr": {
-        "mean": 0.8104,
-        "low": 0.7873,
-        "high": 0.8333
+        "mean": 0.810444,
+        "low": 0.787337,
+        "high": 0.833303
       },
       "config": {
         "mode": "hybrid",
