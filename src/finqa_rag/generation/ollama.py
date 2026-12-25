@@ -155,27 +155,33 @@ class OllamaClient:
         }
         if tools:
             payload["tools"] = list(tools)
+        finished = False
         try:
             async with self._http.stream("POST", "/api/chat", json=payload) as response:
                 if response.status_code != httpx.codes.OK:
                     await self._raise_for_status(response)
+                # The loop always reads to the end of the stream. Leaving it after the last chunk
+                # abandons the generators of httpx, and asyncio logs an error when it closes them.
                 async for line in response.aiter_lines():
-                    if line.strip():
+                    if line.strip() and not finished:
                         chunk = self._parse_line(line)
+                        finished = chunk.done
                         yield chunk
-                        if chunk.done:
-                            return
-        except httpx.ConnectTimeout as error:
-            raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
-        except httpx.TimeoutException as error:
-            raise ModelTimeoutError(
-                f"The model produced no output for {self.read_timeout:g} seconds."
-            ) from error
-        except httpx.ConnectError as error:
-            raise ModelUnavailableError(f"No Ollama server answers at {self.base_url}.") from error
         except httpx.HTTPError as error:
-            raise ModelUnavailableError(f"The connection to Ollama was lost: {error}") from error
-        raise ModelResponseError("Ollama closed the stream before finishing the answer.")
+            # A failure after the last chunk does not change the answer.
+            if not finished:
+                raise self._explain(error) from error
+        if not finished:
+            raise ModelResponseError("Ollama closed the stream before finishing the answer.")
+
+    def _explain(self, error: httpx.HTTPError) -> ModelError:
+        if isinstance(error, httpx.ConnectError | httpx.ConnectTimeout):
+            return ModelUnavailableError(f"No Ollama server answers at {self.base_url}.")
+        if isinstance(error, httpx.TimeoutException):
+            return ModelTimeoutError(
+                f"The model produced no output for {self.read_timeout:g} seconds."
+            )
+        return ModelUnavailableError(f"The connection to Ollama was lost: {error}")
 
     async def _raise_for_status(self, response: httpx.Response) -> None:
         body = (await response.aread()).decode("utf-8", errors="replace")

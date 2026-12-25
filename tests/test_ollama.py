@@ -1,4 +1,5 @@
 import json
+from collections.abc import AsyncIterator
 from typing import Any
 
 import httpx
@@ -51,6 +52,45 @@ async def test_stream_yields_text_and_counts() -> None:
     assert sent[0]["think"] is False
     assert sent[0]["options"]["temperature"] == 0
     assert "tools" not in sent[0]
+
+
+class RecordedStream(httpx.AsyncByteStream):
+    """Sends one block per body and records whether the client read to the end."""
+
+    def __init__(self, *bodies: dict[str, Any], failure: Exception | None = None) -> None:
+        self._bodies = bodies
+        self._failure = failure
+        self.exhausted = False
+
+    async def __aiter__(self) -> AsyncIterator[bytes]:
+        for body in self._bodies:
+            yield json.dumps(body).encode() + b"\n"
+        if self._failure:
+            raise self._failure
+        self.exhausted = True
+
+
+async def test_the_stream_is_read_to_its_end_after_the_last_chunk() -> None:
+    stream = RecordedStream({"message": {"content": "a"}}, DONE, {"message": {"content": "late"}})
+    chunks = await collect(client_for(lambda _: httpx.Response(200, stream=stream)))
+    assert [chunk.text for chunk in chunks] == ["a", ""]
+    assert stream.exhausted
+
+
+async def test_a_failure_after_the_last_chunk_keeps_the_answer() -> None:
+    stream = RecordedStream(
+        {"message": {"content": "a"}}, DONE, failure=httpx.RemoteProtocolError("closed")
+    )
+    chunks = await collect(client_for(lambda _: httpx.Response(200, stream=stream)))
+    assert chunks[-1].done
+
+
+async def test_a_failure_before_the_last_chunk_is_reported() -> None:
+    stream = RecordedStream(
+        {"message": {"content": "a"}}, failure=httpx.RemoteProtocolError("closed")
+    )
+    with pytest.raises(ModelUnavailableError, match="connection to Ollama was lost"):
+        await collect(client_for(lambda _: httpx.Response(200, stream=stream)))
 
 
 async def test_tool_calls_accept_objects_and_json_strings() -> None:
