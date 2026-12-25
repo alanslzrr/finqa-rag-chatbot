@@ -2,11 +2,15 @@
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 RECALL_CUTOFFS = (1, 3, 5, 10)
+
+#: Stored precision. Figures are rounded for the reader only once, when they are rendered.
+DECIMALS = 6
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,7 +22,11 @@ class Estimate:
     high: float
 
     def as_dict(self) -> dict[str, float]:
-        return {"mean": round(self.mean, 4), "low": round(self.low, 4), "high": round(self.high, 4)}
+        return {
+            "mean": round(self.mean, DECIMALS),
+            "low": round(self.low, DECIMALS),
+            "high": round(self.high, DECIMALS),
+        }
 
 
 def rank_of(items: Sequence[str], target: str) -> int | None:
@@ -64,3 +72,13 @@ def bootstrap(
     tail = (1 - level) / 2
     low, high = np.quantile(means, [tail, 1 - tail])
     return Estimate(float(data.mean()), float(low), float(high))
+
+
+def summarise_ranks(ranks: Sequence[int | None], groups: Sequence[str]) -> dict[str, Any]:
+    """Recall at each cutoff and MRR with their intervals."""
+    summary = {
+        f"recall@{cutoff}": bootstrap(hits_at(ranks, cutoff), groups=groups).as_dict()
+        for cutoff in RECALL_CUTOFFS
+    }
+    summary["mrr"] = bootstrap(reciprocal_ranks(ranks), groups=groups).as_dict()
+    return summary

@@ -15,13 +15,7 @@ import numpy as np
 
 from finqa_rag.chunking import ChunkingConfig, Unit
 from finqa_rag.data.finqa import Page, Question, load_pages, load_questions
-from finqa_rag.evaluation.metrics import (
-    RECALL_CUTOFFS,
-    bootstrap,
-    hits_at,
-    rank_of,
-    reciprocal_ranks,
-)
+from finqa_rag.evaluation.metrics import rank_of, summarise_ranks
 from finqa_rag.evaluation.original import EMBEDDING_MODEL as ORIGINAL_MODEL
 from finqa_rag.evaluation.original import OriginalRetriever, load_documents
 from finqa_rag.retrieval.embedder import Embedder, SentenceTransformerEmbedder
@@ -165,32 +159,19 @@ def search_latency(lab: RetrievalLab, questions: Sequence[Question]) -> dict[str
     }
 
 
-def summarise(questions: Sequence[Question], rankings: Sequence[Sequence[str]]) -> dict[str, Any]:
-    ranks = [rank_of(items, q.page_id) for q, items in zip(questions, rankings, strict=True)]
-    groups = [question.page_id for question in questions]
-    summary: dict[str, Any] = {
-        f"recall@{cutoff}": bootstrap(hits_at(ranks, cutoff), groups=groups).as_dict()
-        for cutoff in RECALL_CUTOFFS
-    }
-    summary["mrr"] = bootstrap(reciprocal_ranks(ranks), groups=groups).as_dict()
-    return summary
-
-
 def evaluate(
     lab: RetrievalLab, split: str, variants: Sequence[Variant]
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Summary rows and per-question ranks."""
     questions = load_questions(lab.raw_dir, split)
+    pages = [question.page_id for question in questions]
     rows: list[dict[str, Any]] = []
     ranks: dict[str, list[int | None]] = {}
 
     def run(key: str, description: str, rank: Callable[[], list[list[str]]]) -> dict[str, Any]:
         started = time.perf_counter()
-        rankings = rank()
-        row = {"key": key, "description": description, **summarise(questions, rankings)}
-        ranks[key] = [
-            rank_of(items, q.page_id) for q, items in zip(questions, rankings, strict=True)
-        ]
+        ranks[key] = [rank_of(items, q.page_id) for q, items in zip(questions, rank(), strict=True)]
+        row = {"key": key, "description": description, **summarise_ranks(ranks[key], pages)}
         logger.info(
             "%-45s R@1 %.3f R@3 %.3f R@10 %.3f MRR %.3f (%.0f s)",
             key,
