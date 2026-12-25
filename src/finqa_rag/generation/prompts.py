@@ -2,7 +2,12 @@
 
 NOT_FOUND = "not found"
 
-SYSTEM_PROMPT = f"""You answer questions about annual reports of US public companies. \
+_CALCULATOR_RULE = "- Use the calculate tool for all arithmetic; do not compute mentally.\n"
+
+
+def system_prompt(*, calculator: bool = True) -> str:
+    """Instructions of the assistant. The calculator is named only when it is offered."""
+    return f"""You answer questions about annual reports of US public companies. \
 You receive numbered excerpts from filings, most relevant first, and a question.
 
 Rules:
@@ -10,7 +15,7 @@ Rules:
 and period of the question.
 - Use only figures printed in the excerpts. Check the row, column, year and unit of each one.
 - Cite the excerpt of every figure as [1], [2].
-- Use the calculate tool for all arithmetic; do not compute mentally.
+{_CALCULATOR_RULE if calculator else ""}\
 - Percentages of change are relative to the earlier value.
 - If the excerpts do not contain the figures needed, or belong to another company or period, \
 say so and do not estimate.
@@ -22,6 +27,9 @@ End with one line in this exact form:
 Final answer: <value>
 where <value> is a single number with its unit, a percentage with two decimals, yes or no, \
 or "{NOT_FOUND}"."""
+
+
+SYSTEM_PROMPT = system_prompt()
 
 
 def user_prompt(question: str, context: str) -> str:

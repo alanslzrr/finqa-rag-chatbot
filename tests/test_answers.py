@@ -1,11 +1,15 @@
+from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import httpx
 import pytest
 
-from finqa_rag.evaluation.answers import Prompt, ask
+from conftest import make_page, make_question
+from finqa_rag.evaluation.answers import Prompt, PromptBuilder, ask
 from finqa_rag.evaluation.conditions import CONDITIONS
 from finqa_rag.generation.ollama import ModelUnavailableError, OllamaClient
+from finqa_rag.generation.prompts import SYSTEM_PROMPT
 
 PROMPT = Prompt("system", "Net revenue was 5829 and 5735.", ("ETR/2016/page_23.pdf",))
 
@@ -42,3 +46,16 @@ async def test_a_response_is_stored_with_its_calls() -> None:
     assert record["tools"][0]["result"] == "5829 - 5700 = 129"
     assert record["unprinted_operands"] == [5700]
     assert (record["model_calls"], record["output_tokens"]) == (2, 10)
+
+
+def test_the_calculator_is_named_only_when_the_condition_offers_it() -> None:
+    lab: Any = SimpleNamespace(pages=[make_page()], raw_dir=Path())
+    builder = PromptBuilder(lab, [make_question()])
+    offered = builder.build(CONDITIONS["gold-page"])[0]
+    withheld = builder.build(CONDITIONS["gold-page-no-calculator"])[0]
+    assert offered.system == SYSTEM_PROMPT
+    assert "calculate tool" in offered.system
+    assert "calculat" not in withheld.system
+    rule = set(offered.system.splitlines()) - set(withheld.system.splitlines())
+    assert len(rule) == 1
+    assert withheld.user == offered.user

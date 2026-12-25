@@ -22,7 +22,7 @@ from finqa_rag.generation.assistant import Assistant
 from finqa_rag.generation.context import format_context
 from finqa_rag.generation.grounding import check_tools
 from finqa_rag.generation.ollama import ModelError, ModelUnavailableError, OllamaClient
-from finqa_rag.generation.prompts import SYSTEM_PROMPT, user_prompt
+from finqa_rag.generation.prompts import SYSTEM_PROMPT, system_prompt, user_prompt
 from finqa_rag.retrieval.retriever import Hit, Scope
 from finqa_rag.tools.base import Tool, ToolRegistry
 from finqa_rag.tools.calculator import CalculatorTool
@@ -81,7 +81,7 @@ class PromptBuilder:
             contexts = self._retrieved(condition.key)
         return [
             Prompt(
-                SYSTEM_PROMPT,
+                system_prompt(calculator=condition.calculator),
                 user_prompt(question.text, format_context(pages)),
                 tuple(page.page_id for page in pages),
             )
