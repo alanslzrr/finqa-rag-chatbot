@@ -52,8 +52,17 @@ def test_final_answer_text(response: str, answer: str | None) -> None:
     assert final_answer_text(response) == answer
 
 
-def outcome(answer: str, executed: float | str, written: str = "", text: str = "what was it?"):
-    question = make_question(executed, written, text=text)
+MILLIONS = frozenset({1e6})
+
+
+def outcome(
+    answer: str,
+    executed: float | str,
+    written: str = "",
+    text: str = "what was it?",
+    units: frozenset[float] = MILLIONS,
+) -> Outcome:
+    question = make_question(executed, written, text=text, units=units)
     return score(f"Final answer: {answer}", question)[0]
 
 
@@ -93,6 +102,36 @@ def test_correct(answer: str, executed: float, written: str) -> None:
 )
 def test_wrong(answer: str, executed: float, written: str) -> None:
     assert outcome(answer, executed, written) is Outcome.WRONG
+
+
+@pytest.mark.parametrize(
+    ("answer", "units", "expected"),
+    [
+        ("$40,264 thousand", {1e3}, Outcome.CORRECT),
+        ("40.26 million", {1e3}, Outcome.CORRECT),
+        ("0.04 billion", {1e3}, Outcome.CORRECT),  # 40,000 thousand is within 1 %
+        ("0.04 million", {1e3}, Outcome.WRONG),
+        ("40264 million", {1e3}, Outcome.WRONG),
+        ("40.26 billion", {1e3}, Outcome.WRONG),
+        ("40.26 billion", {1e6}, Outcome.CORRECT),
+        ("0.04 million", {1e6}, Outcome.WRONG),
+        ("40264 thousand", {1e6}, Outcome.WRONG),
+        ("40.26 thousand", {1.0}, Outcome.CORRECT),  # no unit is stated: plain figures
+        ("40.26 million", {1.0}, Outcome.WRONG),
+        ("40.26 million", {1e3, 1e6}, Outcome.CORRECT),  # one of two stated units fits
+        ("40264", {1e3}, Outcome.CORRECT),  # a bare number is compared as it is
+    ],
+)
+def test_a_scale_word_must_fit_a_stated_unit(
+    answer: str, units: set[float], expected: Outcome
+) -> None:
+    assert outcome(answer, 40264, "40264", units=frozenset(units)) is expected
+
+
+def test_a_written_answer_with_its_own_scale_is_a_plain_amount() -> None:
+    thousands = frozenset({1e3})
+    assert outcome("$7.989 million", 7989, "$ 7989 thousand", units=thousands) is Outcome.CORRECT
+    assert outcome("$7.989 billion", 7989, "$ 7989 thousand", units=thousands) is Outcome.WRONG
 
 
 def test_sign_is_ignored_only_when_the_question_states_the_direction() -> None:

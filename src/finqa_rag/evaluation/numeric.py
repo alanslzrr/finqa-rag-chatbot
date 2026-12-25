@@ -7,17 +7,19 @@ annotated program (``exe_ans``) or the answer string written by the annotator. T
   decimals it prints, with at least two significant digits (1.1 % for 1.149 %).
 * Percentages: FinQA stores 12.6 % as 0.126 or as 12.6. A factor of 100 is accepted only when the
   prediction, the written reference or the question is a percentage.
-* Scale: "$1.2 billion" may match 1200 (reported in millions) because the prediction names its
-  scale. A bare number never gets a factor of 1000.
+* Scale: "$1.2 billion" matches 1200 when the question or the page states millions, and not when
+  they state only thousands. A bare number never gets a factor of 1000.
 * Sign: it must match, unless the question states the direction ("decrease", "decline", ...), in
   which case magnitudes are compared.
 """
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass
 from enum import StrEnum
 
 from finqa_rag.data.finqa import Question
+from finqa_rag.data.units import PLAIN, UNITS
 
 RELATIVE_TOLERANCE = 0.01
 STRICT_TOLERANCE = 0.001
@@ -30,10 +32,7 @@ _NUMBER = re.compile(
     r"\s*(?P<scale>thousand|million|billion|trillion|[mb]n\b|[kmb]\b)?",
     re.IGNORECASE,
 )
-_SCALES = {
-    "thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6,
-    "billion": 1e9, "bn": 1e9, "b": 1e9, "trillion": 1e12,
-}  # fmt: skip
+_SCALES = {**UNITS, "k": 1e3, "mn": 1e6, "m": 1e6, "bn": 1e9, "b": 1e9}
 _ABSTENTION = re.compile(
     r"\bnot found\b|not (?:have )?enough information|insufficient information"
     r"|(?:cannot|can't|can not|unable to) (?:be )?(?:determin|answer|calculat|comput|find)"
@@ -114,14 +113,16 @@ def matches(
     prediction: Quantity,
     reference: float,
     *,
+    units: Collection[float],
     percentage: bool,
     ignore_sign: bool,
     tolerance: float = RELATIVE_TOLERANCE,
 ) -> bool:
+    """``units`` are the factors that ``reference`` may be expressed in."""
     values = [prediction.value]
     if prediction.scale != 1.0:
-        in_units = prediction.value * prediction.scale
-        values = [in_units / unit for unit in (1.0, 1e3, 1e6, 1e9)]
+        amount = prediction.value * prediction.scale
+        values = [amount / unit for unit in units]
     if percentage or prediction.percent:
         values += [value / 100 for value in values] + [value * 100 for value in values]
     if ignore_sign:
@@ -159,13 +160,15 @@ def score(
         return Outcome.UNPARSED, answer
     percentage = "%" in question.written_answer or bool(_PERCENT_WORDS.search(question.text))
     ignore_sign = bool(_DIRECTION.search(question.text))
-    references = [question.executed_answer]
+    references: list[tuple[float, Collection[float]]] = [(question.executed_answer, question.units)]
     written = parse_quantity(question.written_answer)
     if written is not None:
-        references.append(written.value * written.scale if written.scale != 1.0 else written.value)
+        # A written answer that names its own scale is a plain amount after applying it.
+        units = question.units if written.scale == 1.0 else PLAIN
+        references.append((written.value * written.scale, units))
     correct = any(
-        matches(prediction, reference, percentage=percentage, ignore_sign=ignore_sign,
-                tolerance=tolerance)
-        for reference in references
+        matches(prediction, reference, units=units, percentage=percentage,
+                ignore_sign=ignore_sign, tolerance=tolerance)
+        for reference, units in references
     )  # fmt: skip
     return (Outcome.CORRECT if correct else Outcome.WRONG), answer

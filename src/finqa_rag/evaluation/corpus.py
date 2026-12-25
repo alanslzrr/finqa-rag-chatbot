@@ -15,7 +15,11 @@ def references_agree(question: Question) -> bool:
         return question.written_answer.lower() == question.executed_answer.lower()
     written = parse_quantity(question.written_answer)
     return written is not None and matches(
-        written, question.executed_answer, percentage=True, ignore_sign=False
+        written,
+        question.executed_answer,
+        units=question.units,
+        percentage=True,
+        ignore_sign=False,
     )
 
 
