@@ -11,6 +11,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from finqa_rag.data.units import PLAIN, stated_units
+
 SPLITS = ("train", "dev", "test")
 
 _TAG = re.compile(r"</?(?:i|b|sup|sub)>", re.IGNORECASE)
@@ -47,6 +49,12 @@ class Page:
     def title(self) -> str:
         return f"{self.ticker} {self.year} annual report, page {self.number}"
 
+    @property
+    def text(self) -> str:
+        """All sentences and cells, for searches of words and not for display."""
+        cells = (cell for row in self.table for cell in row)
+        return " | ".join((*self.before, *cells, *self.after))
+
 
 @dataclass(frozen=True, slots=True)
 class Question:
@@ -62,6 +70,8 @@ class Question:
     written_answer: str
     program: str
     evidence: tuple[str, ...] = field(default=())
+    #: Factors of the units stated by the question or its page, such as 1e6 for "in millions".
+    units: frozenset[float] = PLAIN
 
 
 def page_id_of(question_id: str) -> str:
@@ -104,15 +114,17 @@ def parse_page(record: dict[str, Any], split: str) -> Page:
 def parse_question(record: dict[str, Any], split: str) -> Question:
     qa = record["qa"]
     executed = qa["exe_ans"]
+    text = clean_text(_ESCAPED_NEWLINE.sub(" ", qa["question"]))
     return Question(
         question_id=record["id"],
         page_id=page_id_of(record["id"]),
         split=split,
-        text=clean_text(_ESCAPED_NEWLINE.sub(" ", qa["question"])),
+        text=text,
         executed_answer=executed if isinstance(executed, str) else float(executed),
         written_answer=str(qa["answer"]).strip(),
         program=qa["program"],
         evidence=tuple(qa["gold_inds"]),
+        units=stated_units(f"{text} | {parse_page(record, split).text}"),
     )
 
 

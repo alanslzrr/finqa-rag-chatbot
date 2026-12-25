@@ -7,6 +7,7 @@ import pytest
 
 from finqa_rag.data import download
 from finqa_rag.data.finqa import clean_cell, clean_text, load_pages, load_questions, page_id_of
+from finqa_rag.data.units import stated_units
 
 RECORD = {
     "id": "ETR/2016/page_23.pdf-2",
@@ -52,6 +53,33 @@ def test_question_keeps_both_references(tmp_path: Path) -> None:
     question = load_questions(tmp_path, "test")[0]
     assert question.text == "what is the company's change?"
     assert (question.executed_answer, question.written_answer) == (94.0, "94")
+
+
+@pytest.mark.parametrize(
+    ("text", "units"),
+    [
+        ("net revenue was as follows (in millions):", {1e6}),
+        ("| Year ended December 31,(in thousands) |", {1e3}),
+        ("operating revenues millions of dollars 2009", {1e6}),
+        ("how much in million dollars?", {1e6}),
+        ("(in $millions) and a facility of $1.4 billion", {1e6, 1e9}),
+        # An amount with its own word says nothing about the other figures.
+        ("a net capital of $4.7 billion", {1.0, 1e9}),
+        ("a new $1.5-billion facility", {1.0, 1e9}),
+        ("total 40,264", {1.0}),
+    ],
+)
+def test_stated_units(text: str, units: set[float]) -> None:
+    assert stated_units(text) == units
+
+
+def test_units_come_from_the_question_and_its_page(tmp_path: Path) -> None:
+    write_splits(tmp_path)
+    assert load_questions(tmp_path, "test")[0].units == {1.0, 1e6}
+    record = json.loads(json.dumps(RECORD))
+    record["qa"]["question"] = "what is the change in thousands?"
+    tmp_path.joinpath("test.json").write_text(json.dumps([record]))
+    assert load_questions(tmp_path, "test")[0].units == {1e3, 1e6}
 
 
 def test_missing_data_names_the_command(tmp_path: Path) -> None:
