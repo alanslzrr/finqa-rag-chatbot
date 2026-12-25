@@ -12,7 +12,7 @@ Three artefacts of the release are handled when it is parsed:
 
 - One record per question repeats the whole page. Pages are kept once.
 - The normalised `table` field writes a nil dash as `2014`, the code point of the em dash, and merges some header rows. The printed cells in `table_ori` are used instead.
-- Apostrophes and quotes appear as `2019s`, `201c` and `201d`. They are restored in pages and questions. Dashes in running text appear as `2013` and `2014` and are left alone, because they cannot be told apart from years.
+- Apostrophes and quotes appear as `2019s`, `201c` and `201d`. They are restored in pages and questions, except the apostrophe of plural possessives, which stays as `2019` (`stockholders 2019 equity`). Dashes in running text appear as `2013` and `2014` and are left alone, because they cannot be told apart from years.
 
 ## Retrieval
 
@@ -70,7 +70,7 @@ The answer is the last `Final answer:` line. It is correct when it matches the r
 - **Percentages.** FinQA stores 12.6 % as `0.126` or `12.6`. A factor of 100 is accepted only when the prediction, the written answer or the question is a percentage.
 - **Scale.** A prediction that names its scale is converted to a unit that the question or the gold page states. "$1.2 billion" matches `1200` when they state millions, as in "(in millions)". It does not match when they state only thousands. If they state several units, each of them is accepted. If they state none, or the page gives a unit only next to single amounts ("$1.4 billion"), plain figures are accepted too. A bare number never receives a factor of 1,000.
 - **Sign.** It must match, except when the question states the direction ("decrease", "decline").
-- **Other outcomes.** "Not found" is an abstention. A missing final line is unparsed and counts as wrong. A failed model call is an error and counts as wrong.
+- **Other outcomes.** "Not found" is an abstention. A response without a final line is an abstention when its last paragraph declines to answer (35 responses, all of the original pipeline). Otherwise it is unparsed and counts as wrong. A failed model call is an error and counts as wrong.
 
 The rules are unit-tested in `tests/test_numeric.py`. Responses are stored in full in `results/answers_test.jsonl`, and `finqa-rag report` scores them again from the text.
 
