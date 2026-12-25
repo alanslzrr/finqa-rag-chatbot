@@ -97,10 +97,10 @@ in {wrong["absent"]} %. The other {correct["absent"]} % are correct. In {same} o
 {len(without_page)} cases another page prints the same figures; in the other \
 {len(without_page) - same} the result agrees although the figures are different \
 ([`results/error_analysis.json`](results/error_analysis.json)).
-- **The calculator did not raise accuracy.** On {calculator["questions"]} dev questions with the \
-gold page, {offered} answers were correct with it and {withheld} without it, using a prompt that \
-does not mention it. The outcome changed in {gained + lost} questions: {gained} were correct only \
-with the calculator and {lost} only without it \
+- **The calculator made little difference to accuracy.** On {calculator["questions"]} dev \
+questions with the gold page, {offered} answers were correct with it and {withheld} without it, \
+using a prompt that does not mention it. The outcome changed in {gained + lost} questions, too few \
+to separate the two: {gained} were correct only with the calculator and {lost} only without it \
 ([`results/answers_dev.json`](results/answers_dev.json)). It is kept because it shows the operands \
 of each result."""
 

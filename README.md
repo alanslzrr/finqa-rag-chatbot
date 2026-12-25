@@ -1,8 +1,16 @@
 # FinQA RAG chatbot
 
-A question-answering assistant over annual report pages from [FinQA](https://github.com/czyssrs/FinQA) (2,789 pages, 137 US public companies). It retrieves whole filing pages with a hybrid of BM25 and dense search, answers with a local model served by Ollama, does arithmetic through a calculator tool and shows the pages it used. A second tool fetches live stock quotes from Finnhub when a key is configured.
+[![CI](https://github.com/alanslzrr/finqa-rag-chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/alanslzrr/finqa-rag-chatbot/actions/workflows/ci.yml)
 
-The repository includes the evaluation: page-level retrieval on the full FinQA test split and numeric accuracy of the local model under six context conditions, with every response stored.
+A question-answering assistant over annual report pages from [FinQA](https://github.com/czyssrs/FinQA). It retrieves whole filing pages with a hybrid of BM25 and dense search, answers with a local model served by Ollama, does arithmetic through a calculator tool and shows the pages it used. A second tool fetches live stock quotes from Finnhub when a key is configured.
+
+**Technologies:** Python 3.12, sentence-transformers, PyTorch, bm25s, NumPy, Ollama, HTTPX, Pydantic, Chainlit, Matplotlib, uv, pytest, Ruff, mypy, GitHub Actions.
+
+<!-- corpus:start -->
+The corpus has 2,789 distinct pages from 799 annual reports of 137 US public companies, from 1999 to 2019.
+<!-- corpus:end -->
+
+The repository includes the evaluation: page-level retrieval on the full FinQA test split and numeric accuracy of the local model with different contexts, with every response stored.
 
 ![Answer about JPMorgan Chase's 2010 annual report with its calculation and sources; the page with the cited figures is open beside it](docs/images/chat-answer.png)
 
@@ -10,33 +18,33 @@ The repository includes the evaluation: page-level retrieval on the full FinQA t
 
 ### Retrieval
 
+<!-- retrieval:start -->
 All 1,147 test questions, searched against the 2,789 pages of the three splits. Values are percentages (MRR is a fraction) with 95 % bootstrap intervals over pages.
 
-<!-- retrieval:start -->
 | Retrieval | Recall@1 | Recall@3 | Recall@5 | Recall@10 | MRR |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Original: all-mpnet-base-v2, one uncut document per question | 10.0 (7.8-12.3) | 11.8 (9.4-14.2) | 15.6 (12.8-18.4) | 21.2 (18.0-24.4) | 0.131 (0.108-0.154) |
+| Original: all-mpnet-base-v2, one uncut document per question | 10.0 (7.8-12.4) | 11.8 (9.4-14.2) | 15.6 (12.8-18.4) | 21.2 (18.0-24.5) | 0.130 (0.108-0.154) |
 | all-mpnet-base-v2, units | 21.9 (18.8-25.0) | 36.3 (32.6-39.9) | 41.6 (37.9-45.3) | 51.2 (47.5-54.8) | 0.318 (0.289-0.348) |
 | bge-small-en-v1.5, units | 35.9 (32.7-39.1) | 52.3 (48.5-56.0) | 59.9 (56.2-63.6) | 67.8 (64.5-71.1) | 0.468 (0.437-0.497) |
-| BM25, units | 47.3 (43.7-51.1) | 65.1 (61.7-68.6) | 72.3 (69.1-75.4) | 80.0 (77.2-82.8) | 0.586 (0.554-0.617) |
+| BM25, units | 47.3 (43.7-51.2) | 65.1 (61.6-68.6) | 72.3 (69.1-75.5) | 80.0 (77.2-82.7) | 0.586 (0.554-0.617) |
 | BM25 + bge-small, units | 49.5 (45.9-53.2) | 67.1 (63.6-70.6) | 74.3 (71.0-77.3) | 82.1 (79.4-84.8) | 0.609 (0.578-0.639) |
 | BM25 + bge-small, units, company given | 70.2 (66.6-73.6) | 90.6 (88.5-92.5) | 96.1 (94.6-97.5) | 99.0 (98.2-99.6) | 0.810 (0.787-0.833) |
-<!-- retrieval:end -->
 
 The hybrid index places the source page among the first three for 67.1 % of the questions, against 11.8 % for the index of the original version. Many FinQA questions do not name the company they refer to. When it is given, the figure is 90.6 %.
+<!-- retrieval:end -->
 
 ### Answers
 
-The same 120 test questions, chosen at random with a fixed seed, were asked in six conditions to `qwen3.5:9b`. An answer is correct when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes answers without a final figure. The *gold page* is the page from which the question was written. Latency is the time the model needed on an Apple M4 Pro with 24 GB of memory.
-
 <!-- answers:start -->
+The same 120 test questions, chosen at random with a fixed seed, were asked in 6 conditions to `qwen3.5:9b`. Ollama served its MLX build, digest `d63f830f28d5`. An answer is correct when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes answers without a final figure. The *gold page* is the page from which the question was written. Latency is the time the model needed on an Apple M4 Pro with 24 GB of memory.
+
 | Context | Accuracy | Abstained | Wrong | Gold page in context | Latency, median / p95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Gold page given, whole | 76.7 (68.8-83.9) | 7.5 | 15.8 | 100 % | 4.9 s / 7.5 s |
+| Gold page given, whole | 75.8 (67.7-83.2) | 7.5 | 16.7 | 100 % | 4.9 s / 7.5 s |
 | Gold page given, cut to 1,500 characters | 25.8 (17.8-34.4) | 60.0 | 14.2 | 100 % | 2.8 s / 5.6 s |
 | Original pipeline: dense top 2, cut to 1,500 characters | 6.7 (2.5-11.4) | 73.3 | 20.0 | 13 % | 4.5 s / 7.6 s |
 | Hybrid top 3, whole pages | 43.3 (34.7-52.0) | 19.2 | 37.5 | 67 % | 9.5 s / 14.7 s |
-| Hybrid top 3, whole pages, company given | 64.2 (55.6-72.8) | 11.7 | 24.2 | 87 % | 10.2 s / 13.7 s |
+| Hybrid top 3, whole pages, company given | 63.3 (54.8-72.0) | 11.7 | 25.0 | 87 % | 10.2 s / 13.7 s |
 | Hybrid top 3 with the gold page removed | 12.5 (7.0-18.5) | 46.7 | 40.8 | 0 % | 10.8 s / 14.3 s |
 <!-- answers:end -->
 
@@ -45,15 +53,17 @@ The same 120 test questions, chosen at random with a fixed seed, were asked in s
 <!-- comparisons:start -->
 | Paired comparison, same questions | Difference in accuracy, points |
 | --- | ---: |
-| Whole page instead of the 1,500-character cut, gold page given | +50.8 (+40.8 to +61.0) |
-| New pipeline instead of the original | +36.7 (+27.1 to +45.8) |
-| Company given instead of open search | +20.8 (+13.0 to +28.8) |
+| Whole page instead of the 1,500-character cut, gold page given | +50.0 (+40.2 to +60.2) |
+| New pipeline instead of the original | +36.7 (+27.0 to +45.8) |
+| Company given instead of open search | +20.0 (+12.2 to +27.7) |
 <!-- comparisons:end -->
 
-- **Cutting the page is the largest loss.** With the same gold page, accuracy is 76.7 % when the model reads it whole and 25.8 % when it reads the 1,500-character extract used by the original version. In the whole test split that cut removes the table completely in 430 of the 864 questions whose evidence is in a table ([`results/corpus.json`](results/corpus.json)).
+<!-- findings:start -->
+- **Cutting the page is the largest loss.** With the same gold page, accuracy is 75.8 % when the model reads it whole and 25.8 % when it reads the 1,500-character extract used by the original version. In the whole test split that cut removes the table completely in 430 of the 864 questions whose evidence is in a table ([`results/corpus.json`](results/corpus.json)).
 - **The new pipeline answers more questions, and also gives more wrong answers.** It is correct in 43.3 % of the cases against 6.7 %. The original abstains in 73.3 %, so its share of wrong answers is lower: 20.0 % against 37.5 %.
-- **Abstention is unreliable.** When the gold page is removed from the search, the assistant reports that the answer is not found in 46.7 % of the cases and gives a wrong one in 40.8 %. The other 12.5 % are correct; in 10 of those 15 cases another page prints the same figures.
-- **The calculator did not raise accuracy.** On 30 dev questions with the gold page, 23 answers were correct with it and 23 without it; four outcomes changed, two in each direction ([`results/answers_dev.jsonl`](results/answers_dev.jsonl)). It is kept because it shows the operands of each result.
+- **Abstention is unreliable.** When the gold page is removed from the search, the assistant reports that the answer is not found in 46.7 % of the cases and gives a wrong one in 40.8 %. The other 12.5 % are correct. In 6 of those 15 cases another page prints the same figures; in the other 9 the result agrees although the figures are different ([`results/error_analysis.json`](results/error_analysis.json)).
+- **The calculator made little difference to accuracy.** On 30 dev questions with the gold page, 23 answers were correct with it and 22 without it, using a prompt that does not mention it. The outcome changed in 3 questions, too few to separate the two: 2 were correct only with the calculator and 1 only without it ([`results/answers_dev.json`](results/answers_dev.json)). It is kept because it shows the operands of each result.
+<!-- findings:end -->
 
 ## How it works
 
@@ -91,12 +101,14 @@ A page is indexed as one unit with its whole table and a few text windows made o
 Requirements: [uv](https://docs.astral.sh/uv/), [Ollama](https://ollama.com/) and about 8 GB of free memory for the model.
 
 ```bash
-ollama pull qwen3.5:9b          # 7.6 GB
+ollama pull qwen3.5:9b          # 6.6 to 7.6 GB, depending on the platform
 uv sync                         # Python 3.12 and locked dependencies
 uv run finqa-rag download       # FinQA, 104 MB, verified by checksum
-uv run finqa-rag index          # embeds 14,136 units
+uv run finqa-rag index          # embeds the tables and text windows of all pages
 uv run finqa-rag ui             # http://localhost:8000
 ```
+
+Ollama serves different builds of this model. The evaluation used the MLX build on Apple Silicon, with the digest given above. Answers can differ with another build.
 
 A question can also be asked in the terminal:
 
@@ -109,7 +121,7 @@ Every setting has a default. To change one, copy [`.env.example`](.env.example) 
 
 The settings panel limits the search to one company, one year or both:
 
-![Settings panel with the company JPM and the annual report 2010 selected](docs/images/chat-scope.png)
+<img src="docs/images/chat-scope.png" width="520" alt="Settings panel with the company JPM and the annual report 2010 selected">
 
 ## Evaluation
 
@@ -118,10 +130,10 @@ uv run finqa-rag evaluate corpus                       # duplicates, cut tables,
 uv run finqa-rag evaluate retrieval --split dev        # grid behind the defaults
 uv run finqa-rag evaluate retrieval --split test       # table above
 uv run finqa-rag evaluate answers --split test --sample 120   # resumable, needs Ollama
-uv run finqa-rag report                                # tables and chart of this README
+uv run finqa-rag report                                # scores the stored files again and fills this README
 ```
 
-Choices were made on the dev split; the test split was scored with the result. [docs/evaluation.md](docs/evaluation.md) describes the conditions, the scoring rules, the reproduced original pipeline and the known problems of the data. Raw outputs are in [`results`](results): the rank of every test question, every model response with its tool calls, and the model digest, versions, seed and hardware.
+Choices were made on the dev split; the test split was scored with the result. `report` needs the downloaded data and no model. It writes every measured figure of this README. [docs/evaluation.md](docs/evaluation.md) describes the conditions, the scoring rules, the reproduced original pipeline and the known problems of the data. Raw outputs are in [`results`](results): the rank of every test question, every model response with its tool calls, and the model digest, versions, seed and hardware.
 
 ## Error analysis
 
@@ -149,7 +161,7 @@ The questions lost only because of the extra pages, and the failures when the go
 <!-- errors:start -->
 | Gold page given, cause of the failure | Cases |
 | --- | ---: |
-| Error in the question or in the reference answer | 9 |
+| Error in the question or in the reference answer | 10 |
 | Wrong row, column or period, or a figure left out | 5 |
 | Right figures, wrong quantity or formula | 5 |
 | Abstained although the page has the figures | 4 |
@@ -157,11 +169,15 @@ The questions lost only because of the extra pages, and the failures when the go
 | No final answer | 1 |
 <!-- errors:end -->
 
+<!-- operand-check:start -->
+The operand check of the interface is a weak signal of these errors: in the three-page condition it flagged 1 of the 41 answers with a wrong figure.
+<!-- operand-check:end -->
+
 ## Limitations
 
-- **The assistant can state wrong figures.** The prompt asks for figures from the excerpts only, but nothing enforces it. After each answer the interface lists operands of the calculations that are not printed in the retrieved pages. This check does not detect a printed figure taken from the wrong row, year or company: in the three-page condition it flagged 1 of the 41 answers with a wrong figure.
+- **The assistant can state wrong figures.** The prompt asks for figures from the excerpts only, but nothing enforces it. After each answer the interface lists operands of the calculations that are not printed in the retrieved pages. This check does not detect a printed figure taken from the wrong row, year or company, so it finds few of the wrong answers.
 - **Questions that do not name a company are ambiguous.** The assistant may answer from the page of another filing that fits the question equally well.
-- **The corpus is FinQA, not full filings.** Each document is one page of a report from 1999 to 2019, and its running text is lower-cased by the dataset.
+- **The corpus is FinQA, not full filings.** Each document is one page of an annual report, and its running text is lower-cased by the dataset.
 - **Each question is independent.** Earlier messages of the conversation are not sent to the model.
 - **One model and one run per question were evaluated.** The answer sample is small, so differences of a few points between conditions are not meaningful.
 - **Live quotes were tested with stubbed responses only.** No Finnhub key was available for this version.
