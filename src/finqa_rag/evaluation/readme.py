@@ -50,13 +50,16 @@ def _answers(summary: dict[str, Any]) -> str:
     conditions = [key for key in TEST_CONDITIONS if key in summary["conditions"]]
     questions = summary["conditions"][conditions[0]]["questions"]
     generation, machine = summary["generation"], summary["environment"]
+    # The server does not always name its runner, and memory is only recorded on macOS.
+    build = f"its {generation['runner'].upper()} build" if generation.get("runner") else "the model"
+    memory = f" with {machine['memory']} of memory" if machine.get("memory") else ""
     return f"""\
 The same {questions} test questions, chosen at random with a fixed seed, were asked in \
-{len(conditions)} conditions to `{generation["model"]}`. Ollama served its \
-{generation["runner"].upper()} build, digest `{generation["digest"][:12]}`. An answer is correct \
-when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes \
-answers without a final figure. The *gold page* is the page from which the question was written. \
-Latency is the time the model needed on an {machine["machine"]} with {machine["memory"]} of memory.
+{len(conditions)} conditions to `{generation["model"]}`. Ollama served \
+{build}, digest `{generation["digest"][:12]}`. An answer is correct when it is within 1 % of the \
+FinQA reference or equals it after rounding. *Wrong* includes answers that neither give a final \
+figure nor decline to answer. The *gold page* is the page from which the question was written. \
+Latency is the time the model needed on an {machine["machine"]}{memory}.
 
 {answer_table(summary)}"""
 

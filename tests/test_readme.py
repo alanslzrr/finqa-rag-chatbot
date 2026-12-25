@@ -5,7 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from finqa_rag.evaluation.readme import fill, load_json, replace_section, sections
+from finqa_rag.evaluation.readme import (
+    _answers,
+    fill,
+    load_json,
+    replace_section,
+    sections,
+)
 
 ROOT = Path(__file__).parents[1]
 RESULTS = ROOT / "results"
@@ -46,3 +52,12 @@ def test_replace_section() -> None:
     assert replace_section("x\n<!-- t:start -->\n<!-- t:end -->\ny", "t", "new") == filled
     with pytest.raises(ValueError, match="missing"):
         replace_section(text, "missing", "new")
+
+
+def test_the_report_accepts_a_run_without_runner_or_memory() -> None:
+    summary = load_json(RESULTS / "answers_test.json")
+    del summary["environment"]["memory"]
+    summary["generation"]["runner"] = None
+    text = _answers(summary)
+    assert "Ollama served the model, digest" in text
+    assert f"on an {summary['environment']['machine']}." in text

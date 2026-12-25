@@ -36,7 +36,7 @@ The hybrid index places the source page among the first three for 67.1 % of the 
 ### Answers
 
 <!-- answers:start -->
-The same 120 test questions, chosen at random with a fixed seed, were asked in 6 conditions to `qwen3.5:9b`. Ollama served its MLX build, digest `d63f830f28d5`. An answer is correct when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes answers without a final figure. The *gold page* is the page from which the question was written. Latency is the time the model needed on an Apple M4 Pro with 24 GB of memory.
+The same 120 test questions, chosen at random with a fixed seed, were asked in 6 conditions to `qwen3.5:9b`. Ollama served its MLX build, digest `d63f830f28d5`. An answer is correct when it is within 1 % of the FinQA reference or equals it after rounding. *Wrong* includes answers that neither give a final figure nor decline to answer. The *gold page* is the page from which the question was written. Latency is the time the model needed on an Apple M4 Pro with 24 GB of memory.
 
 | Context | Accuracy | Abstained | Wrong | Gold page in context | Latency, median / p95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -133,7 +133,7 @@ uv run finqa-rag evaluate answers --split test --sample 120   # resumable, needs
 uv run finqa-rag report                                # scores the stored files again and fills this README
 ```
 
-Choices were made on the dev split; the test split was scored with the result. `report` needs the downloaded data and no model. It writes every measured figure of this README. [docs/evaluation.md](docs/evaluation.md) describes the conditions, the scoring rules, the reproduced original pipeline and the known problems of the data. Raw outputs are in [`results`](results): the rank of every test question, every model response with its tool calls, and the model digest, versions, seed and hardware.
+Choices were made on the dev split; the test split was scored with the result. The stored answers are complete, so a new run of the answers needs its own folder (`--output-dir <folder>`). `report` needs the downloaded data and no model. It writes every measured figure of this README. [docs/evaluation.md](docs/evaluation.md) describes the conditions, the scoring rules, the reproduced original pipeline and the known problems of the data. Raw outputs are in [`results`](results): the rank of every test question, every model response with its tool calls, and the model digest, versions, seed and hardware.
 
 ## Error analysis
 
