@@ -6,6 +6,8 @@ FinQA is downloaded from commit `0f16e28` of its public repository and checked a
 
 The search corpus is always every page of the three splits. The dev split was used for every choice described below. The test split was scored after those choices were fixed.
 
+The retrieval on the test split was run twice. The second run followed a correction in the cleaning of question texts, which applies to all splits. No retrieval setting changed between the two runs, and no mean moved by more than 0.2 points. The published figures are those of the second run.
+
 Three artefacts of the release are handled when it is parsed:
 
 - One record per question repeats the whole page. Pages are kept once.
@@ -44,7 +46,7 @@ Two defects explain its recall. all-mpnet-base-v2 reads at most 384 tokens, so t
 
 ### Conditions
 
-Each condition uses the same random sample of test questions (seed 2026).
+The first six conditions use the same random sample of 120 test questions (seed 2026). The last one was run on 30 dev questions only.
 
 | Condition | Context | Prompt and tools |
 | --- | --- | --- |
@@ -54,6 +56,7 @@ Each condition uses the same random sample of test questions (seed 2026).
 | `retrieved` | Three pages from the hybrid retriever, whole | New prompt, calculator |
 | `retrieved-company` | The same, searching only the company's filings | New prompt, calculator |
 | `absent` | Three pages from the hybrid retriever after removing the gold page | New prompt, calculator |
+| `gold-page-no-calculator` | The gold page, whole | New prompt without the calculator rule, no calculator |
 
 `gold-page` against `gold-page-cut` isolates the effect of the cut. `original` against `retrieved` compares the two complete pipelines. One line is added to the original prompt asking for a final `Final answer:` line, so that its free text can be scored like the others.
 
@@ -63,15 +66,17 @@ The answer is the last `Final answer:` line. It is correct when it matches the r
 
 - **Tolerance.** Relative error of at most 1 %, or a prediction that equals the reference rounded to the decimals printed, with at least two significant digits. The summary also reports accuracy with a tolerance of 0.1 %.
 - **Percentages.** FinQA stores 12.6 % as `0.126` or `12.6`. A factor of 100 is accepted only when the prediction, the written answer or the question is a percentage.
-- **Scale.** "$1.2 billion" matches `1200` from a table in millions because the prediction names its scale. A bare number never receives a factor of 1,000.
+- **Scale.** A prediction that names its scale is converted to a unit that the question or the gold page states. "$1.2 billion" matches `1200` when they state millions, as in "(in millions)". It does not match when they state only thousands. If they state several units, each of them is accepted. If they state none, or the page gives a unit only next to single amounts ("$1.4 billion"), plain figures are accepted too. A bare number never receives a factor of 1,000.
 - **Sign.** It must match, except when the question states the direction ("decrease", "decline").
 - **Other outcomes.** "Not found" is an abstention. A missing final line is unparsed and counts as wrong. A failed model call is an error and counts as wrong.
 
 The rules are unit-tested in `tests/test_numeric.py`. Responses are stored in full in `results/answers_test.jsonl`, and `finqa-rag report` scores them again from the text.
 
+**Correction of the scale rule.** The first version of the rule accepted any scale word, including a wrong one. The stored responses were scored again with the rule above. One question changed, `AWK/2012/page_117.pdf-3`, in two conditions. It asks for a change in millions, and the reference is 40264, in thousands. The page extract omits the unit, and the model answered "0.04 million". Correct answers went from 92 to 91 of 120 in `gold-page` (76.7 % to 75.8 %) and from 77 to 76 in `retrieved-company` (64.2 % to 63.3 %). Over the six conditions they went from 275 to 273 of 720. No dev answer changed.
+
 ### Model
 
-`qwen3.5:9b` through Ollama, without reasoning output, temperature 0 and a fixed seed. The digest, server version, options, library versions and hardware are recorded in `results/answers_test.json`. A single sample per question was generated, so the intervals cover the choice of questions and not variation between runs.
+`qwen3.5:9b` through Ollama, without reasoning output, temperature 0 and a fixed seed. Ollama served the MLX build for Apple Silicon. On other platforms the same tag can give a different build, with other answers. The digest, server version, options, library versions and hardware are recorded in `results/answers_test.json`. A single sample per question was generated, so the intervals cover the choice of questions and not variation between runs.
 
 Latency is the time the server spent reading the prompt and generating, added over the model calls of a question. It comes from the counters of Ollama and leaves out time waiting for other requests, because the server was shared during the evaluation. The laptop was also running other work, which can only make the figures higher. Search takes a few milliseconds (`search_latency_ms` in `results/retrieval_test.json`).
 
@@ -79,4 +84,4 @@ Latency is the time the server spent reading the prompt and generating, added ov
 
 Failures of the `retrieved` condition are attributed automatically. When the gold page is not among the three retrieved, retrieval failed. When it is, the outcome of `gold-page` on the same question tells whether the model also fails with that page alone or only when two other pages are present.
 
-The failures of `gold-page` and the questions lost only because of the other two pages were read one by one next to the page and the reference program, and received one cause each. `results/error_analysis.json` lists them with a note, and `finqa-rag report` stops if a list does not match the questions that failed. The same file explains the 15 answers of `absent` that are correct without the gold page. The causes come from a single reading without a second reviewer. The accuracy figures are not corrected for the questions classed as faulty or ambiguous.
+The failures of `gold-page` and the questions lost only because of the other two pages were read one by one next to the page and the reference program, and received one cause each. `results/error_analysis.json` lists them with a note, and `finqa-rag report` stops if a list does not match the questions that failed. The same file explains the answers of `absent` that are correct without the gold page, and the report checks that list too. The causes come from a single reading without a second reviewer. The accuracy figures are not corrected for the questions classed as faulty or ambiguous.
