@@ -1,0 +1,266 @@
+{
+  "split": "dev",
+  "seed": 2026,
+  "retrieved_pages": 3,
+  "generation": {
+    "model": "qwen3.5:9b",
+    "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "format": "safetensors",
+    "runner": "mlx",
+    "ollama": "0.40.25",
+    "thinking": false,
+    "options": {
+      "temperature": 0,
+      "seed": 0,
+      "num_ctx": 16384,
+      "num_predict": 1500
+    }
+  },
+  "environment": {
+    "machine": "Apple M4 Pro",
+    "system": "Darwin 27.3.0",
+    "python": "3.12.13",
+    "memory": "24 GB",
+    "torch": "2.16.0",
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "bm25s": "0.3.17",
+    "numpy": "2.5.5"
+  },
+  "conditions": {
+    "gold-page": {
+      "description": "Gold page given, whole",
+      "questions": 30,
+      "outcomes": {
+        "abstained": 1,
+        "correct": 23,
+        "wrong": 6
+      },
+      "accuracy": {
+        "mean": 0.766667,
+        "low": 0.607116,
+        "high": 0.903226
+      },
+      "strict_accuracy": 0.766667,
+      "abstention": {
+        "mean": 0.033333,
+        "low": 0.0,
+        "high": 0.107242
+      },
+      "gold_page_in_context": {
+        "questions": 30,
+        "accuracy": 0.766667,
+        "abstention": 0.033333
+      },
+      "gold_page_missing": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "latency_seconds": {
+        "median": 5.2,
+        "p95": 6.7
+      },
+      "median_prompt_tokens": 2948,
+      "used_calculator": 0.766667,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": 0.043478,
+      "wrong_figures": {
+        "questions": 6,
+        "with_unprinted_operand": 1
+      }
+    },
+    "retrieved": {
+      "description": "Hybrid top 3, whole pages",
+      "questions": 30,
+      "outcomes": {
+        "abstained": 8,
+        "correct": 10,
+        "unparsed": 1,
+        "wrong": 11
+      },
+      "accuracy": {
+        "mean": 0.333333,
+        "low": 0.16129,
+        "high": 0.535714
+      },
+      "strict_accuracy": 0.3,
+      "abstention": {
+        "mean": 0.266667,
+        "low": 0.096774,
+        "high": 0.466667
+      },
+      "gold_page_in_context": {
+        "questions": 19,
+        "accuracy": 0.526316,
+        "abstention": 0.105263
+      },
+      "gold_page_missing": {
+        "questions": 11,
+        "accuracy": 0.0,
+        "abstention": 0.545455
+      },
+      "latency_seconds": {
+        "median": 10.5,
+        "p95": 23.6
+      },
+      "median_prompt_tokens": 4790,
+      "used_calculator": 0.566667,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": 0.0,
+      "wrong_figures": {
+        "questions": 11,
+        "with_unprinted_operand": 0
+      }
+    },
+    "absent": {
+      "description": "Hybrid top 3 with the gold page removed",
+      "questions": 30,
+      "outcomes": {
+        "abstained": 11,
+        "correct": 2,
+        "wrong": 17
+      },
+      "accuracy": {
+        "mean": 0.066667,
+        "low": 0.0,
+        "high": 0.16129
+      },
+      "strict_accuracy": 0.066667,
+      "abstention": {
+        "mean": 0.366667,
+        "low": 0.187442,
+        "high": 0.555556
+      },
+      "gold_page_in_context": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "gold_page_missing": {
+        "questions": 30,
+        "accuracy": 0.066667,
+        "abstention": 0.366667
+      },
+      "latency_seconds": {
+        "median": 9.8,
+        "p95": 17.9
+      },
+      "median_prompt_tokens": 5108,
+      "used_calculator": 0.566667,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": 0.0,
+      "wrong_figures": {
+        "questions": 17,
+        "with_unprinted_operand": 0
+      }
+    },
+    "gold-page-no-calculator": {
+      "description": "Gold page given, whole, without the calculator tool",
+      "questions": 30,
+      "outcomes": {
+        "abstained": 2,
+        "correct": 22,
+        "wrong": 6
+      },
+      "accuracy": {
+        "mean": 0.733333,
+        "low": 0.586207,
+        "high": 0.866667
+      },
+      "strict_accuracy": 0.733333,
+      "abstention": {
+        "mean": 0.066667,
+        "low": 0.0,
+        "high": 0.15625
+      },
+      "gold_page_in_context": {
+        "questions": 30,
+        "accuracy": 0.733333,
+        "abstention": 0.066667
+      },
+      "gold_page_missing": {
+        "questions": 0,
+        "accuracy": null,
+        "abstention": null
+      },
+      "latency_seconds": {
+        "median": 4.0,
+        "p95": 6.7
+      },
+      "median_prompt_tokens": 1330,
+      "used_calculator": 0.0,
+      "called_quote_tool": 0.0,
+      "calculation_with_unprinted_operand": null,
+      "wrong_figures": {
+        "questions": 6,
+        "with_unprinted_operand": 0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "description": "Calculator offered instead of withheld",
+      "condition": "gold-page",
+      "reference": "gold-page-no-calculator",
+      "questions": 30,
+      "correct_only_in_condition": 2,
+      "correct_only_in_reference": 1,
+      "mean": 0.033333,
+      "low": -0.071429,
+      "high": 0.133333
+    }
+  ],
+  "retrieved_failures": {
+    "page_missing": {
+      "abstained": [
+        "AAPL/2005/page_83.pdf-2",
+        "CDNS/2018/page_31.pdf-2",
+        "CDNS/2018/page_31.pdf-4",
+        "ETR/2015/page_131.pdf-2",
+        "HOLX/2012/page_113.pdf-2",
+        "MRO/2007/page_149.pdf-2"
+      ],
+      "wrong": [
+        "BLK/2013/page_124.pdf-2",
+        "ETR/2011/page_341.pdf-3",
+        "ETR/2016/page_418.pdf-3",
+        "IPG/2008/page_21.pdf-2",
+        "JPM/2014/page_65.pdf-1"
+      ]
+    },
+    "fails_with_gold_page": {
+      "abstained": [],
+      "wrong": [
+        "BLL/2010/page_28.pdf-3",
+        "C/2017/page_328.pdf-2",
+        "HOLX/2007/page_128.pdf-1"
+      ]
+    },
+    "lost_among_pages": {
+      "abstained": [
+        "ETR/2015/page_131.pdf-4",
+        "ETR/2017/page_316.pdf-1"
+      ],
+      "wrong": [
+        "JPM/2014/page_65.pdf-5",
+        "PKG/2009/page_65.pdf-4",
+        "PNC/2011/page_87.pdf-3",
+        "PNC/2011/page_87.pdf-4"
+      ]
+    }
+  },
+  "gold_page_failures": [
+    "BLK/2013/page_124.pdf-2",
+    "BLL/2010/page_28.pdf-3",
+    "C/2017/page_328.pdf-2",
+    "CDNS/2018/page_31.pdf-2",
+    "ETR/2016/page_418.pdf-3",
+    "HII/2014/page_69.pdf-4",
+    "HOLX/2007/page_128.pdf-1"
+  ],
+  "correct_without_gold_page": [
+    "AES/2002/page_46.pdf-1",
+    "ETR/2015/page_131.pdf-4"
+  ]
+}
