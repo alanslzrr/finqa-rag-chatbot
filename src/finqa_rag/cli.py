@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 from finqa_rag.config import Settings, get_settings
 
@@ -147,7 +148,9 @@ async def _run_answers(settings: Settings, args: argparse.Namespace) -> int:
                 "generation": await client.describe(),
                 "environment": describe(),
             }
-            _write_json(args.output_dir / f"answers_{args.split}_run.json", metadata)
+            if difference := _record_run(args.output_dir, args.split, metadata):
+                print(f"error: {difference}", file=sys.stderr)
+                return 1
             complete = await run(
                 client,
                 lab,
@@ -162,6 +165,34 @@ async def _run_answers(settings: Settings, args: argparse.Namespace) -> int:
             return 1
     print("complete" if complete else "incomplete: run the same command again")
     return 0
+
+
+def _record_run(folder: Path, split: str, metadata: dict[str, Any]) -> str | None:
+    """Store how a run is made. Returns why stored answers cannot be continued, if so.
+
+    Stored answers keep the description they were made with, because the report quotes it.
+    """
+    from finqa_rag.evaluation.answers import read_records
+
+    path = folder / f"answers_{split}_run.json"
+    if not path.exists() or not read_records(folder / f"answers_{split}.jsonl"):
+        _write_json(path, metadata)
+        return None
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    current = json.loads(json.dumps(metadata))
+    pairs = [(name, stored[name], current[name]) for name in ("seed", "retrieved_pages")]
+    for section, names in (
+        ("generation", ("model", "digest", "options")),
+        ("environment", ("machine",)),
+    ):
+        pairs += [(name, stored[section].get(name), current[section].get(name)) for name in names]
+    changed = [f"{name} is {new}, not {old}" for name, old, new in pairs if old != new]
+    if not changed:
+        return None
+    return (
+        f"{folder} holds answers of another run ({'; '.join(changed)}). "
+        "Use --output-dir with a new folder."
+    )
 
 
 def _report(settings: Settings, args: argparse.Namespace) -> int:
