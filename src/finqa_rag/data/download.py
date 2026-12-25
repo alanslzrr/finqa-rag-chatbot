@@ -56,7 +56,7 @@ def download_split(name: str, target_dir: Path, client: httpx.Client) -> Path:
     return partial.replace(target)
 
 
-def download_finqa(target_dir: Path) -> list[Path]:
+def download_finqa(target_dir: Path, transport: httpx.BaseTransport | None = None) -> list[Path]:
     timeout = httpx.Timeout(60.0, connect=10.0)
-    with httpx.Client(timeout=timeout, follow_redirects=True) as client:
+    with httpx.Client(timeout=timeout, follow_redirects=True, transport=transport) as client:
         return [download_split(name, target_dir, client) for name in SPLIT_SHA256]

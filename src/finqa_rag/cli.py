@@ -17,9 +17,18 @@ RESULTS_DIR = Path("results")
 
 
 def _download(settings: Settings, _: argparse.Namespace) -> int:
-    from finqa_rag.data.download import download_finqa
+    import httpx
 
-    for path in download_finqa(settings.raw_dir):
+    from finqa_rag.data.download import ChecksumError, download_finqa
+
+    try:
+        paths = download_finqa(settings.raw_dir)
+    except (httpx.HTTPError, ChecksumError) as error:
+        # Some messages of httpx are empty and others have a second line with a link.
+        reason = str(error).partition("\n")[0] or type(error).__name__
+        print(f"error: FinQA was not downloaded: {reason}", file=sys.stderr)
+        return 1
+    for path in paths:
         print(path)
     return 0
 
