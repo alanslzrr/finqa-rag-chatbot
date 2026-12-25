@@ -5,20 +5,28 @@ from pydantic import ValidationError
 
 from finqa_rag.config import Settings
 
+EXAMPLE = Path(__file__).parents[1] / ".env.example"
+NAMES = [str(field.alias) for field in Settings.model_fields.values()]
+
 
 @pytest.fixture(autouse=True)
 def clean_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    for name in ("OLLAMA_URL", "OLLAMA_MODEL", "FINNHUB_API_KEY", "FINQA_RETRIEVED_PAGES"):
+    for name in NAMES:
         monkeypatch.delenv(name, raising=False)
 
 
 def test_the_example_file_is_a_valid_configuration(tmp_path: Path) -> None:
-    example = Path(__file__).parents[1] / ".env.example"
-    (tmp_path / ".env").write_text(example.read_text())
-    settings = Settings()
-    assert settings.finnhub_api_key is None
-    assert settings.ollama_url == "http://127.0.0.1:11434"
+    defaults = Settings()
+    (tmp_path / ".env").write_text(EXAMPLE.read_text())
+    assert Settings() == defaults
+    assert defaults.finnhub_api_key is None
+    assert defaults.ollama_url == "http://127.0.0.1:11434"
+
+
+def test_the_example_file_lists_every_setting_without_a_value() -> None:
+    lines = [line for line in EXAMPLE.read_text().splitlines() if line and line[0] != "#"]
+    assert sorted(lines) == sorted(f"{name}=" for name in NAMES)
 
 
 def test_environment_overrides_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
