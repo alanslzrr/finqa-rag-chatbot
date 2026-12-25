@@ -257,8 +257,8 @@ def error_table(title: str, analysis: dict[str, Any], failures: Sequence[str]) -
 
 def replace_section(text: str, name: str, content: str) -> str:
     """Replace what is between ``<!-- name:start -->`` and ``<!-- name:end -->``."""
-    pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(\n<!-- {name}:end -->)", re.DOTALL)
-    updated, count = pattern.subn(lambda match: match[1] + content + match[2], text)
+    pattern = re.compile(rf"(<!-- {name}:start -->\n).*?(<!-- {name}:end -->)", re.DOTALL)
+    updated, count = pattern.subn(lambda match: f"{match[1]}{content}\n{match[2]}", text)
     if count != 1:
         raise ValueError(f"expected one section called {name}, found {count}")
     return updated
@@ -292,7 +292,7 @@ def draw_answers(summary: dict[str, Any], path: Path) -> None:
             )  # fmt: skip
             if share >= 0.04:
                 axis.text(
-                    left + 50 * share, position, f"{100 * share:.0f} %",
+                    left + 50 * share, position, f"{100 * share:.1f}",
                     ha="center", va="center", fontsize=9.5, color=text_color,
                 )  # fmt: skip
             left += 100 * share
@@ -305,7 +305,7 @@ def draw_answers(summary: dict[str, Any], path: Path) -> None:
         spine.set_visible(False)
     questions = summary["conditions"][keys[0]]["questions"]
     figure.suptitle(
-        f"Answers of the local model on {questions} FinQA test questions",
+        f"Answers of the local model on {questions} FinQA test questions, %",
         x=0.012, ha="left", fontsize=12.5, fontweight="bold", color=ink,
     )  # fmt: skip
     handles = [mpl.patches.Patch(color=color, label=label) for label, color, _ in series]

@@ -112,6 +112,9 @@ def test_failures_are_attributed_to_the_stage_that_caused_them(tmp_path: Path) -
 
 def test_replace_section() -> None:
     text = "x\n<!-- t:start -->\nold\n<!-- t:end -->\ny"
-    assert replace_section(text, "t", "new") == "x\n<!-- t:start -->\nnew\n<!-- t:end -->\ny"
+    filled = "x\n<!-- t:start -->\nnew\n<!-- t:end -->\ny"
+    assert replace_section(text, "t", "new") == filled
+    assert replace_section(filled, "t", "new") == filled
+    assert replace_section("x\n<!-- t:start -->\n<!-- t:end -->\ny", "t", "new") == filled
     with pytest.raises(ValueError, match="missing"):
         replace_section(text, "missing", "new")
