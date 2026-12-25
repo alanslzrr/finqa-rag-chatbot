@@ -2,6 +2,10 @@
   "pages": 2789,
   "companies": 137,
   "annual_reports": 799,
+  "report_years": [
+    1999,
+    2019
+  ],
   "questions": {
     "train": 6251,
     "dev": 883,

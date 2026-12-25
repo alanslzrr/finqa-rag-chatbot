@@ -38,6 +38,7 @@ def describe_corpus(raw_dir: Path) -> dict[str, Any]:
         "pages": len(pages),
         "companies": len({page.ticker for page in pages}),
         "annual_reports": len({(page.ticker, page.year) for page in pages}),
+        "report_years": [min(page.year for page in pages), max(page.year for page in pages)],
         "questions": {split: len(items) for split, items in questions.items()},
         "pages_per_split": dict(Counter(page.split for page in pages)),
         "original_cut": {
