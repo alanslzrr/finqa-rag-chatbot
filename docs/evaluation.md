@@ -58,7 +58,9 @@ The first six conditions use the same random sample of 120 test questions (seed 
 | `absent` | Three pages from the hybrid retriever after removing the gold page | New prompt, calculator |
 | `gold-page-no-calculator` | The gold page, whole | New prompt without the calculator rule, no calculator |
 
-`gold-page` against `gold-page-cut` isolates the effect of the cut. `original` against `retrieved` compares the two complete pipelines. One line is added to the original prompt asking for a final `Final answer:` line, so that its free text can be scored like the others.
+`gold-page` against `gold-page-cut` isolates the effect of the cut. `original` against `retrieved` compares the two complete pipelines. `gold-page` against `gold-page-no-calculator` isolates the effect of the calculator: the tool is not offered and the rule that requires it is left out of the prompt. One line is added to the original prompt asking for a final `Final answer:` line, so that its free text can be scored like the others.
+
+An earlier run without the calculator kept the rule in the prompt. The model then called the missing calculator in 2 of the 30 questions and the quote tool in 10, and 23 answers were correct. It was replaced by the present run, which has 22 correct answers and no tool call. With the calculator 23 are correct. A repeat of `gold-page` on the same 30 questions gave the same outcome for each of them. That repeat is not stored.
 
 ### Scoring
 
