@@ -149,6 +149,11 @@
         "question_id": "UNP/2018/page_74.pdf-2",
         "category": "wrong_figure",
         "note": "Read the operating lease column instead of capital leases."
+      },
+      {
+        "question_id": "AWK/2012/page_117.pdf-3",
+        "category": "faulty",
+        "note": "The question asks for millions; the reference is in thousands, a unit that the page extract omits. Answered 0.04 million, reading 40,264 as dollars."
       }
     ]
   },
@@ -250,7 +255,9 @@
   "correct_without_gold_page": {
     "categories": {
       "same_figures": "Another page prints the same figures",
-      "similar_figure": "Similar figure of another year or report, within the tolerance",
+      "similar_figure": "Similar figure of another year, report or line, within the tolerance",
+      "other_base": "Same index with another base year",
+      "coincidence": "Figures of another period whose result agrees by coincidence",
       "unrelated": "Unrelated figures"
     },
     "cases": [
@@ -266,18 +273,18 @@
       },
       {
         "question_id": "SNA/2013/page_34.pdf-3",
-        "category": "same_figures",
-        "note": "The 2012 report prints both index values."
+        "category": "other_base",
+        "note": "The 2012 report prints the index with 2007 as its base: 83.66 to 128.21 instead of 100 to 153.24."
       },
       {
         "question_id": "STT/2009/page_127.pdf-3",
-        "category": "same_figures",
-        "note": "Another page of the 2009 report prints the pre-tax losses."
+        "category": "similar_figure",
+        "note": "Used the pre-tax losses of page 73, 6,623 and 2,144, instead of 5,205 and 1,636."
       },
       {
         "question_id": "GS/2013/page_149.pdf-1",
-        "category": "same_figures",
-        "note": "Another page of 2013 and the 2012 report print both balances."
+        "category": "coincidence",
+        "note": "Used the change from 2011 to 2012, -20.48 %, of the 2012 report; the change from 2012 to 2013 is -20.47 %."
       },
       {
         "question_id": "DRE/2005/page_30.pdf-1",
@@ -326,8 +333,8 @@
       },
       {
         "question_id": "MAS/2012/page_26.pdf-2",
-        "category": "same_figures",
-        "note": "Another company prints the same index values."
+        "category": "other_base",
+        "note": "The 2009 report of C prints the index with 2004 as its base: 81.12 to 102.15 instead of 63.45 to 79.90."
       }
     ]
   }
